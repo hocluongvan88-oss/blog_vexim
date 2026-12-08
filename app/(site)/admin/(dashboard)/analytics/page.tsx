@@ -63,8 +63,8 @@ export default async function AnalyticsPage() {
       title: "Trung bình/bài viết",
       value: averageViews.toLocaleString("vi-VN"),
       icon: BarChart3,
-      color: "text-orange-600",
-      bgColor: "bg-orange-50",
+      color: "text-brand",
+      bgColor: "bg-warning-soft",
       description: `Từ ${posts?.length || 0} bài viết`,
     },
   ]

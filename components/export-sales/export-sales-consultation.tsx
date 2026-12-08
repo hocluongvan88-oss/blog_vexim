@@ -216,7 +216,7 @@ export function ExportSalesInlineForm() {
 
       <Button
         type="submit"
-        className="w-full h-11 sm:h-12 bg-gradient-to-r from-amber-400 to-orange-500 text-navy-950 hover:from-amber-500 hover:to-orange-600 shadow-md shadow-orange-500/25 font-bold text-sm sm:text-base rounded-xl transition-all flex items-center justify-center gap-2 whitespace-normal py-2 text-center"
+        className="w-full h-11 sm:h-12 bg-brand-strong text-navy-950 hover:from-brand-strong hover:to-navy-700  font-bold text-sm sm:text-base rounded-[2px] transition-all flex items-center justify-center gap-2 whitespace-normal py-2 text-center"
         disabled={isSubmitting}
       >
         {isSubmitting ? (

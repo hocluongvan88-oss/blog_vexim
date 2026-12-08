@@ -58,9 +58,9 @@ export default function FDARenewalPage() {
                     </Button>
                   }
                 />
-                <Link href="/services">
+                <Link href="/services/fda">
                   <Button size="lg" variant="outline">
-                    Quay lại danh sách dịch vụ
+                    Xem dịch vụ FDA
                   </Button>
                 </Link>
               </div>
@@ -321,9 +321,9 @@ export default function FDARenewalPage() {
                 </Button>
               }
             />
-            <Link href="/services">
+            <Link href="/services/fda">
               <Button size="lg" variant="outline" className="bg-transparent text-white border-white hover:bg-white/10">
-                Xem tất cả dịch vụ
+                Xem dịch vụ FDA
               </Button>
             </Link>
           </div>

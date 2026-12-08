@@ -83,13 +83,11 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
             }}
             aria-hidden="true"
           >
-            <div className="absolute inset-0 bg-gradient-to-b from-navy-950/95 via-navy-900/90 to-navy-950/97" />
+            <div className="absolute inset-0 bg-navy-900/85" />
           </div>
 
           {/* Điểm nhấn xanh nhạt + họa tiết trang trí */}
           <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-            <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[640px] h-[320px] rounded-full bg-sky-400/15 blur-[110px]" />
-            <div className="absolute bottom-[-40%] right-[-8%] w-[420px] h-[420px] rounded-full bg-amber-400/10 blur-[120px]" />
             <div
               className="absolute inset-0 opacity-[0.06]"
               style={{
@@ -103,7 +101,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
           <div className="container mx-auto px-4 relative">
             <div className="max-w-3xl mx-auto text-center">
               <span className="inline-flex items-center gap-2 rounded-full border border-sky-300/30 bg-sky-400/10 px-4 py-1.5 text-sm font-medium text-sky-200 mb-6">
-                <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
                 Kiến thức & cập nhật pháp lý
               </span>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-balance">Blog & Kiến thức</h1>
@@ -119,7 +117,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
           </div>
 
           {/* Viền chuyển màu navy -> xanh nhạt ở đáy hero */}
-          <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-sky-400/70 to-transparent" aria-hidden="true" />
+          <div className="absolute inset-x-0 bottom-0 h-px bg-white/25" aria-hidden="true" />
         </section>
 
         {/* Categories Filter */}
@@ -160,7 +158,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
                   <div className="grid sm:grid-cols-2 gap-6 md:gap-7">
                     {posts.map((post) => (
                       <Link key={post.id} href={`/blog/${post.slug}`} className="block h-full">
-                        <Card className="overflow-hidden border-border/80 shadow-sm hover:shadow-xl hover:border-sky-200 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer group p-0 h-full flex flex-col rounded-xl">
+                        <Card className="overflow-hidden border-border/80 shadow-sm hover:shadow-xl hover:border-sky-200 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer group p-0 h-full flex flex-col rounded-[2px]">
                           {/* Featured Image */}
                           <div className="aspect-[16/10] overflow-hidden relative">
                             <img
@@ -221,7 +219,7 @@ export default async function BlogPage({ searchParams }: { searchParams: Promise
 
                 {/* Danh mục */}
                 <Card className="gap-0 overflow-hidden p-0">
-                  <div className="relative bg-gradient-to-r from-navy-900 to-navy-800 px-6 py-4 overflow-hidden">
+                  <div className="relative bg-navy-900 px-6 py-4 overflow-hidden">
                     <div className="pointer-events-none absolute -right-6 -top-8 w-28 h-28 rounded-full bg-sky-400/20 blur-2xl" aria-hidden="true" />
                     <div className="flex items-center gap-2.5 relative">
                       <span className="w-8 h-8 rounded-lg bg-sky-400/20 flex items-center justify-center">

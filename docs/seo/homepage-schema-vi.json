@@ -17,7 +17,7 @@
       "image": {
         "@id": "https://www.veximglobal.com/#logo"
       },
-      "description": "Vexim Global builds the export sales channel for Vietnamese manufacturers: the Vexim Trade B2B marketplace, product websites buyers can check, buyer work in each target market, and monthly content that keeps it current. Regulatory resources remain available separately.",
+      "description": "Vexim Global helps Vietnamese food manufacturers meet the legal requirements of their importing markets — FDA food facility registration, US Agent, FSVP, LLC & EIN, GACC codes for China, MFDS for Korea and MoCRA for cosmetics — and then build the website and search presence buyers check before enquiring.",
       "telephone": "+84373685634",
       "email": "contact@veximglobal.com",
       "address": {
@@ -108,8 +108,8 @@
       "@type": "WebPage",
       "@id": "https://www.veximglobal.com/#webpage",
       "url": "https://www.veximglobal.com",
-      "name": "Tìm khách hàng nhập khẩu cho doanh nghiệp thực phẩm | Vexim Global",
-      "description": "Tiếp cận nhà nhập khẩu qua sàn B2B Vexim Trade, SEO quốc tế và website xuất khẩu. Khám phá giải pháp cho doanh nghiệp thực phẩm Việt Nam và nhận tư vấn miễn phí.",
+      "name": "Tuân thủ xuất khẩu & phát triển thị trường quốc tế | Vexim Global",
+      "description": "Đăng ký cơ sở thực phẩm FDA, US Agent, FSVP, LLC & EIN, mã GACC cho hàng vào Trung Quốc, MFDS cho Hàn Quốc và MoCRA cho mỹ phẩm. Sau đó là website xuất khẩu và hiện diện tìm kiếm ở thị trường mục tiêu.",
       "inLanguage": "vi-VN",
       "isPartOf": {
         "@id": "https://www.veximglobal.com/#website"
@@ -166,8 +166,8 @@
     {
       "@type": "Service",
       "@id": "https://www.veximglobal.com/#service",
-      "name": "Tìm khách hàng nhập khẩu cho doanh nghiệp thực phẩm Việt Nam",
-      "description": "Vexim Global kết hợp sàn B2B Vexim Trade, SEO quốc tế và thiết kế website xuất khẩu để nhà nhập khẩu tìm thấy doanh nghiệp, xem hồ sơ năng lực và gửi yêu cầu báo giá trực tiếp.",
+      "name": "Tuân thủ xuất khẩu và phát triển thị trường quốc tế",
+      "description": "Vexim Global hỗ trợ doanh nghiệp thực phẩm Việt Nam đáp ứng các yêu cầu pháp lý tại thị trường nhập khẩu, xây dựng website và tiếp cận khách hàng quốc tế.",
       "url": "https://www.veximglobal.com",
       "provider": {
         "@id": "https://www.veximglobal.com/#organization"
@@ -175,20 +175,32 @@
       "mainEntityOfPage": {
         "@id": "https://www.veximglobal.com/#webpage"
       },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Việt Nam",
+          "identifier": "VN"
+        },
+        {
+          "@type": "Country",
+          "name": "Hoa Kỳ",
+          "identifier": "US"
+        }
+      ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "@id": "https://www.veximglobal.com/#offer-catalog",
-        "name": "Giải pháp cho doanh nghiệp xuất khẩu thực phẩm",
+        "name": "Dịch vụ tuân thủ và phát triển thị trường",
         "itemListElement": [
           {
             "@type": "Offer",
-            "url": "https://www.veximglobal.com/#trade",
+            "url": "https://www.veximglobal.com/services/fda",
             "itemOffered": {
               "@type": "Service",
-              "@id": "https://www.veximglobal.com/#offer-trade",
-              "name": "Vexim Trade",
-              "description": "Gian hàng B2B dành cho doanh nghiệp thực phẩm Việt Nam. Nhà nhập khẩu xem hồ sơ, đối chiếu năng lực cung ứng và gửi yêu cầu báo giá thẳng đến doanh nghiệp.",
-              "url": "https://www.veximglobal.com/#trade",
+              "@id": "https://www.veximglobal.com/#offer-export-compliance-dang-ky-co-so-thuc-pham",
+              "name": "Đăng ký cơ sở thực phẩm",
+              "url": "https://www.veximglobal.com/services/fda",
+              "category": "Tuân thủ xuất khẩu",
               "provider": {
                 "@id": "https://www.veximglobal.com/#organization"
               }
@@ -196,13 +208,209 @@
           },
           {
             "@type": "Offer",
-            "url": "https://www.veximglobal.com/#seo",
+            "url": "https://www.veximglobal.com/services/food/fda-renewal",
             "itemOffered": {
               "@type": "Service",
-              "@id": "https://www.veximglobal.com/#offer-seo",
-              "name": "SEO quốc tế",
-              "description": "Đưa thông tin nhà cung cấp đến đúng thị trường qua Google và các công cụ tìm kiếm có hỗ trợ AI.",
-              "url": "https://www.veximglobal.com/#seo",
+              "@id": "https://www.veximglobal.com/#offer-export-compliance-gia-han-dang-ky",
+              "name": "Gia hạn đăng ký",
+              "url": "https://www.veximglobal.com/services/food/fda-renewal",
+              "category": "Tuân thủ xuất khẩu",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/us-agent",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/#offer-export-compliance-us-agent",
+              "name": "US Agent",
+              "url": "https://www.veximglobal.com/services/us-agent",
+              "category": "Tuân thủ xuất khẩu",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/fsvp",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/#offer-export-compliance-fsvp",
+              "name": "FSVP",
+              "url": "https://www.veximglobal.com/services/fsvp",
+              "category": "Tuân thủ xuất khẩu",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/llc-ein",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/#offer-export-compliance-llc-ein",
+              "name": "LLC & EIN",
+              "url": "https://www.veximglobal.com/services/llc-ein",
+              "category": "Tuân thủ xuất khẩu",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/fda-label-check",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/#offer-export-compliance-nhan-fda",
+              "name": "Nhãn FDA",
+              "url": "https://www.veximglobal.com/services/fda-label-check",
+              "category": "Tuân thủ xuất khẩu",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/food/prior-notice",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/#offer-export-compliance-prior-notice",
+              "name": "Prior Notice",
+              "url": "https://www.veximglobal.com/services/food/prior-notice",
+              "category": "Tuân thủ xuất khẩu",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/ai-traceability",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/#offer-export-compliance-truy-xuat-du-lieu",
+              "name": "Truy xuất dữ liệu",
+              "url": "https://www.veximglobal.com/services/ai-traceability",
+              "category": "Tuân thủ xuất khẩu",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/gacc",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/#offer-export-compliance-dang-ky-ma-gacc",
+              "name": "Đăng ký mã GACC",
+              "url": "https://www.veximglobal.com/services/gacc",
+              "category": "Tuân thủ xuất khẩu",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/mfds",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/#offer-export-compliance-chung-nhan-mfds",
+              "name": "Chứng nhận MFDS",
+              "url": "https://www.veximglobal.com/services/mfds",
+              "category": "Tuân thủ xuất khẩu",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/cosmetics/mocra-registration",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/#offer-export-compliance-dang-ky-co-so",
+              "name": "Đăng ký cơ sở",
+              "url": "https://www.veximglobal.com/services/cosmetics/mocra-registration",
+              "category": "Tuân thủ xuất khẩu",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/cosmetics/product-listing",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/#offer-export-compliance-liet-ke-san-pham",
+              "name": "Liệt kê sản phẩm",
+              "url": "https://www.veximglobal.com/services/cosmetics/product-listing",
+              "category": "Tuân thủ xuất khẩu",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/cosmetics/responsible-person",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/#offer-export-compliance-responsible-person",
+              "name": "Responsible Person",
+              "url": "https://www.veximglobal.com/services/cosmetics/responsible-person",
+              "category": "Tuân thủ xuất khẩu",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/cosmetics/label-compliance",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/#offer-export-compliance-nhan-my-pham",
+              "name": "Nhãn mỹ phẩm",
+              "url": "https://www.veximglobal.com/services/cosmetics/label-compliance",
+              "category": "Tuân thủ xuất khẩu",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/cosmetics/ingredient-review",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/#offer-export-compliance-ra-soat-thanh-phan",
+              "name": "Rà soát thành phần",
+              "url": "https://www.veximglobal.com/services/cosmetics/ingredient-review",
+              "category": "Tuân thủ xuất khẩu",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/cosmetics/mocra-renewal",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/#offer-export-compliance-gia-han-mocra",
+              "name": "Gia hạn MoCRA",
+              "url": "https://www.veximglobal.com/services/cosmetics/mocra-renewal",
+              "category": "Tuân thủ xuất khẩu",
               "provider": {
                 "@id": "https://www.veximglobal.com/#organization"
               }
@@ -213,10 +421,66 @@
             "url": "https://www.veximglobal.com/#website",
             "itemOffered": {
               "@type": "Service",
-              "@id": "https://www.veximglobal.com/#offer-website",
+              "@id": "https://www.veximglobal.com/#offer-market-development-website-xuat-khau",
               "name": "Website xuất khẩu",
-              "description": "Hồ sơ năng lực đa ngôn ngữ, trình bày nhà máy, chứng nhận và đầu mối nhận báo giá rõ ràng.",
               "url": "https://www.veximglobal.com/#website",
+              "category": "Phát triển thị trường",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/#seo",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/#offer-market-development-seo-quoc-te",
+              "name": "SEO quốc tế",
+              "url": "https://www.veximglobal.com/#seo",
+              "category": "Phát triển thị trường",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/export-delegation",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/#offer-market-development-uy-thac-xuat-khau",
+              "name": "Uỷ thác xuất khẩu",
+              "url": "https://www.veximglobal.com/services/export-delegation",
+              "category": "Phát triển thị trường",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/export-sales",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/#offer-trade-gioi-thieu-vexim-trade",
+              "name": "Giới thiệu Vexim Trade",
+              "url": "https://www.veximglobal.com/services/export-sales",
+              "category": "Vexim Trade",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://veximtrade.com/supplier/register",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/#offer-trade-dang-ky-nha-cung-cap",
+              "name": "Đăng ký nhà cung cấp",
+              "url": "https://veximtrade.com/supplier/register",
+              "category": "Vexim Trade",
               "provider": {
                 "@id": "https://www.veximglobal.com/#organization"
               }

@@ -121,7 +121,7 @@ export function Footer() {
               {OPENING_HOURS_LABELS.map((line) => (
                 <li key={line}>{line}</li>
               ))}
-              <li className="text-amber-400 font-semibold pt-2">Hỗ trợ khẩn cấp: 24/7</li>
+              <li className="text-warning-ink font-semibold pt-2">Hỗ trợ khẩn cấp: 24/7</li>
             </ul>
           </div>
         </div>

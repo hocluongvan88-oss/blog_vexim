@@ -121,12 +121,12 @@ export default function PriorNoticePage() {
           </div>
 
           <div className="mt-8 max-w-3xl mx-auto">
-            <Card className="p-6 bg-amber-50 border-amber-200">
+            <Card className="p-6 bg-warning-soft border-warning-line">
               <div className="flex items-start gap-4">
-                <AlertTriangle className="w-6 h-6 text-amber-600 flex-shrink-0 mt-1" />
+                <AlertTriangle className="w-6 h-6 text-warning-ink flex-shrink-0 mt-1" />
                 <div>
-                  <h3 className="font-bold text-amber-800 mb-2">Lưu ý quan trọng</h3>
-                  <p className="text-amber-700">
+                  <h3 className="font-bold text-warning-ink mb-2">Lưu ý quan trọng</h3>
+                  <p className="text-warning-ink">
                     Prior Notice không được nộp quá 15 ngày trước khi hàng đến. 
                     Nếu có thay đổi (số container, ngày đến), phải cập nhật Prior Notice.
                   </p>
@@ -304,7 +304,7 @@ export default function PriorNoticePage() {
                   "Lưu confirmation number",
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <AlertTriangle className="w-5 h-5 text-amber-500 flex-shrink-0 mt-0.5" />
+                    <AlertTriangle className="w-5 h-5 text-warning-ink flex-shrink-0 mt-0.5" />
                     <span className="text-muted-foreground">{item}</span>
                   </li>
                 ))}

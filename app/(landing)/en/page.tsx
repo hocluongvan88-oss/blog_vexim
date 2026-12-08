@@ -12,7 +12,7 @@ const url = `${SITE_URL}/en`
 export const metadata: Metadata = {
   title: { absolute: SITE_TITLE },
   description: SITE_DESCRIPTION,
-  keywords: ["Vietnam food exporters", "international SEO", "export website design", "Vexim Trade B2B marketplace"],
+  keywords: ["export compliance", "FDA food facility registration", "GACC registration", "MFDS", "MoCRA", "US Agent", "FSVP", "export website"],
   manifest: null, // The root manifest is for the separate admin dashboard.
   alternates: { canonical: url, languages: languageUrls("home") },
   openGraph: {

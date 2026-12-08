@@ -203,12 +203,12 @@ export default function ProductListing() {
         </div>
 
         {/* Key Points */}
-        <div className="bg-amber-50 border-l-4 border-amber-600 p-6 rounded mb-12">
+        <div className="bg-warning-soft border-l-4 border-warning-ink p-6 rounded mb-12">
           <div className="flex gap-3 mb-3">
-            <AlertCircle className="w-6 h-6 text-amber-600 flex-shrink-0" />
-            <h3 className="font-semibold text-lg text-amber-900">Lưu ý quan trọng</h3>
+            <AlertCircle className="w-6 h-6 text-warning-ink flex-shrink-0" />
+            <h3 className="font-semibold text-lg text-warning-ink">Lưu ý quan trọng</h3>
           </div>
-          <ul className="space-y-2 text-amber-900 text-sm ml-9">
+          <ul className="space-y-2 text-warning-ink text-sm ml-9">
             <li>• Phải khai báo trong vòng 60 ngày sau khi bắt đầu sản xuất</li>
             <li>• Nếu trễ deadline, sản phẩm không được phép bán tại Hoa Kỳ</li>
             <li>• Phải cập nhật ngay khi có thay đổi về thành phần hoặc tên sản phẩm</li>
@@ -224,7 +224,7 @@ export default function ProductListing() {
           </p>
           <div className="flex gap-4 justify-center flex-wrap">
             <Button asChild size="lg" className="bg-cyan-600 hover:bg-cyan-700">
-              <Link href="/contact">Tư vấn miễn phí</Link>
+              <Link href="/#contact">Tư vấn miễn phí</Link>
             </Button>
             <Button asChild variant="outline" size="lg">
               <Link href="/services?tab=cosmetics">Xem các dịch vụ khác</Link>

@@ -1,676 +1,624 @@
-import type { ReactNode } from "react";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import Link from "next/link"
 import {
-  ADDRESS,
-  ORGANIZATION_NAME,
-  PHONE_DISPLAY,
-  PUBLIC_EMAIL,
-  SOCIAL_PROFILES,
-} from "@/lib/business-profile";
-import { VEXIM_PHONE_TEL_URL, VEXIM_ZALO_URL } from "@/lib/contact-info";
-import { HOME_MESSAGES } from "@/lib/home-i18n";
-import { HOME_HERO, HOME_SOLUTIONS } from "@/lib/homepage-content";
-import { homePath, privacyPath, type HomeLocale } from "@/lib/locale-routes";
-import { TRADE } from "@/lib/vexim-trade-content";
-import { ConsultationForm, ConsultationLink } from "./consultation-form";
-import { HeroReport, MarketReport, MiniChart } from "./report-graphics";
-import s from "./home.module.css";
+  CONSULTATION_OPTIONS,
+  HOME_FOOTER_LINKS,
+  HOME_CAPABILITY,
+  HOME_CASE,
+  HOME_CLIENTS,
+  HOME_CLIENT_LOGOS,
+  HOME_CONTACT,
+  HOME_HERO,
+  HOME_KNOWLEDGE,
+  HOME_SERVICES,
+  HOME_TRADE,
+  SERVICE_GROUPS,
+  type HomeLocale,
+} from "@/lib/home-page-content"
+import { ADDRESS, OPENING_HOURS_LABELS, PUBLIC_EMAIL } from "@/lib/business-profile"
+import { VEXIM_PHONE_DISPLAY, VEXIM_PHONE_TEL_URL } from "@/lib/contact-info"
+import { ConsultationLink, ConsultationForm } from "./consultation-form"
+import { HOME_CLIENT_MESSAGES } from "@/lib/home-client-i18n"
 
-type Props = { locale: HomeLocale };
-type Pairs = readonly (readonly [string, string])[];
-const art = "/home/export/";
-const caseLink = "/services/fda#case-libra";
-const exporterSearch =
-  "https://www.google.com/search?q=Vietnamese+food+exporters";
-const arrow = <ArrowRight size={16} strokeWidth={1.8} aria-hidden="true" />;
-const external = (
-  <ArrowUpRight size={16} strokeWidth={1.8} aria-hidden="true" />
-);
+/**
+ * Nội dung trang chủ, mỗi khối một bố cục riêng.
+ *
+ * Nguyên tắc thị giác (Corporate B2B Editorial): đường kẻ và khoảng trắng tách
+ * khối, không dùng card/badge/icon trang trí/số thứ tự/gradient/bóng đổ. Nhịp
+ * điệu đến từ việc đổi bố cục giữa các khối — hero hai cột có ảnh tràn, khách
+ * hàng là một hàng logo phẳng, dịch vụ là danh sách nhóm theo đường kẻ, dự án
+ * là ba bước có ảnh, Vexim Trade là khối navy duy nhất, năng lực là cột chữ và
+ * cột phạm vi, kiến thức là danh sách bài không khung, liên hệ là nền navy thứ
+ * hai với biểu mẫu thật.
+ */
 
-function SectionHead({
-  label,
-  title,
-  intro,
-  children,
-}: {
-  label: string;
-  title: string;
-  intro?: string;
-  children?: ReactNode;
-}) {
-  return (
-    <div className={s.sectionHead}>
-      <div>
-        <p className={s.eyebrow}>{label}</p>
-        <h2>{title}</h2>
-      </div>
-      {intro && <p className={s.lede}>{intro}</p>}
-      {children}
-    </div>
-  );
+interface Props {
+  locale: HomeLocale
 }
 
-function Points({
-  items,
-  numbered = false,
-}: {
-  items: Pairs;
-  numbered?: boolean;
-}) {
-  return (
-    <ul className={s.points}>
-      {items.map(([title, text], i) => (
-        <li key={title}>
-          {numbered && (
-            <span className={s.index} aria-hidden="true">
-              0{i + 1}
-            </span>
-          )}
-          <div>
-            <strong>{title}</strong>
-            <p>{text}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
-  );
-}
+const loc = (locale: HomeLocale) => (locale === "en" ? "/en" : "")
 
-function Photo({
-  name,
-  alt,
-  sizes = "(max-width: 800px) 92vw, 560px",
-  width = 800,
-  height = 436,
-}: {
-  name: string;
-  alt: string;
-  sizes?: string;
-  width?: number;
-  height?: number;
-}) {
-  return (
-    // srcSet có thêm bản 480w: thẻ cột hẹp trên mobile trước đây vẫn tải ảnh
-    // 800px (Lighthouse: "Ảnh chưa đúng kích thước", ~18 KB thừa mỗi ảnh).
-    <img
-      src={`/home/${name}-800.webp`}
-      srcSet={`/home/${name}-480.webp 480w, /home/${name}-800.webp 800w, /home/${name}.webp 1200w`}
-      sizes={sizes}
-      width={width}
-      height={height}
-      alt={alt}
-      loading="lazy"
-      decoding="async"
-    />
-  );
-}
+/* ------------------------------------------------------------------ */
+/* 1. Hero                                                             */
+/* ------------------------------------------------------------------ */
 
 export function HomeHero({ locale }: Props) {
-  const t = HOME_HERO[locale];
+  const t = HOME_HERO[locale]
+  const base = loc(locale)
   return (
-    <section className={`${s.hero} ${s.pattern}`} aria-labelledby="hero-title">
-      <svg
-        className={s.globe}
-        viewBox="0 0 640 640"
-        aria-hidden="true"
-        fill="none"
-        stroke="currentColor"
-      >
-        <circle cx="320" cy="320" r="305" />
-        <ellipse cx="320" cy="320" rx="184" ry="305" />
-        <ellipse cx="320" cy="320" rx="65" ry="305" />
-        <ellipse cx="320" cy="320" rx="305" ry="125" />
-        <ellipse cx="320" cy="320" rx="305" ry="232" />
-        <path d="M15 320h610M320 15v610" />
-      </svg>
-      <div className={s.heroInner}>
-        <div className={s.heroCopy}>
-          <p className={s.heroBadge}>
-            <b>B2B</b>
-            {t.badge}
-          </p>
-          <h1 id="hero-title">
-            {t.lead} <em>{t.accent}</em>
+    <section className="border-b border-rule">
+      <div className="ds-container grid items-center gap-10 py-12 md:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:gap-14">
+        <div>
+          <h1 className="max-w-[19ch] text-[2.1rem] font-semibold leading-[1.14] tracking-[-0.02em] text-ink sm:text-5xl lg:text-[3.25rem]">
+            {t.h1}
           </h1>
-          <p className={s.heroDescription}>{t.description}</p>
-          <div className={s.actions}>
-            <a
-              href={TRADE.register}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${s.button} ${s.gold}`}
-            >
-              {t.register}
-              {arrow}
+          <p className="mt-5 max-w-[54ch] text-[17px] leading-[1.65] text-ink-muted md:text-[19px]">
+            {t.lead}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a className="ds-btn ds-btn--primary" href={`${base}#services`}>
+              {t.primaryCta}
             </a>
-            <ConsultationLink
-              service="seo"
-              className={`${s.button} ${s.outline}`}
-            >
-              {t.consult}
+            <ConsultationLink className="ds-btn ds-btn--secondary" service="">
+              {t.secondaryCta}
             </ConsultationLink>
           </div>
-          <ul className={s.signals}>
-            {t.signals.map((signal) => (
-              <li key={signal}>{signal}</li>
+        </div>
+        <figure className="lg:-mr-[max(24px,calc((100vw-1200px)/2))]">
+          <img
+            src={t.image.src}
+            alt={t.image.alt}
+            width={t.image.width}
+            height={t.image.height}
+            className="h-auto w-full object-cover lg:h-[420px]"
+            fetchPriority="high"
+            decoding="async"
+          />
+        </figure>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Khách hàng — một hàng logo phẳng, không khung                    */
+/* ------------------------------------------------------------------ */
+
+export function HomeClients({ locale }: Props) {
+  const t = HOME_CLIENTS[locale]
+  return (
+    <section id="clients" aria-labelledby="clients-title" className="border-b border-rule">
+      <div className="ds-container py-10 md:py-12">
+        <div className="grid gap-6 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] md:items-center md:gap-12">
+          <div>
+            <h2
+              id="clients-title"
+              className="text-lg font-semibold leading-snug text-ink"
+            >
+              {t.title}
+            </h2>
+            <p className="mt-2 max-w-[46ch] text-[14px] leading-relaxed text-ink-faint">
+              {t.lead}
+            </p>
+            <Link className="mt-3 inline-block text-[14px] text-brand underline underline-offset-4 hover:text-primary" href={t.caseLink.href}>
+              {t.caseLink.label} <span aria-hidden="true">→</span>
+            </Link>
+          </div>
+          <ul className="flex flex-wrap items-center gap-x-8 gap-y-5 md:justify-end md:gap-x-10">
+            {HOME_CLIENT_LOGOS.map((logo) => (
+              <li key={logo.name}>
+                <img
+                  src={logo.src}
+                  alt={logo.name}
+                  width={logo.width}
+                  height={logo.height}
+                  className="h-7 w-auto max-w-[124px] object-contain md:h-8"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </li>
             ))}
           </ul>
         </div>
-        <HeroReport locale={locale} />
       </div>
     </section>
-  );
+  )
 }
 
-export function Partners({ locale }: Props) {
-  const brands = [
-    ["libra", "Libra"],
-    ["green-foods", "Green Foods"],
-    ["bimifoods", "BimiFoods"],
-    ["dann-food", "Dann Food"],
-    ["pham-gia", "Pham Gia"],
-  ];
-  return (
-    <section className={s.partners} aria-label={HOME_MESSAGES[locale].partners}>
-      <div className={s.container}>
-        <p className={s.eyebrow}>{HOME_MESSAGES[locale].partners}</p>
-        <ul>
-          {brands.map(([id, name]) => (
-            <li key={id}>
-              <img
-                src={`${art}logo-${id}.webp`}
-                width={120}
-                height={42}
-                alt={name}
-                loading="lazy"
-                decoding="async"
-              />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
+/* ------------------------------------------------------------------ */
+/* 3. Dịch vụ — danh sách nhóm theo đường kẻ                           */
+/* ------------------------------------------------------------------ */
 
-export function CoreSolutions({ locale }: Props) {
-  const t = HOME_MESSAGES[locale].solutions;
+export function HomeServices({ locale }: Props) {
+  const t = HOME_SERVICES[locale]
+  const groups = SERVICE_GROUPS[locale]
   return (
-    <section id="solutions" className={`${s.section} ${s.paper}`}>
-      <div className={s.container}>
-        <SectionHead {...t} />
-        <div className={s.solutionGrid}>
-          {HOME_SOLUTIONS[locale].map((item, i) => (
-            <article key={item.id} className={s.solution}>
-              <p className={s.eyebrow}>
-                0{i + 1} <span>/</span> {item.label}
-              </p>
-              <h3>
-                <a href={`#${item.id}`}>
-                  {item.name}
-                  <span className={s.circleLink}>{arrow}</span>
-                </a>
-              </h3>
-              <p>{item.description}</p>
-              {i === 0 ? (
-                <a
-                  className={s.tradeScreen}
-                  href="https://www.veximtrade.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <img
-                    src={`${art}veximtrade-marketplace.webp`}
-                    alt={t.screen}
-                    width={760}
-                    height={312}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </a>
-              ) : i === 1 ? (
-                <MiniChart />
-              ) : (
-                <div className={s.wireframe} aria-hidden="true">
-                  <div className={s.windowBar}>
-                    <i />
-                    <i />
-                    <i />
+    <section id="services" className="ds-section border-b border-rule">
+      {/*
+        Neo tương thích cho các liên kết cũ. `#solutions` và `#the-gap` từng là
+        hai khối riêng trên trang chủ cũ, cách SEO/website là các mục `#seo`,
+        `#website`. Nội dung tương ứng nay nằm trong khối dịch vụ, nên các id cũ
+        vẫn được giữ để liên kết ngoài, bài blog và thanh điều hướng cũ không
+        rơi vào khoảng không. Không tạo thêm nội dung, chỉ giữ đích.
+      */}
+      <span id="solutions" />
+      <span id="the-gap" />
+      <div className="ds-container">
+        <div className="grid gap-6 md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:gap-14">
+          <h2 className="text-[1.7rem] font-semibold leading-tight text-ink md:text-[2.1rem]">
+            {t.title}
+          </h2>
+          <p className="max-w-[62ch] self-end text-[16px] leading-[1.7] text-ink-muted">
+            {t.lead}
+          </p>
+        </div>
+
+        <div className="mt-12 space-y-10">
+          {groups.map((group) => (
+            <article
+              key={group.id}
+              className="grid gap-5 border-t border-rule-strong pt-6 md:grid-cols-[minmax(0,340px)_minmax(0,1fr)] md:gap-14"
+            >
+              <div>
+                <h3 className="text-[1.25rem] font-semibold text-ink">
+                  {group.id === "trade" ? (
+                    <Link className="hover:text-brand" href="/services/export-sales">
+                      {group.name}
+                    </Link>
+                  ) : (
+                    group.name
+                  )}
+                </h3>
+                <p className="mt-2 max-w-[40ch] text-[15px] leading-relaxed text-ink-muted">
+                  {group.summary}
+                </p>
+              </div>
+              <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+                {group.markets.map((market) => (
+                  <div key={market.id}>
+                    {/* Neo tương thích: các liên kết cũ `/#website` và `/#seo`
+                        (header cũ, blog, liên kết ngoài) vẫn có đích. */}
+                    {market.id === "market-dev" && (
+                      <>
+                        <span id="website" />
+                        <span id="seo" />
+                      </>
+                    )}
+                    <p className="text-[13px] font-medium text-ink-faint">
+                      {market.name}
+                    </p>
+                    <ul className="mt-2 space-y-1.5">
+                      {market.links.map((link) => (
+                        <li key={link.href}>
+                          <Link
+                            className="text-[15px] text-ink hover:text-brand hover:underline underline-offset-4"
+                            href={link.href}
+                          >
+                            {link.name}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                  <div>
-                    <b />
-                    <span />
-                    <span />
-                    <em />
-                  </div>
-                </div>
-              )}
+                ))}
+              </div>
             </article>
           ))}
         </div>
       </div>
     </section>
-  );
+  )
 }
 
-export function Marketplace({ locale }: Props) {
-  const t = HOME_MESSAGES[locale].trade;
-  return (
-    <section id="trade" className={`${s.section} ${s.trade} ${s.pattern}`}>
-      <div className={s.container}>
-        <SectionHead {...t} />
-        <div className={s.tradeSteps}>
-          <figure className={s.map}>
-            <div>
-              <span className={s.eyebrow}>{t.mapTitle}</span>
-              <small>VN → GLOBAL</small>
-            </div>
-            <img
-              src={`${art}routes.svg`}
-              alt={t.mapAlt}
-              width={680}
-              height={310}
-              loading="lazy"
-            />
-            <figcaption>{t.mapNote}</figcaption>
-          </figure>
-          <div>
-            <h3 className={s.eyebrow}>{t.stepsLabel}</h3>
-            <ol className={s.steps}>
-              {t.steps.map(([title, body], i) => (
-                <li key={title}>
-                  <span aria-hidden="true">{i + 1}</span>
-                  <div>
-                    <h4>{title}</h4>
-                    <p>{body}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-        <div className={s.tradeBenefits}>
-          <figure className={s.meeting}>
-            <Photo name="buyer-meeting" alt={t.photoAlt} />
-            <figcaption>
-              <small>VEXIM TRADE / B2B</small>
-              {t.photoCaption}
-            </figcaption>
-          </figure>
-          <div>
-            <h3 className={s.subhead}>{t.benefitsTitle}</h3>
-            <Points items={t.benefits} />
-            <div className={s.actions}>
-              <a
-                className={`${s.button} ${s.gold}`}
-                href={TRADE.register}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {HOME_HERO[locale].register}
-                {arrow}
-              </a>
-              <a
-                className={`${s.button} ${s.outline}`}
-                href="https://www.veximtrade.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {t.visit}
-                {external}
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+/* ------------------------------------------------------------------ */
+/* 4. Dự án đã triển khai — ba bước có ảnh                             */
+/* ------------------------------------------------------------------ */
 
-export function InternationalSEO({ locale }: Props) {
-  const t = HOME_MESSAGES[locale].seo;
+export function HomeCase({ locale }: Props) {
+  const t = HOME_CASE[locale]
   return (
-    <section id="seo" className={`${s.section} ${s.paper}`}>
-      <div className={s.container}>
-        <SectionHead {...t} />
-        <MarketReport locale={locale} />
-        <div id="the-gap" className={s.gap}>
-          <div>
-            <h3 className={s.subhead}>{t.gap}</h3>
-            <p>{t.gapIntro}</p>
-          </div>
-          <Points items={t.gaps} numbered />
-        </div>
-        <h3 className={s.subhead}>{t.work}</h3>
-        <ol className={s.work}>
-          {t.items.map(([title, text], i) => (
-            <li key={title}>
-              <b aria-hidden="true">0{i + 1}</b>
-              <h4>{title}</h4>
-              <p>{text}</p>
+    <section id="projects" className="ds-section border-b border-rule">
+      <div className="ds-container">
+        <h2 className="max-w-[24ch] text-[1.7rem] font-semibold leading-tight text-ink md:text-[2.1rem]">
+          {t.title}
+        </h2>
+        <p className="mt-4 max-w-[68ch] text-[16px] leading-[1.7] text-ink-muted">
+          {t.lead}
+        </p>
+
+        <ol className="mt-10 grid gap-8 md:grid-cols-3 md:gap-6">
+          {t.steps.map((step) => (
+            <li key={step.title}>
+              <img
+                src={step.image}
+                srcSet={step.srcSet}
+                sizes="(max-width: 767px) 92vw, 33vw"
+                alt={step.alt}
+                className="aspect-[3/2] w-full object-cover"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3 className="mt-4 text-[1.05rem] font-semibold text-ink">
+                {step.title}
+              </h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-muted">
+                {step.text}
+              </p>
             </li>
           ))}
         </ol>
-        <div className={`${s.geo} ${s.pattern}`}>
-          <div>
-            <p className={s.eyebrow}>{t.geo}</p>
-            <h3>{t.geoTitle}</h3>
-            <p>{t.geoText}</p>
-            <small>{t.noPromise}</small>
-            <ConsultationLink service="seo" className={`${s.button} ${s.gold}`}>
-              {t.cta}
-              {arrow}
-            </ConsultationLink>
-          </div>
-          <div className={s.searchEvidence}>
-            <p className={s.searchEyebrow}>{t.search.label}</p>
-            <h4>{t.search.query}</h4>
-            <p>{t.search.note}</p>
-            <a href={exporterSearch} target="_blank" rel="noopener noreferrer">
-              {t.search.link} {external}
-            </a>
-          </div>
+
+        <div className="mt-10 border-t border-rule pt-5">
+          <ul className="space-y-1 text-[14px] leading-relaxed text-ink-faint">
+            {t.disclaimers.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+          <Link
+            className="mt-3 inline-block text-[15px] text-brand underline underline-offset-4 hover:text-primary"
+            href={t.link.href}
+          >
+            {t.link.label} <span aria-hidden="true">→</span>
+          </Link>
         </div>
       </div>
     </section>
-  );
+  )
 }
 
-export function ExportWebsite({ locale }: Props) {
-  const t = HOME_MESSAGES[locale].website;
-  const exampleHost = t.exampleUrl
-    .replace(/^https?:\/\//, "")
-    .replace(/\/$/, "");
+/* ------------------------------------------------------------------ */
+/* 5. Vexim Trade — khối navy duy nhất ở thân trang                    */
+/* ------------------------------------------------------------------ */
+
+export function HomeTrade({ locale }: Props) {
+  const t = HOME_TRADE[locale]
   return (
-    <section id="website" className={`${s.section} ${s.white}`}>
-      <div className={`${s.container} ${s.website}`}>
+    <section id="trade" className="bg-primary text-white">
+      <div className="ds-container grid items-center gap-10 py-14 md:py-20 lg:grid-cols-2 lg:gap-16">
         <div>
-          <p className={s.eyebrow}>{t.label}</p>
-          <h2>{t.title}</h2>
-          <p className={s.lede}>{t.intro}</p>
-          <Points items={t.features} />
-          <ConsultationLink service="website" className={s.button}>
-            {t.cta}
-            {arrow}
-          </ConsultationLink>
-        </div>
-        <aside className={s.websiteExample} aria-label={t.exampleName}>
-          <div className={s.exampleCard}>
-            <span className={s.exampleUrl}>{exampleHost}</span>
-            <h3>{t.exampleName}</h3>
-            <p>{t.exampleText}</p>
+          <h2 className="max-w-[26ch] text-[1.6rem] font-semibold leading-tight md:text-[2rem]">
+            {t.title}
+          </h2>
+          <p className="mt-4 max-w-[58ch] text-[16px] leading-[1.7] text-[color:var(--ds-on-navy-muted)]">
+            {t.text}
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link className="ds-btn ds-btn--on-navy" href={t.primary.href}>
+              {t.primary.label}
+            </Link>
             <a
-              className={s.exampleLink}
-              href={t.exampleUrl}
+              className="ds-btn ds-btn--quiet-on-navy"
+              href={t.secondary.href}
               target="_blank"
               rel="noopener noreferrer"
             >
-              {t.exampleLink} {external}
+              {t.secondary.label} <span aria-hidden="true">↗</span>
             </a>
           </div>
-        </aside>
-      </div>
-    </section>
-  );
-}
-
-export function Delivery({ locale }: Props) {
-  const { process, audience, why } = HOME_MESSAGES[locale];
-  return (
-    <>
-      <section className={`${s.section} ${s.paper}`}>
-        <div className={s.container}>
-          <div className={s.centerHead}>
-            <p className={s.eyebrow}>{process.label}</p>
-            <h2>{process.title}</h2>
-          </div>
-          <ol className={s.timeline}>
-            {process.steps.map(([title, text], i) => (
-              <li key={title}>
-                <span>0{i + 1}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </li>
-            ))}
-          </ol>
         </div>
-      </section>
-      <section id="audience" className={`${s.section} ${s.white}`}>
-        <div className={`${s.container} ${s.audience}`}>
-          <figure className={s.audiencePhoto}>
+        <figure>
+          <a href={t.image.href} target="_blank" rel="noopener noreferrer">
             <img
-              src={`${art}food-processing-team.webp`}
-              alt={audience.alt}
-              width={750}
-              height={499}
+              src={t.image.src}
+              alt={t.image.alt}
+              width={t.image.width}
+              height={t.image.height}
+              className="h-auto w-full"
               loading="lazy"
               decoding="async"
             />
-          </figure>
-          <div>
-            <p className={s.eyebrow}>{audience.label}</p>
-            <h2>{audience.title}</h2>
-            <Points items={audience.items} numbered />
-          </div>
-        </div>
-      </section>
-      <section className={`${s.section} ${s.why} ${s.pattern}`}>
-        <div className={s.container}>
-          <SectionHead label={why.label} title={why.title}>
-            <a href="#contact" className={`${s.button} ${s.gold}`}>
-              {locale === "vi"
-                ? "Nhận tư vấn miễn phí"
-                : "Get a free consultation"}
-              {arrow}
-            </a>
-          </SectionHead>
-          <ol>
-            {why.items.map(([title, text], i) => (
-              <li key={title}>
-                <b aria-hidden="true">0{i + 1}</b>
-                <h3>{title}</h3>
-                <p>{text}</p>
+          </a>
+          <figcaption className="mt-2 text-[13px] text-[color:var(--ds-on-navy-muted)]">
+            {t.caption}
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* 6. Năng lực & kinh nghiệm                                           */
+/* ------------------------------------------------------------------ */
+
+export function HomeCapability({ locale }: Props) {
+  const t = HOME_CAPABILITY[locale]
+  return (
+    <section className="ds-section border-b border-rule">
+      <div className="ds-container grid gap-10 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-16">
+        <div>
+          <h2 className="text-[1.7rem] font-semibold leading-tight text-ink md:text-[2.1rem]">
+            {t.title}
+          </h2>
+          <p className="mt-4 max-w-[62ch] text-[16px] leading-[1.7] text-ink-muted">
+            {t.lead}
+          </p>
+
+          <ol className="mt-8 divide-y divide-rule border-y border-rule">
+            {t.steps.map((step) => (
+              <li
+                key={step.title}
+                className="grid gap-1 py-4 sm:grid-cols-[minmax(0,240px)_minmax(0,1fr)] sm:gap-8"
+              >
+                <h3 className="text-[15px] font-semibold text-ink">
+                  {step.title}
+                </h3>
+                <p className="text-[15px] leading-relaxed text-ink-muted">
+                  {step.text}
+                </p>
               </li>
             ))}
           </ol>
         </div>
-      </section>
-    </>
-  );
-}
 
-export function ProjectsAndNews({ locale }: Props) {
-  const { project, legal, news } = HOME_MESSAGES[locale];
-  const images = [
-    "/images/fda/libra-factory.webp",
-    `${art}dossier-detail.webp`,
-    `${art}registration-detail.webp`,
-  ];
-  const topics = ["Tin tức thị trường", "FDA", "GACC"];
-  const photos = ["port-logistics", "quality-lab", "warehouse-loading"];
-  return (
-    <>
-      <section className={`${s.section} ${s.paper}`}>
-        <div className={s.container}>
-          <SectionHead {...project} />
-          <div className={s.cases}>
-            {project.cards.map(([label, title, text], i) => (
-              <article key={label}>
-                <div>
-                  <img
-                    src={images[i]}
-                    width={660}
-                    height={345}
-                    alt={label + " · Libra Vietnam"}
-                    loading="lazy"
-                  />
-                  <span>{label}</span>
-                </div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-          <a className={s.textLink} href={caseLink}>
-            {project.link}
-            {arrow}
-          </a>
-          <div className={s.legal} id="services">
-            <div>
-              <p className={s.eyebrow}>{legal.label}</p>
-              <h3>{legal.title}</h3>
-              <p>{legal.intro}</p>
-            </div>
-            <div className={s.actions}>
-              <a className={s.button} href="/services/fda">
-                {legal.fda}
-              </a>
-              <a className={`${s.button} ${s.outline}`} href="/services/gacc">
-                {legal.gacc}
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="news" className={`${s.section} ${s.white}`}>
-        <div className={s.container}>
-          <SectionHead label={news.label} title={news.title}>
-            <a className={s.textLink} href="/blog">
-              {news.all}
-              {arrow}
-            </a>
-          </SectionHead>
-          <div className={s.newsGrid}>
-            {news.cards.map(([tag, title], i) => (
-              <a
-                href={`/blog/category/${encodeURIComponent(topics[i])}`}
-                key={tag}
-              >
-                <Photo
-                  name={photos[i]}
-                  alt=""
-                  width={480}
-                  height={262}
-                  sizes="(max-width: 620px) 92vw, (max-width: 1020px) 46vw, 300px"
-                />
-                <div>
-                  <span className={s.eyebrow}>{tag}</span>
-                  <h3>{title}</h3>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
-  );
-}
-
-export function FAQAndContact({ locale }: Props) {
-  const { faq, contact } = HOME_MESSAGES[locale];
-  return (
-    <>
-      <section id="faq" className={`${s.section} ${s.paper}`}>
-        <div className={`${s.container} ${s.faq}`}>
-          <div>
-            <p className={s.eyebrow}>{faq.label}</p>
-            <h2>{faq.title}</h2>
-            <p>
-              {faq.hotline} <a href={VEXIM_PHONE_TEL_URL}>{PHONE_DISPLAY}</a>.
+        <aside className="lg:border-l lg:border-rule lg:pl-12">
+          <div className="border-b border-rule pb-6">
+            <p className="text-[2.6rem] font-semibold leading-none tracking-tight text-primary">
+              {t.proof.value}
+            </p>
+            <p className="mt-2 max-w-[30ch] text-[15px] leading-relaxed text-ink-muted">
+              {t.proof.label}
             </p>
           </div>
-          <div className={s.questions}>
-            {faq.items.map(([q, answer], i) => (
-              <details name="home-faq" key={q} open={i === 0}>
-                <summary>{q}</summary>
-                <p>{answer}</p>
-              </details>
+          <h3 className="mt-6 text-[15px] font-semibold text-ink">
+            {t.scope.title}
+          </h3>
+          <ul className="mt-3 space-y-2">
+            {t.scope.items.map((item) => (
+              <li
+                key={item}
+                className="border-b border-rule pb-2 text-[15px] leading-relaxed text-ink-muted last:border-0"
+              >
+                {item}
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
-      <section
-        id="contact"
-        className={`${s.section} ${s.contact} ${s.pattern}`}
-      >
-        <div className={`${s.container} ${s.contactInner}`}>
-          <div>
-            <p className={s.eyebrow}>{contact.label}</p>
-            <h2>{contact.title}</h2>
-            <p className={s.lede}>{contact.intro}</p>
-            <div className={s.contactLinks}>
-              <a href={VEXIM_PHONE_TEL_URL}>
-                <small>Hotline</small>
-                {PHONE_DISPLAY}
-              </a>
-              <a href={VEXIM_ZALO_URL}>
-                <small>Zalo</small>
-                {contact.zalo} ↗
-              </a>
-            </div>
-          </div>
-          <ConsultationForm locale={locale} options={HOME_SOLUTIONS[locale]} />
-        </div>
-      </section>
-    </>
-  );
+          </ul>
+        </aside>
+      </div>
+    </section>
+  )
 }
 
-export function HomeFooter({ locale }: Props) {
-  const t = HOME_MESSAGES[locale].footer;
-  const base = homePath(locale);
+/* ------------------------------------------------------------------ */
+/* 7. Kiến thức — danh sách bài, không khung card                      */
+/* ------------------------------------------------------------------ */
+
+export function HomeKnowledge({ locale }: Props) {
+  const t = HOME_KNOWLEDGE[locale]
   return (
-    <footer className={s.footer}>
-      <div className={s.container}>
-        <div className={s.footerGrid}>
+    <section id="insights" className="ds-section border-b border-rule">
+      <div className="ds-container grid gap-8 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-16">
+        <div>
+          <h2 className="text-[1.4rem] font-semibold leading-snug text-ink md:text-[1.7rem]">
+            {t.title}
+          </h2>
+          <p className="mt-3 max-w-[38ch] text-[15px] leading-relaxed text-ink-muted">
+            {t.lead}
+          </p>
+          <Link
+            className="mt-4 inline-block text-[15px] text-brand underline underline-offset-4 hover:text-primary"
+            href={t.all.href}
+          >
+            {t.all.label} <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+        <ul className="divide-y divide-rule border-y border-rule">
+          {t.topics.map((topic) => (
+            <li key={topic.href}>
+              <Link className="group grid gap-1 py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:gap-6" href={topic.href}>
+                <h3 className="text-[17px] font-medium leading-snug text-ink group-hover:text-brand">
+                  {topic.name}
+                </h3>
+                <p className="text-[14px] leading-relaxed text-ink-faint">
+                  {topic.note}
+                </p>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* 8. Liên hệ — nền navy thứ hai, biểu mẫu thật                        */
+/* ------------------------------------------------------------------ */
+
+export function HomeContact({ locale }: Props) {
+  const t = HOME_CONTACT[locale]
+  const form = HOME_CLIENT_MESSAGES[locale].form
+  return (
+    <section id="contact" className="bg-primary text-white">
+      <div className="ds-container grid gap-10 py-14 md:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)] lg:gap-16">
+        <div>
+          <h2 className="max-w-[22ch] text-[1.6rem] font-semibold leading-tight md:text-[2rem]">
+            {t.title}
+          </h2>
+          <p className="mt-4 max-w-[52ch] text-[16px] leading-[1.7] text-[color:var(--ds-on-navy-muted)]">
+            {t.lead}
+          </p>
+          <dl className="mt-8 space-y-3 border-t border-white/25 pt-6 text-[15px]">
+            <div>
+              <dt className="text-[13px] text-[color:var(--ds-on-navy-muted)]">
+                Hotline / Zalo
+              </dt>
+              <dd>
+                <a className="underline underline-offset-4" href={VEXIM_PHONE_TEL_URL}>
+                  {VEXIM_PHONE_DISPLAY}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[13px] text-[color:var(--ds-on-navy-muted)]">
+                Email
+              </dt>
+              <dd>
+                <a className="underline underline-offset-4" href={`mailto:${PUBLIC_EMAIL}`}>
+                  {PUBLIC_EMAIL}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[13px] text-[color:var(--ds-on-navy-muted)]">
+                Địa chỉ
+              </dt>
+              <dd>
+                {ADDRESS.streetAddress}, {ADDRESS.addressLocality}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[13px] text-[color:var(--ds-on-navy-muted)]">
+                Giờ làm việc
+              </dt>
+              <dd className="space-y-0.5">
+                {OPENING_HOURS_LABELS.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          </dl>
+        </div>
+        <div>
+          <ConsultationForm
+            locale={locale}
+            options={CONSULTATION_OPTIONS[locale]}
+            labels={{
+              company: form.company,
+              companyHint: form.companyHint,
+              phone: form.phone,
+              email: form.email,
+              website: form.website,
+              service: form.service,
+              choose: form.choose,
+              markets: form.markets,
+              marketsHint: form.marketsHint,
+              submit: form.submit,
+            }}
+          />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* 9. Footer                                                           */
+/* ------------------------------------------------------------------ */
+
+export function HomeFooter({ locale }: Props) {
+  const t = HOME_CLIENT_MESSAGES[locale]
+  return (
+    <footer className="bg-white">
+      <div className="ds-container py-12">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
-            <h2>{t.company}</h2>
-            <p>VEXIM GLOBAL CO., LTD.</p>
-            <address>
-              {ADDRESS.streetAddress}
-              <br />
-              {ADDRESS.addressLocality}, {t.country}
-            </address>
+            <img
+              src="/brand/logo-320.webp"
+              alt="Vexim Global"
+              width={320}
+              height={205}
+              className="h-9 w-auto"
+              loading="lazy"
+            />
+            <p className="mt-4 max-w-[34ch] text-[14px] leading-relaxed text-ink-muted">
+              {locale === "en"
+                ? "Export compliance and international market development for Vietnamese manufacturers."
+                : "Tuân thủ xuất khẩu và phát triển thị trường quốc tế cho doanh nghiệp sản xuất Việt Nam."}
+            </p>
+            <p className="mt-4 text-[14px] leading-relaxed text-ink-faint">
+              {ADDRESS.streetAddress}, {ADDRESS.addressLocality}
+            </p>
           </div>
+
+          <nav aria-label={t.nav.services}>
+            <p className="text-[13px] font-medium text-ink-faint">
+              {t.nav.services}
+            </p>
+            <ul className="mt-3 space-y-1.5">
+              {HOME_FOOTER_LINKS[locale].map((link) => (
+                <li key={link.href}>
+                  <Link
+                    className="text-[14px] text-ink-muted hover:text-brand hover:underline underline-offset-4"
+                    href={link.href}
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label={t.nav.news}>
+            <p className="text-[13px] font-medium text-ink-faint">{t.nav.news}</p>
+            <ul className="mt-3 space-y-1.5">
+              <li>
+                <Link className="text-[14px] text-ink-muted hover:text-brand" href="/blog">
+                  {locale === "en" ? "All articles" : "Tất cả bài viết"}
+                </Link>
+              </li>
+              <li>
+                <Link className="text-[14px] text-ink-muted hover:text-brand" href="/gioi-thieu">
+                  {t.nav.about}
+                </Link>
+              </li>
+              <li>
+                <Link className="text-[14px] text-ink-muted hover:text-brand" href="/client-portal">
+                  {t.nav.loginClient}
+                </Link>
+              </li>
+              <li>
+                <Link className="text-[14px] text-ink-muted hover:text-brand" href="/admin/login">
+                  {t.nav.loginAdmin}
+                </Link>
+              </li>
+            </ul>
+          </nav>
+
           <div>
-            <h3>{t.solutions}</h3>
-            {HOME_SOLUTIONS[locale].map((x) => (
-              <a key={x.id} href={`${base}#${x.id}`}>
-                {x.name}
-              </a>
-            ))}
+            <p className="text-[13px] font-medium text-ink-faint">
+              {locale === "en" ? "Contact" : "Liên hệ"}
+            </p>
+            <ul className="mt-3 space-y-1.5 text-[14px] text-ink-muted">
+              <li>
+                <a className="hover:text-brand" href={VEXIM_PHONE_TEL_URL}>
+                  {VEXIM_PHONE_DISPLAY}
+                </a>
+              </li>
+              <li>
+                <a className="hover:text-brand" href={`mailto:${PUBLIC_EMAIL}`}>
+                  {PUBLIC_EMAIL}
+                </a>
+              </li>
+              {OPENING_HOURS_LABELS.map((line) => (
+                <li key={line} className="text-ink-faint">
+                  {line}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-10 flex flex-col gap-3 border-t border-rule pt-6 text-[13px] text-ink-faint sm:flex-row sm:items-center sm:justify-between">
+          <p>
+            © {new Date().getFullYear()} Công ty TNHH Vexim Global
+          </p>
+          <div className="flex flex-wrap gap-4">
+            <Link className="hover:text-ink" href={locale === "en" ? "/en/privacy" : "/privacy"}>
+              {locale === "en" ? "Privacy" : "Chính sách bảo mật"}
+            </Link>
             <a
-              href="https://www.veximtrade.com/"
+              className="hover:text-ink"
+              href="https://zalo.me/0373685634"
               target="_blank"
               rel="noopener noreferrer"
             >
-              veximtrade.com ↗
+              Zalo OA
             </a>
           </div>
-          <div>
-            <h3>{t.resources}</h3>
-            <a href="/services/fda">FDA</a>
-            <a href="/services/gacc">GACC</a>
-            <a href="/services/us-agent">US Agent</a>
-            <a href="/services/cosmetics/mocra-registration">MoCRA</a>
-            <a href="/blog">{t.blog}</a>
-            <a href="/client-portal">{t.portal}</a>
-          </div>
-          <div>
-            <h3>{t.contact}</h3>
-            <a href={VEXIM_PHONE_TEL_URL}>{PHONE_DISPLAY}</a>
-            <a href={`mailto:${PUBLIC_EMAIL}`}>{PUBLIC_EMAIL}</a>
-            <a href={SOCIAL_PROFILES.facebook}>Facebook ↗</a>
-            <a href={SOCIAL_PROFILES.linkedin}>LinkedIn ↗</a>
-          </div>
-        </div>
-        <div className={s.footerBottom}>
-          <span>
-            © {new Date().getFullYear()} {ORGANIZATION_NAME}. {t.rights}
-          </span>
-          <a href={privacyPath(locale)}>{t.privacy}</a>
         </div>
       </div>
     </footer>
-  );
+  )
 }

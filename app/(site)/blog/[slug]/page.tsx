@@ -402,10 +402,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                   <BlogInternalLinks category={post.category} />
                 </div>
 
-                <div className="relative mt-16 p-8 md:p-10 rounded-2xl bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white text-center overflow-hidden">
+                <div className="relative mt-16 p-8 md:p-10 rounded-[2px] bg-navy-900 text-white text-center overflow-hidden">
                   {/* Điểm nhấn xanh nhạt trang trí */}
-                  <div className="pointer-events-none absolute -top-16 -right-10 w-56 h-56 rounded-full bg-sky-400/20 blur-3xl" aria-hidden="true" />
-                  <div className="pointer-events-none absolute -bottom-20 -left-10 w-56 h-56 rounded-full bg-amber-400/10 blur-3xl" aria-hidden="true" />
                   <div className="relative">
                     <h3 className="text-2xl font-bold mb-4">Cần tư vấn thêm về dịch vụ này?</h3>
                     <p className="text-white/85 mb-6 max-w-2xl mx-auto leading-relaxed">

@@ -45,7 +45,7 @@ export function ExportSalesFaq() {
         <AccordionItem
           key={index}
           value={`faq-${index}`}
-          className="border border-border/80 rounded-xl px-4 sm:px-5 py-1 sm:py-2 bg-card hover:border-primary/40 transition-colors shadow-xs"
+          className="border border-border/80 rounded-[2px] px-4 sm:px-5 py-1 sm:py-2 bg-card hover:border-primary/40 transition-colors shadow-xs"
         >
           <AccordionTrigger className="text-left text-sm sm:text-base font-semibold text-foreground hover:no-underline py-3.5 sm:py-4 leading-snug">
             {faq.q}

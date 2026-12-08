@@ -47,8 +47,8 @@ export async function RecentPosts({ limit = 5, excludePostId }: RecentPostsProps
       <div className="relative overflow-hidden bg-gradient-to-r from-navy-900 to-navy-800 px-6 py-4">
         <div className="pointer-events-none absolute -right-6 -top-8 h-28 w-28 rounded-full bg-sky-400/20 blur-2xl" aria-hidden="true" />
         <div className="relative flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-400/20">
-            <Clock className="h-4 w-4 text-amber-400" aria-hidden="true" />
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand/15">
+            <Clock className="h-4 w-4 text-warning-ink" aria-hidden="true" />
           </span>
           <h2 id="recent-posts-title" className="text-lg font-bold text-white">Bài viết mới nhất</h2>
         </div>

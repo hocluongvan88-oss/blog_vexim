@@ -11,7 +11,7 @@ export function BlogSidebarRail({ children, className, offsetElementId }: { chil
         role="region"
         aria-label="Bài viết mới và dịch vụ tư vấn"
         tabIndex={0}
-        className="space-y-6 rounded-xl px-px pb-px outline-offset-2 lg:max-h-[calc(100vh-var(--blog-sidebar-top,6rem)-1rem)] lg:overflow-y-auto lg:overscroll-y-contain supports-[height:100dvh]:lg:max-h-[calc(100dvh-var(--blog-sidebar-top,6rem)-1rem)] [scrollbar-width:thin]"
+        className="space-y-6 rounded-[2px] px-px pb-px outline-offset-2 lg:max-h-[calc(100vh-var(--blog-sidebar-top,6rem)-1rem)] lg:overflow-y-auto lg:overscroll-y-contain supports-[height:100dvh]:lg:max-h-[calc(100dvh-var(--blog-sidebar-top,6rem)-1rem)] [scrollbar-width:thin]"
       >
         {children}
       </div>

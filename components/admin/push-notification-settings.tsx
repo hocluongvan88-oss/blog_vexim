@@ -72,7 +72,7 @@ export function PushNotificationSettings() {
   return (
     <Card className="p-6">
       <div className="flex items-center gap-2 mb-4">
-        <Bell className="h-5 w-5 text-orange-600" />
+        <Bell className="h-5 w-5 text-brand" />
         <h3 className="text-lg font-semibold">Thông Báo Push</h3>
         {isSubscribed && (
           <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
@@ -107,8 +107,8 @@ export function PushNotificationSettings() {
                 )}
                 {permission === "default" && (
                   <>
-                    <AlertCircle className="h-4 w-4 text-amber-600" />
-                    <span className="text-sm text-amber-600">Chưa quyết định</span>
+                    <AlertCircle className="h-4 w-4 text-warning-ink" />
+                    <span className="text-sm text-warning-ink">Chưa quyết định</span>
                   </>
                 )}
               </div>

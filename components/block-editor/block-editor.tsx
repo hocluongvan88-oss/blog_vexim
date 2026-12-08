@@ -1178,7 +1178,7 @@ export function BlockEditor({ value, onChange, onSelectBlock }: BlockEditorProps
     <div
       ref={containerRef}
       tabIndex={-1}
-      className="block-editor-container min-w-0 w-full border rounded-xl bg-white min-h-[560px] flex flex-col shadow-xs outline-none"
+      className="block-editor-container min-w-0 w-full border rounded-[2px] bg-white min-h-[560px] flex flex-col shadow-xs outline-none"
       onClick={() => {
         selectBlock(null)
         clearBlockSelection()
@@ -1407,7 +1407,7 @@ export function BlockEditor({ value, onChange, onSelectBlock }: BlockEditorProps
       {/* Nhắc nhở vừa tự động chuyển khối theo cú pháp Markdown (giống Word / Google Docs) */}
       {autoConvertNotice && (
         <div
-          className="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 bg-amber-50 px-3 py-1.5 text-xs text-amber-900"
+          className="flex flex-wrap items-center justify-between gap-2 border-b border-warning-line bg-warning-soft px-3 py-1.5 text-xs text-warning-ink"
           onClick={(e) => e.stopPropagation()}
         >
           <span className="flex items-center gap-1.5">
@@ -1430,7 +1430,7 @@ export function BlockEditor({ value, onChange, onSelectBlock }: BlockEditorProps
               type="button"
               variant="ghost"
               size="sm"
-              className="h-7 px-2 text-xs text-amber-900 hover:bg-amber-100 hover:text-amber-900"
+              className="h-7 px-2 text-xs text-warning-ink hover:bg-warning-soft hover:text-warning-ink"
               onClick={() => setMarkdownShortcuts(false)}
               title="Tắt vĩnh viễn việc tự chuyển khi gõ ## , - , 1. , >"
             >
@@ -1440,7 +1440,7 @@ export function BlockEditor({ value, onChange, onSelectBlock }: BlockEditorProps
               type="button"
               variant="ghost"
               size="sm"
-              className="h-7 w-7 p-0 text-amber-900 hover:bg-amber-100 hover:text-amber-900"
+              className="h-7 w-7 p-0 text-warning-ink hover:bg-warning-soft hover:text-warning-ink"
               onClick={clearAutoConvertNotice}
               title="Đóng"
             >

@@ -41,13 +41,13 @@ const SEVERITY_ORDER: Record<IssueSeverity, number> = { error: 0, warning: 1, in
 
 function scoreColor(score: number): string {
   if (score >= 80) return "text-emerald-600"
-  if (score >= 60) return "text-yellow-600"
+  if (score >= 60) return "text-warning-ink"
   return "text-red-600"
 }
 
 function scoreBar(score: number): string {
   if (score >= 80) return "bg-emerald-500"
-  if (score >= 60) return "bg-yellow-500"
+  if (score >= 60) return "bg-warning-soft0"
   return "bg-red-500"
 }
 
@@ -64,7 +64,7 @@ function IssueIcon({ severity }: { severity: IssueSeverity }) {
     case "error":
       return <AlertCircle className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
     case "warning":
-      return <AlertTriangle className="w-4 h-4 text-yellow-600 flex-shrink-0 mt-0.5" />
+      return <AlertTriangle className="w-4 h-4 text-warning-ink flex-shrink-0 mt-0.5" />
     default:
       return <Info className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
   }
@@ -230,7 +230,7 @@ export function SEOChecker({
           <h3 className="text-base font-bold text-primary">Phân tích SEO</h3>
           <p className="text-xs text-muted-foreground mt-0.5">
             {errorCount > 0 && <span className="text-red-600 font-medium">{errorCount} cần sửa · </span>}
-            {warningCount > 0 && <span className="text-yellow-600 font-medium">{warningCount} gợi ý · </span>}
+            {warningCount > 0 && <span className="text-warning-ink font-medium">{warningCount} gợi ý · </span>}
             {counts.words} từ · {info.readingMinutes} phút đọc
           </p>
         </div>
@@ -269,7 +269,7 @@ export function SEOChecker({
       <div className="grid grid-cols-3 gap-2 mb-4 text-center">
         <div
           className={`rounded-md border p-2 ${
-            counts.hasAnswerFirstIntro ? "bg-emerald-50 border-emerald-200" : "bg-amber-50 border-amber-200"
+            counts.hasAnswerFirstIntro ? "bg-emerald-50 border-emerald-200" : "bg-warning-soft border-warning-line"
           }`}
         >
           <div className="text-xs font-semibold">{counts.hasAnswerFirstIntro ? "✓" : "—"}</div>
@@ -277,7 +277,7 @@ export function SEOChecker({
         </div>
         <div
           className={`rounded-md border p-2 ${
-            counts.hasSources ? "bg-emerald-50 border-emerald-200" : "bg-amber-50 border-amber-200"
+            counts.hasSources ? "bg-emerald-50 border-emerald-200" : "bg-warning-soft border-warning-line"
           }`}
         >
           <div className="text-xs font-semibold">{counts.hasSources ? "✓" : "—"}</div>
@@ -285,7 +285,7 @@ export function SEOChecker({
         </div>
         <div
           className={`rounded-md border p-2 ${
-            counts.hasFaq ? "bg-emerald-50 border-emerald-200" : "bg-amber-50 border-amber-200"
+            counts.hasFaq ? "bg-emerald-50 border-emerald-200" : "bg-warning-soft border-warning-line"
           }`}
         >
           <div className="text-xs font-semibold">{counts.hasFaq ? "✓" : "—"}</div>

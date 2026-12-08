@@ -279,7 +279,7 @@ Lưu ý:
               <div className="flex items-center justify-between p-4 border rounded-lg">
                 <div className="space-y-1">
                   <Label htmlFor="rag" className="flex items-center gap-2">
-                    <Zap className="h-4 w-4 text-amber-500" />
+                    <Zap className="h-4 w-4 text-warning-ink" />
                     Kích hoạt RAG (Retrieval Augmented Generation)
                   </Label>
                   <p className="text-xs text-muted-foreground">
@@ -360,9 +360,9 @@ Lưu ý:
             </p>
 
             <div className="space-y-4">
-              <div className="p-4 border rounded-lg bg-amber-50 border-amber-200">
-                <h3 className="font-semibold text-amber-900 mb-2">Tự động đề xuất handover khi:</h3>
-                <ul className="text-sm text-amber-800 space-y-1 ml-4 list-disc">
+              <div className="p-4 border rounded-lg bg-warning-soft border-warning-line">
+                <h3 className="font-semibold text-warning-ink mb-2">Tự động đề xuất handover khi:</h3>
+                <ul className="text-sm text-warning-ink space-y-1 ml-4 list-disc">
                   <li>AI không chắc chắn về câu trả lời (confidence {'<'} 0.6)</li>
                   <li>Khách hàng yêu cầu nói chuyện với con người</li>
                   <li>Câu hỏi phức tạp cần tư vấn chuyên sâu</li>

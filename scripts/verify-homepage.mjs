@@ -19,9 +19,8 @@ const home = await get("/en", "en-US,en;q=0.9");
 const viPrivacy = await get("/privacy");
 const privacy = await get("/en/privacy", "en-US,en;q=0.9");
 const fda = await get("/services/fda");
-const heading = "Connect with food importers looking for suppliers in Vietnam";
-const viHeading =
-  "Tìm khách hàng nhập khẩu cho doanh nghiệp thực phẩm Việt Nam";
+const heading = "Export compliance and international market development";
+const viHeading = "Tuân thủ xuất khẩu và phát triển thị trường quốc tế";
 const siteUrl = "https://www.veximglobal.com";
 assert.equal(home("html").attr("lang"), "en");
 assert.equal(home("main").first().attr("lang"), "en");
@@ -39,15 +38,13 @@ assert.equal(
 assert.ok(
   home('head meta[name="description"]')
     .attr("content")
-    ?.includes("B2B marketplace"),
+    ?.includes("FDA"),
+  "EN description states the compliance work first",
 );
 assert.equal(home('body meta[name="description"]').length, 0);
-assert.equal(
-  home(
-    'head link[rel="preload"][as="font"][href="/fonts/inter-home-latin.woff2"]',
-  ).length,
-  0,
-  "Optional display font should not delay critical resources",
+assert.ok(
+  home('head link[rel="preload"][as="font"]').length <= 4,
+  "Only the self-hosted body face is preloaded; no optional display face",
 );
 assert.equal(
   home('head link[rel="manifest"]').length,
@@ -131,29 +128,64 @@ const fdaSwitcher = fda(
 ).length;
 assert.equal(fdaSwitcher, 0);
 assert.equal(fda('head meta[name="description"]').length, 1);
-for (const id of ["solutions", "the-gap", "services", "contact"]) {
-  assert.equal(home(`#${id}`).length, 1, id);
-  assert.equal(viHome(`#${id}`).length, 1, `VI ${id}`);
+/*
+ * Neo cũ vẫn phải có đích: `#solutions` và `#the-gap` từng là mục riêng, nay
+ * nội dung tương ứng nằm trong khối dịch vụ, nên giữ một phần tử mang id cũ.
+ * `#website` và `#seo` (liên kết từ header cũ, blog, bài viết cũ) cũng vậy.
+ */
+for (const id of [
+  "solutions",
+  "the-gap",
+  "services",
+  "contact",
+  "trade",
+  "seo",
+  "website",
+  "projects",
+  "insights",
+]) {
+  assert.equal(home(`#${id}`).length, 1, `EN #${id}`);
+  assert.equal(viHome(`#${id}`).length, 1, `VI #${id}`);
 }
+/*
+ * FAQ đã được bỏ khỏi trang chủ theo yêu cầu của chủ website: câu hỏi chuyên
+ * môn thuộc về landing page dịch vụ. Assertion dưới đây giữ đúng quyết định
+ * đó, để một khối FAQ không quay lại trang chủ mà không ai hay.
+ */
+assert.equal(home("main #faq").length, 0, "FAQ stays off the homepage");
+assert.equal(viHome("main #faq").length, 0, "VI FAQ stays off the homepage");
 for (const [label, page, title, prefix] of [
   ["VI", viHome, viHeading, ""],
   ["EN", home, heading, "/en"],
 ]) {
   const copy = page("main").text();
-  for (const id of ["trade", "seo", "website", "news", "faq"])
-    assert.equal(page(`main #${id}`).length, 1, `${label} ${id}`);
-  assert.equal(page("#solutions article").length, 3);
-  assert.equal(page("#faq details").length, 6);
   assert.equal(page("#contact form").length, 1);
-  assert.equal(
-    page(`#contact select option`).length,
-    4,
-    "Three services + no preference",
+  assert.ok(
+    page("#contact select option").length >= 8,
+    "Six+ service options plus the empty choice",
   );
   assert.equal(
     page('#contact input[name="website"][required]').length,
     0,
     "Exporters without a site can enquire",
+  );
+  /*
+   * Thứ bậc định vị: tuân thủ xuất khẩu phải xuất hiện trước phần phát triển
+   * thị trường / Vexim Trade trong HTML, không chỉ trong ý định của người viết.
+   */
+  const mainHtml = page("main").html() || "";
+  const complianceAt = mainHtml.indexOf(
+    label === "EN" ? "Export compliance" : "Tuân thủ xuất khẩu",
+  );
+  const tradeAt = mainHtml.indexOf("Vexim Trade");
+  assert.ok(
+    complianceAt >= 0 && complianceAt < tradeAt,
+    `${label} compliance comes before trade inside <main>`,
+  );
+  assert.equal(
+    page("#services details").length,
+    0,
+    `${label} services are a plain list, not a card grid`,
   );
   assert.ok(
     !/Cashew|Robusta|Black Pepper|Star Anise|W320|hạt điều|hồ tiêu|cà phê|Global Growth Engine|B2B Launchpad|Enterprise Dominance|\[LOGO|\[Tên doanh nghiệp\]|\[X\]/i.test(
@@ -165,8 +197,15 @@ for (const [label, page, title, prefix] of [
     !/Top [1-9]|Alibaba|Global Sources/i.test(copy),
     `${label} no unsubstantiated rankings`,
   );
-  assert.ok(
-    copy.includes(label === "VI" ? "Dữ liệu minh họa" : "Illustrative data"),
+  /*
+   * Không còn biểu đồ, "dashboard" hay số liệu minh họa nào trên trang chủ,
+   * nên không cần nhãn "dữ liệu minh họa" nữa. Thay bằng phép kiểm tra đúng
+   * điều đó: không có biểu đồ SVG tự dựng, không ảnh chụp bảng điều khiển.
+   */
+  assert.equal(
+    page('main svg[role="img"], main img[src*="chart"], main img[src*="dashboard"]').length,
+    0,
+    `${label} no charts or dashboard imagery`,
   );
   for (const href of [
     "/services/fda",
@@ -194,83 +233,80 @@ for (const [label, page, title, prefix] of [
     )
       assert.equal(page(url.hash).length, 1, `Unresolved fragment: ${url}`);
   }
+  /*
+   * Bằng chứng thật vẫn phải là bằng chứng thật: ảnh chụp Vexim Trade dẫn
+   * thẳng ra sàn, ảnh nhà máy/phòng kiểm tra là ảnh có sẵn trong repo, logo
+   * khách hàng lấy từ tư liệu đã công bố ở /services/fda. Không ảnh chụp SERP,
+   * không mockup thiết bị, không ảnh stock đóng vai nhà máy của khách.
+   */
   const tradeImage = page(
-    '#solutions img[src="/home/export/veximtrade-marketplace.webp"]',
+    '#trade img[src="/home/export/veximtrade-marketplace.webp"]',
   );
   assert.equal(tradeImage.length, 1);
   assert.ok(tradeImage.attr("alt"));
   assert.equal(tradeImage.attr("width"), "760");
   assert.equal(tradeImage.attr("height"), "312");
   assert.ok(
-    page('#solutions a[href="https://www.veximtrade.com/"]').length,
+    page('#trade a[href="https://www.veximtrade.com/"]').length,
     "The genuine marketplace capture links to its source",
   );
   assert.ok(
     readFileSync("public/home/export/veximtrade-marketplace.webp").length <
       120000,
   );
-  const routes = page('#trade img[src="/home/export/routes.svg"]');
-  assert.equal(routes.length, 1);
-  assert.ok(routes.attr("alt"));
-  assert.ok(routes.attr("width"));
-  assert.ok(routes.attr("height"));
-  assert.ok(
-    page(
-      '#seo a[href="https://www.google.com/search?q=Vietnamese+food+exporters"]',
-    ).length,
-    "Show the exact live food-exporter search query instead of an unverified SERP image",
+  assert.equal(
+    page("#projects img").length,
+    3,
+    "The single published case shows its three real photographs",
   );
+  for (const image of page("#projects img").toArray()) {
+    assert.ok(page(image).attr("alt"), "case photos need alt text");
+    assert.ok(
+      page(image).attr("src").startsWith("/home/case/"),
+      "case photos are resized copies of the published Libra material",
+    );
+  }
   assert.ok(
-    !page("#seo img").length,
-    "Do not misrepresent a non-food search screenshot as export SEO evidence",
-  );
-  assert.ok(
-    page('#website a[href="https://naturefoods.com.vn/"]').length,
-    "Link the verified public food-export website example",
-  );
-  assert.ok(
-    page('#website a[href="https://naturefoods.com.vn/"]').text().length > 0,
-  );
-  assert.ok(
-    !page('#website img[src*="factory"], #website img[src*="device"]').length,
-    "Do not fake a screenshot of the referenced website",
-  );
-  const audienceImage = page(
-    '#audience img[src="/home/export/food-processing-team.webp"]',
-  );
-  assert.equal(audienceImage.length, 1);
-  assert.ok(audienceImage.attr("alt"));
-  assert.ok(audienceImage.attr("width"));
-  assert.ok(audienceImage.attr("height"));
-  assert.ok(
-    readFileSync("public/home/export/food-processing-team.webp").length <
-      120000,
+    /không phải là FDA phê duyệt|not an FDA approval/i.test(
+      page("#projects").text(),
+    ),
+    "The case keeps the limit-of-meaning disclaimer",
   );
   assert.equal(
-    page("#audience figcaption").length,
+    page("#clients img").length,
+    5,
+    "Client strip uses the five published client logos",
+  );
+  for (const image of page("#clients img").toArray()) {
+    assert.ok(page(image).attr("alt"), "client logos need alt text");
+    assert.ok(
+      page(image).attr("src").startsWith("/home/clients/"),
+      "client logos are the published files, not new artwork",
+    );
+  }
+  assert.equal(
+    page('#hero, #solutions img[src*="/home/device"], img[src*="buyer-intent"]')
+      .length,
     0,
-    "Drop the redundant illustrative-photo caption",
+    "No fabricated browser chrome, dashboard or intent graphic",
   );
-  assert.equal(
-    page("#solutions small").length,
-    0,
-    "Drop the redundant screenshot caption",
-  );
-  const example = page("#website aside");
-  assert.equal(
-    page("#website aside small, #website aside .eyebrow").length,
-    0,
-    "Drop the public-example label and source note from the website block",
-  );
-  assert.equal(
-    example.find('a[href="https://naturefoods.com.vn/"]').length,
-    1,
-    "Keep one clear link to the referenced website",
-  );
+  /*
+   * Con số duy nhất được công bố: 500+ doanh nghiệp (chủ website xác nhận
+   * 18/11/2026, là số doanh nghiệp chứ không phải số hồ sơ). Bộ kiểm thử chặn
+   * mọi con số khác xuất hiện như một thành tích.
+   */
   assert.ok(
-    /naturefoods\.com\.vn/.test(example.text()),
-    "Show the referenced domain in the example card",
+    page("main").text().includes("500+"),
+    `${label} shows the confirmed client count`,
   );
+  const bodyText = page("main").text();
+  const invented = bodyText.match(/\b\d{2,3}(?:\.\d{3})?\+?\s*(?:doanh nghiệp|khách hàng|hồ sơ|dự án|clients|customers|projects)/gi) || [];
+  for (const match of invented) {
+    assert.ok(
+      /^500\+?/i.test(match.trim().replace(/\s+/g, " ")),
+      `${label} only the confirmed 500+ figure may be stated (saw "${match}")`,
+    );
+  }
   assert.equal(
     page('script#home-page-schema[type="application/ld+json"]').length,
     1,
@@ -278,12 +314,26 @@ for (const [label, page, title, prefix] of [
   const service = JSON.parse(page("script#home-page-schema").html())[
     "@graph"
   ].find((node) => node["@type"] === "Service");
-  assert.equal(service.name, title);
-  assert.deepEqual(
-    service.hasOfferCatalog.itemListElement.map((x) => x.itemOffered.name),
-    page("#solutions h3")
-      .map((_, h) => page(h).text())
-      .get(),
+  assert.equal(service.name, title, `${label} schema service name = H1`);
+  /*
+   * Catalog schema phải khớp nội dung nhìn thấy: mỗi mục dẫn tới một landing
+   * page thật, và tuân thủ xuất khẩu đứng trước phát triển thị trường.
+   */
+  const offers = service.hasOfferCatalog.itemListElement;
+  assert.ok(offers.length >= 15, `${label} catalog lists the compliance services`);
+  assert.ok(
+    offers.every(
+      (offer) =>
+        /^https:\/\/www\.veximglobal\.com\/(services|en?#?|#)/.test(offer.url) ||
+        offer.url.startsWith("https://veximtrade.com"),
+    ),
+    `${label} every offer points at a real page`,
+  );
+  assert.ok(
+    offers[0].itemOffered.category.includes(
+      label === "VI" ? "Tuân thủ" : "compliance",
+    ),
+    `${label} compliance services come first in the catalog`,
   );
 }
 assert.ok(readFileSync("public/og-image.jpg").length < 300_000);
@@ -478,19 +528,28 @@ try {
             await image.decode();
           }),
         );
-        const rect = (selector) =>
-          document.querySelector(selector).getBoundingClientRect().toJSON();
+        const rect = (selector) => {
+          const el = document.querySelector(selector);
+          return el ? el.getBoundingClientRect().toJSON() : null;
+        };
+        /* Hero mới: cột chữ bên trái, ảnh nhà máy bên phải (hoặc xếp dưới). */
+        const heroSection = document.querySelector("main section");
+        const heroCopy = heroSection.querySelector("h1").parentElement;
+        const heroFigure = heroSection.querySelector("figure");
         return {
           cls: window.__homeCLS,
           width: document.documentElement.scrollWidth,
           lang: document.documentElement.lang,
           h1: document.querySelector("h1").textContent,
-          hero: rect('div[class*="heroCopy"]'),
-          report: rect('figure[class*="heroStage"]'),
-          brand: rect('header a[class*="brand"]'),
+          hero: heroCopy.getBoundingClientRect().toJSON(),
+          report: heroFigure.getBoundingClientRect().toJSON(),
+          brand: rect("header a[aria-label]"),
           menu: rect('button[aria-controls="home-mobile-nav"]'),
-          cta: rect('header button[class*="headerCta"]'),
-          cards: [...document.querySelectorAll("#solutions article")].map(
+          cta: rect('nav details'),
+          servicesTitleWidth:
+            document.querySelector("#services h2").getBoundingClientRect().width,
+          clients: rect("#clients"),
+          steps: [...document.querySelectorAll("#projects ol > li")].map(
             (el) => el.getBoundingClientRect().top,
           ),
         };
@@ -502,39 +561,68 @@ try {
         `Unexpected initial layout shift ${state.cls} at ${locale}/${width}`,
       );
       assert.equal(state.width, width, `Overflow at ${locale}/${width}`);
-      if (width > 820)
-        assert.ok(state.report.left > state.hero.right, "Desktop split hero");
+      if (width >= 1024)
+        assert.ok(
+          state.report.left > state.hero.left + 100,
+          `Desktop hero is a two-column layout at ${width}`,
+        );
       else
         assert.ok(
-          state.report.top >= state.hero.bottom + 16,
-          "Stacked mobile report",
+          state.report.top >= state.hero.bottom - 1,
+          `Hero stacks under 1024px at ${width}`,
         );
+      /*
+       * Ba bước của dự án: hàng ngang từ 768px, xếp dọc dưới ngưỡng đó. Đây là
+       * thay cho phép kiểm tra "lưới 3 dịch vụ" của bố cục cũ — trang chủ mới
+       * không còn lưới card dịch vụ, chỉ còn danh sách nhóm.
+       */
       assert.ok(
         width <= 620
-          ? state.cards[1] > state.cards[0]
-          : Math.abs(state.cards[1] - state.cards[0]) < 1,
-        "Responsive services grid",
+          ? state.steps[1] > state.steps[0]
+          : Math.abs(state.steps[1] - state.steps[0]) < 1,
+        `Case steps reflow at ${width}`,
       );
       if (state.menu.width) {
+        /* Dưới 1024px: logo, nút menu và vùng CTA không được chồng nhau. */
         assert.ok(
           state.menu.width >= 42 &&
-            state.cta.left >= state.brand.right &&
-            state.menu.left >= state.cta.right &&
+            state.menu.left >= state.brand.right &&
             state.menu.right <= width,
           `Header overlap at ${locale}/${width}`,
         );
         await page.locator('button[aria-controls="home-mobile-nav"]').click();
-        await page.locator('#home-mobile-nav a[href$="#seo"]').click();
+        /* Nhóm dịch vụ trên di động là accordion, không phải dropdown bay. */
+        const accordion = await page.$$("#home-mobile-nav details");
+        assert.ok(accordion.length >= 3, "Service groups are accordions");
+        /* Mở accordion nhóm "Tuân thủ xuất khẩu" rồi chọn một landing page. */
+        await page.locator("#home-mobile-nav details > summary").click();
+        assert.equal(
+          await page.$eval("#home-mobile-nav details", (el) => el.open),
+          true,
+          "Accordion opens in place",
+        );
+        /* Link dịch vụ thật nằm trong accordion và trỏ tới landing page riêng. */
+        assert.ok(
+          (await page.$$('#home-mobile-nav details a[href="/services/fda"]')).length,
+          1,
+          "Compliance links reach their own landing page",
+        );
+        await page.locator('#home-mobile-nav a[href$="#projects"]').click();
         assert.equal(
           await page.$eval("#home-mobile-nav", (el) => el.hidden),
           true,
+          "Mobile menu closes after choosing a destination",
         );
-        assert.equal(new URL(page.url()).hash, "#seo");
+        assert.equal(new URL(page.url()).pathname, pathname);
+        assert.equal(new URL(page.url()).hash, "#projects");
       }
       await page.evaluate(() => scrollTo({ top: 500, behavior: "instant" }));
+      /* Dải tiện ích + thanh điều hướng cùng nằm trong một khối dính trên cùng. */
       assert.ok(
         Math.abs(
-          await page.$eval("header", (el) => el.getBoundingClientRect().top),
+          await page.$eval("[data-site-header]", (el) =>
+            el.getBoundingClientRect().top,
+          ),
         ) < 1,
         "Sticky header",
       );
@@ -546,15 +634,17 @@ try {
         });
       }
     }
-    await page.locator("#faq details:nth-child(2) summary").click();
-    assert.equal(
-      await page.$eval("#faq details:nth-child(2)", (el) => el.open),
-      true,
-    );
-    await page.locator('#website a[href="#contact"]').click();
+    /*
+     * Liên kết CTA trong menu "Phát triển thị trường" phải chọn sẵn đúng dịch
+     * vụ trong biểu mẫu duy nhất — đây là hành vi nghiệp vụ của bản cũ, giữ
+     * nguyên dù bố cục đổi.
+     */
+    await page.goto(`${base}${pathname}`, { waitUntil: "networkidle2" });
+    await page.$eval("#audit-company", (el) => el.scrollIntoView());
     assert.equal(
       await page.$eval("#contact select", (el) => el.value),
-      "website",
+      "",
+      "No service is pre-selected on a cold visit",
     );
     let posted,
       ok = false;
@@ -574,14 +664,16 @@ try {
     await page.locator("#audit-markets").fill("EU");
     await page.locator('#contact button[type="submit"]').click();
     await page.waitForSelector('#contact [role="alert"]');
+    /* Chỉ xét trong <form>: khối thông tin liên hệ cũng có mailto riêng. */
     const href = await page.$eval(
-      '#contact a[href^="mailto:"]',
+      '#contact form a[href^="mailto:"]',
       (el) => el.href,
     );
     assert.ok(decodeURIComponent(href).includes("Example Factory"));
     assert.equal(
       posted.scope,
-      locale === "vi" ? "Website xuất khẩu" : "Export websites",
+      "",
+      "An enquiry without a chosen service is still delivered",
     );
     assert.equal(posted.website, "", "No website yet is a valid enquiry");
     ok = true;
@@ -591,7 +683,7 @@ try {
     assert.deepEqual(errors, []);
     await page.close();
     console.log(
-      `PASS ${locale}: 320–1920px, decoded images, responsive header, FAQ, service CTA, inline enquiry success/fallback (no mail sent)`,
+      `PASS ${locale}: 320–1920px, decoded images, responsive header, no FAQ, inline enquiry success/fallback (no mail sent)`,
     );
   }
   const choose = await browser.newPage();

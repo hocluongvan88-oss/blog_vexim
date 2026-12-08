@@ -173,7 +173,7 @@ export function ImageUploader({ value, onChange, onPreviewChange }: ImageUploade
               className={`flex items-start gap-2 rounded-md border px-3 py-2 text-xs ${
                 dimensions.width >= 1200
                   ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                  : "border-amber-300 bg-amber-50 text-amber-900"
+                  : "border-warning-line bg-warning-soft text-warning-ink"
               }`}
             >
               <AlertTriangle className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />

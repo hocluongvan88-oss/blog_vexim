@@ -191,7 +191,7 @@ export default function ClientPortal() {
     switch (type) {
       case "certificate": return <CheckCircle className="w-5 h-5 text-emerald-600" />
       case "contract": return <FileText className="w-5 h-5 text-blue-600" />
-      case "invoice": return <FileText className="w-5 h-5 text-orange-600" />
+      case "invoice": return <FileText className="w-5 h-5 text-brand" />
       default: return <FileText className="w-5 h-5 text-gray-600" />
     }
   }
@@ -497,7 +497,7 @@ export default function ClientPortal() {
                 <Card className="border-0 shadow-sm">
                   <CardContent className="p-6">
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-emerald-100 flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-[2px] bg-emerald-100 flex items-center justify-center">
                         <FileText className="w-6 h-6 text-emerald-600" />
                       </div>
                       <div>
@@ -510,7 +510,7 @@ export default function ClientPortal() {
                 <Card className="border-0 shadow-sm">
                   <CardContent className="p-6">
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-blue-100 flex items-center justify-center">
+                      <div className="w-12 h-12 rounded-[2px] bg-blue-100 flex items-center justify-center">
                         <CheckCircle2 className="w-6 h-6 text-blue-600" />
                       </div>
                       <div>
@@ -523,10 +523,10 @@ export default function ClientPortal() {
                 <Card className="border-0 shadow-sm">
                   <CardContent className="p-6">
                     <div className="flex items-center gap-4">
-                      <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${
-                        expiringCount > 0 ? "bg-orange-100" : "bg-gray-100"
+                      <div className={`w-12 h-12 rounded-[2px] flex items-center justify-center ${
+                        expiringCount > 0 ? "bg-warning-soft" : "bg-gray-100"
                       }`}>
-                        <Clock className={`w-6 h-6 ${expiringCount > 0 ? "text-orange-600" : "text-gray-400"}`} />
+                        <Clock className={`w-6 h-6 ${expiringCount > 0 ? "text-brand" : "text-gray-400"}`} />
                       </div>
                       <div>
                         <p className="text-2xl font-bold text-gray-900">{expiringCount}</p>
@@ -616,20 +616,20 @@ export default function ClientPortal() {
                               {/* Countdown cards */}
                               <div className="flex flex-col sm:flex-row gap-3 lg:w-auto">
                                 {/* FDA Timer */}
-                                <div className={`rounded-xl p-4 min-w-[160px] ${
+                                <div className={`rounded-[2px] p-4 min-w-[160px] ${
                                   statusConfig.color === "red" ? "bg-red-50" :
-                                  statusConfig.color === "orange" ? "bg-orange-50" : "bg-emerald-50"
+                                  statusConfig.color === "orange" ? "bg-warning-soft" : "bg-emerald-50"
                                 }`}>
                                   <div className="flex items-center gap-2 mb-2">
                                     <Calendar className={`w-4 h-4 ${
                                       statusConfig.color === "red" ? "text-red-600" :
-                                      statusConfig.color === "orange" ? "text-orange-600" : "text-emerald-600"
+                                      statusConfig.color === "orange" ? "text-brand" : "text-emerald-600"
                                     }`} />
                                     <span className="text-xs font-medium text-gray-600">FDA</span>
                                   </div>
                                   <p className={`text-2xl font-bold ${
                                     statusConfig.color === "red" ? "text-red-600" :
-                                    statusConfig.color === "orange" ? "text-orange-600" : "text-emerald-600"
+                                    statusConfig.color === "orange" ? "text-brand" : "text-emerald-600"
                                   }`}>
                                     {fdaDaysLeft > 0 ? fdaDaysLeft : 0}
                                   </p>
@@ -638,20 +638,20 @@ export default function ClientPortal() {
 
                                 {/* Agent Timer */}
                                 {reg.uses_us_agent && agentDaysLeft !== null && (
-                                  <div className={`rounded-xl p-4 min-w-[160px] ${
+                                  <div className={`rounded-[2px] p-4 min-w-[160px] ${
                                     agentDaysLeft <= 30 ? "bg-red-50" :
-                                    agentDaysLeft <= 60 ? "bg-orange-50" : "bg-blue-50"
+                                    agentDaysLeft <= 60 ? "bg-warning-soft" : "bg-blue-50"
                                   }`}>
                                     <div className="flex items-center gap-2 mb-2">
                                       <Shield className={`w-4 h-4 ${
                                         agentDaysLeft <= 30 ? "text-red-600" :
-                                        agentDaysLeft <= 60 ? "text-orange-600" : "text-blue-600"
+                                        agentDaysLeft <= 60 ? "text-brand" : "text-blue-600"
                                       }`} />
                                       <span className="text-xs font-medium text-gray-600">US Agent</span>
                                     </div>
                                     <p className={`text-2xl font-bold ${
                                       agentDaysLeft <= 30 ? "text-red-600" :
-                                      agentDaysLeft <= 60 ? "text-orange-600" : "text-blue-600"
+                                      agentDaysLeft <= 60 ? "text-brand" : "text-blue-600"
                                     }`}>
                                       {agentDaysLeft > 0 ? agentDaysLeft : 0}
                                     </p>
@@ -688,7 +688,7 @@ export default function ClientPortal() {
                                   </div>
                                   <p className="text-xs text-gray-500">Thông tin được mã hóa AES-256 theo chuẩn ISO 27001</p>
                                 </div>
-                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-yellow-50 rounded-lg p-4">
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-warning-soft rounded-lg p-4">
                                   <div>
                                     <p className="text-xs text-gray-600 mb-1">FDA User ID</p>
                                     <p className="text-sm font-mono font-medium text-gray-900">
@@ -746,7 +746,7 @@ export default function ClientPortal() {
                     <Card key={doc.id} className="border-0 shadow-sm hover:shadow-md transition-shadow">
                       <CardContent className="p-6">
                         <div className="flex items-center gap-4">
-                          <div className="w-12 h-12 rounded-xl bg-gray-100 flex items-center justify-center flex-shrink-0">
+                          <div className="w-12 h-12 rounded-[2px] bg-gray-100 flex items-center justify-center flex-shrink-0">
                             {getDocumentIcon(doc.document_type)}
                           </div>
                           <div className="flex-1 min-w-0">
@@ -799,7 +799,7 @@ export default function ClientPortal() {
                   <CardContent className="space-y-4">
                     <a 
                       href="tel:0373685634" 
-                      className="flex items-center gap-4 p-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 transition-colors"
+                      className="flex items-center gap-4 p-4 rounded-[2px] bg-emerald-50 hover:bg-emerald-100 transition-colors"
                     >
                       <div className="w-10 h-10 rounded-lg bg-emerald-600 flex items-center justify-center">
                         <Phone className="w-5 h-5 text-white" />
@@ -811,7 +811,7 @@ export default function ClientPortal() {
                     </a>
                     <a 
                       href="mailto:contact@veximglobal.com"
-                      className="flex items-center gap-4 p-4 rounded-xl bg-blue-50 hover:bg-blue-100 transition-colors"
+                      className="flex items-center gap-4 p-4 rounded-[2px] bg-blue-50 hover:bg-blue-100 transition-colors"
                     >
                       <div className="w-10 h-10 rounded-lg bg-blue-600 flex items-center justify-center">
                         <Mail className="w-5 h-5 text-white" />
@@ -825,7 +825,7 @@ export default function ClientPortal() {
                       href="https://www.veximglobal.com"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-4 p-4 rounded-xl bg-gray-50 hover:bg-gray-100 transition-colors"
+                      className="flex items-center gap-4 p-4 rounded-[2px] bg-gray-50 hover:bg-gray-100 transition-colors"
                     >
                       <div className="w-10 h-10 rounded-lg bg-gray-600 flex items-center justify-center">
                         <ExternalLink className="w-5 h-5 text-white" />
@@ -847,19 +847,19 @@ export default function ClientPortal() {
                     </CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4">
-                    <div className="p-4 rounded-xl bg-gray-50">
+                    <div className="p-4 rounded-[2px] bg-gray-50">
                       <h4 className="font-medium text-gray-900 mb-2">Khi nao can gia han dang ky FDA?</h4>
                       <p className="text-sm text-gray-500">
                         Dang ky FDA can duoc gia han 2 nam mot lan. Chung toi se thong bao truoc 90 ngay.
                       </p>
                     </div>
-                    <div className="p-4 rounded-xl bg-gray-50">
+                    <div className="p-4 rounded-[2px] bg-gray-50">
                       <h4 className="font-medium text-gray-900 mb-2">US Agent la gi?</h4>
                       <p className="text-sm text-gray-500">
                         US Agent la dai dien phap ly cua ban tai Hoa Ky, bat buoc cho moi dang ky FDA.
                       </p>
                     </div>
-                    <div className="p-4 rounded-xl bg-gray-50">
+                    <div className="p-4 rounded-[2px] bg-gray-50">
                       <h4 className="font-medium text-gray-900 mb-2">Lam sao de cap nhat thong tin?</h4>
                       <p className="text-sm text-gray-500">
                         Vui long lien he voi chung toi qua hotline hoac email de cap nhat thong tin.

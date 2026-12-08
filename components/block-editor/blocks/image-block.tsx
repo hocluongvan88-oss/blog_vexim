@@ -126,7 +126,7 @@ export function ImageBlock({ data, onChange }: ImageBlockProps) {
         onDragLeave={() => setIsDraggingOver(false)}
         onDrop={handleDropFile}
         onPaste={handlePaste}
-        className={`border-2 border-dashed rounded-xl p-6 text-center transition-colors ${
+        className={`border-2 border-dashed rounded-[2px] p-6 text-center transition-colors ${
           isDraggingOver ? "border-primary bg-primary/5" : "border-muted-foreground/25 bg-muted/10 hover:bg-muted/20"
         }`}
       >
@@ -204,7 +204,7 @@ export function ImageBlock({ data, onChange }: ImageBlockProps) {
         />
 
         {dimensions && dimensions.width < 1200 && (
-          <div className="mt-2 flex items-start gap-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-xs text-amber-900">
+          <div className="mt-2 flex items-start gap-2 rounded-md border border-warning-line bg-warning-soft px-3 py-2 text-xs text-warning-ink">
             <AlertTriangle className="w-3.5 h-3.5 mt-0.5 flex-shrink-0" />
             <span>
               Ảnh chỉ {dimensions.width}×{dimensions.height}px. Ảnh lớn (≥1200px ngang) đẹp hơn khi chia sẻ
@@ -223,9 +223,9 @@ export function ImageBlock({ data, onChange }: ImageBlockProps) {
               placeholder="VD: Quy trình đăng ký FDA cho thực phẩm..."
               value={alt}
               onChange={(e) => onChange({ alt: e.target.value })}
-              className={`text-xs h-8 mt-1 ${!alt ? "border-amber-400 focus-visible:ring-amber-500" : "border-emerald-400"}`}
+              className={`text-xs h-8 mt-1 ${!alt ? "border-warning-line focus-visible:ring-amber-500" : "border-emerald-400"}`}
             />
-            {!alt && <p className="text-[11px] text-amber-700 mt-1">Giúp Google hiểu nội dung ảnh và tăng điểm SEO</p>}
+            {!alt && <p className="text-[11px] text-warning-ink mt-1">Giúp Google hiểu nội dung ảnh và tăng điểm SEO</p>}
           </div>
 
           <div>

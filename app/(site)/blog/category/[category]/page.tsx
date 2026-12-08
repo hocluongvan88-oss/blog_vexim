@@ -163,12 +163,11 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
             }}
             aria-hidden="true"
           >
-            <div className="absolute inset-0 bg-gradient-to-b from-navy-950/95 via-navy-900/92 to-navy-950/97" />
+            <div className="absolute inset-0 bg-navy-900/85" />
           </div>
 
           {/* Điểm nhấn xanh nhạt + họa tiết */}
           <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-            <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[280px] rounded-full bg-sky-400/15 blur-[110px]" />
             <div
               className="absolute inset-0 opacity-[0.06]"
               style={{
@@ -281,7 +280,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
               <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {posts.map((post) => (
                   <Link key={post.id} href={`/blog/${post.slug}`} className="block h-full">
-                    <Card className="overflow-hidden border-border/80 shadow-sm hover:shadow-xl hover:border-sky-200 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer group p-0 h-full flex flex-col rounded-xl">
+                    <Card className="overflow-hidden border-border/80 shadow-sm hover:shadow-xl hover:border-sky-200 transition-all duration-300 hover:-translate-y-1.5 cursor-pointer group p-0 h-full flex flex-col rounded-[2px]">
                       {/* Featured Image */}
                       <div className="aspect-[16/10] overflow-hidden relative">
                         <img
