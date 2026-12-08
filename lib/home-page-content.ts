@@ -1,16 +1,16 @@
 /**
  * Nội dung trang chủ — nguồn duy nhất cho cả phần hiển thị lẫn JSON-LD.
  *
- * Định vị: tuân thủ xuất khẩu là năng lực cốt lõi và là lý do khách liên hệ;
- * phát triển thị trường (Vexim Trade, website, SEO quốc tế) là hướng mở rộng
- * và chỉ xuất hiện như vậy. Vì thế thứ tự nhóm dịch vụ ở đây KHÔNG được đảo:
- * tuân thủ đứng trước, thương mại đứng sau.
+ * Bố cục và nội dung bám theo bản thiết kế đã được chủ website duyệt (ảnh chụp
+ * trang "Trang chủ Vexim Global – Xuất khẩu quốc tế"): chín khối theo đúng thứ
+ * tự hero → dịch vụ → dự án Libra → Vexim Trade → năng lực → kiến thức → liên hệ
+ * → footer, và đúng từng câu chữ trong ảnh.
  *
  * Quy ước nội dung:
  * - Không khẩu hiệu, không từ đệm, không lặp tên thương hiệu trong tiêu đề.
  * - Chỉ nêu những gì kiểm chứng được. Con số 500 doanh nghiệp do chủ website
  *   xác nhận ngày 18/11/2026 và là số DOANH NGHIỆP (không phải số hồ sơ).
- *   Không thêm bất kỳ con số, thành tích hay đánh giá nào khác.
+ * - Không thêm bất kỳ con số, thành tích hay đánh giá nào khác.
  * - Bản VI và EN được biên tập cùng nhau, không phải dịch máy.
  */
 
@@ -122,7 +122,10 @@ export const SERVICE_GROUPS: Record<HomeLocale, ServiceGroup[]> = {
           links: [
             { name: "Website xuất khẩu", href: "/#website" },
             { name: "SEO quốc tế", href: "/#seo" },
-            { name: "Uỷ thác xuất khẩu", href: "/services/export-delegation" },
+            {
+              name: "Uỷ thác xuất khẩu",
+              href: "/services/export-delegation",
+            },
           ],
         },
       ],
@@ -252,22 +255,46 @@ export const CONSULTATION_OPTIONS: Record<
   { id: string; name: string }[]
 > = {
   vi: [
-    { id: "fda", name: "Đăng ký FDA / US Agent" },
+    { id: "fda", name: "Đăng ký cơ sở thực phẩm FDA" },
+    { id: "us-agent", name: "US Agent / FSVP / LLC & EIN" },
     { id: "gacc", name: "Mã GACC (Trung Quốc)" },
     { id: "mfds", name: "Chứng nhận MFDS (Hàn Quốc)" },
     { id: "mocra", name: "Mỹ phẩm — MoCRA" },
-    { id: "website", name: "Website xuất khẩu" },
+    { id: "website", name: "Thiết kế website xuất khẩu" },
     { id: "seo", name: "SEO quốc tế" },
     { id: "trade", name: "Vexim Trade" },
   ],
   en: [
-    { id: "fda", name: "FDA registration / US Agent" },
+    { id: "fda", name: "FDA food facility registration" },
+    { id: "us-agent", name: "US Agent / FSVP / LLC & EIN" },
     { id: "gacc", name: "GACC code (China)" },
     { id: "mfds", name: "MFDS certification (South Korea)" },
     { id: "mocra", name: "Cosmetics — MoCRA" },
-    { id: "website", name: "Export website" },
+    { id: "website", name: "Export website design" },
     { id: "seo", name: "International SEO" },
     { id: "trade", name: "Vexim Trade" },
+  ],
+};
+
+/** Thị trường mục tiêu — lựa chọn cố định để biểu mẫu gửi dữ liệu sạch. */
+export const MARKET_OPTIONS: Record<HomeLocale, string[]> = {
+  vi: [
+    "Hoa Kỳ",
+    "Trung Quốc",
+    "Hàn Quốc",
+    "EU",
+    "Nhật Bản",
+    "Nhiều thị trường",
+    "Chưa xác định",
+  ],
+  en: [
+    "United States",
+    "China",
+    "South Korea",
+    "EU",
+    "Japan",
+    "Several markets",
+    "Not decided yet",
   ],
 };
 
@@ -287,6 +314,7 @@ export const HOME_HERO = {
       height: 655,
       alt: "Khu nhà xưởng của một doanh nghiệp sản xuất thực phẩm tại Việt Nam",
     },
+    clientsLabel: "Khách hàng tiêu biểu",
   },
   en: {
     h1: "Export compliance and international market development",
@@ -299,23 +327,7 @@ export const HOME_HERO = {
       height: 655,
       alt: "Production buildings of a food manufacturer in Vietnam",
     },
-  },
-} as const;
-
-/* ------------------------------------------------------------------ */
-/* Khối 2 — Khách hàng                                                 */
-/* ------------------------------------------------------------------ */
-
-export const HOME_CLIENTS = {
-  vi: {
-    title: "Doanh nghiệp đã làm việc cùng Vexim Global",
-    lead: "Hồ sơ từng trường hợp nằm ở trang dịch vụ tương ứng, kèm tài liệu đã công bố.",
-    caseLink: { label: "Đọc trường hợp Libra", href: "/services/fda#case-libra" },
-  },
-  en: {
-    title: "Businesses that have worked with Vexim Global",
-    lead: "Each case is documented on the relevant service page, with the material already published there.",
-    caseLink: { label: "Read the Libra case", href: "/services/fda#case-libra" },
+    clientsLabel: "Selected clients",
   },
 } as const;
 
@@ -329,106 +341,184 @@ export const HOME_CLIENT_LOGOS = [
 ] as const;
 
 /* ------------------------------------------------------------------ */
-/* Khối 3 — Dịch vụ                                                    */
+/* Khối 2 — Dịch vụ: hai hàng ảnh ↔ thẻ, xen kẽ                        */
 /* ------------------------------------------------------------------ */
 
 export const HOME_SERVICES = {
   vi: {
-    title: "Dịch vụ tuân thủ và phát triển thị trường",
-    lead: "Mỗi nhóm dịch vụ có trang riêng mô tả phạm vi, quy trình, hồ sơ cần chuẩn bị và đầu mối liên hệ. Phần dưới chỉ tóm tắt phạm vi.",
+    eyebrow: "DỊCH VỤ",
+    title: "Dịch vụ của Vexim Global",
+    lead: "Vexim Global giúp doanh nghiệp thực phẩm tuân thủ các yêu cầu xuất khẩu, hoàn thiện hồ sơ pháp lý và phát triển thị trường quốc tế một cách bền vững, hiệu quả.",
+    rows: [
+      {
+        id: "compliance",
+        tone: "image-left" as const,
+        title: "Tư vấn tuân thủ xuất khẩu",
+        text: "Hỗ trợ doanh nghiệp chuẩn bị, đăng ký và duy trì các yêu cầu pháp lý để xuất khẩu thực phẩm vào các thị trường trọng điểm.",
+        image: {
+          src: "/home/quality-lab-800.webp",
+          srcSet: "/home/quality-lab-480.webp 480w, /home/quality-lab-800.webp 800w",
+          alt: "Kỹ thuật viên phòng kiểm nghiệm đang kiểm tra mẫu thực phẩm",
+        },
+        links: [
+          { name: "FDA Hoa Kỳ", href: "/services/fda" },
+          { name: "GACC Trung Quốc", href: "/services/gacc" },
+          { name: "MFDS Hàn Quốc", href: "/services/mfds" },
+          {
+            name: "MoCRA Hoa Kỳ",
+            href: "/services/cosmetics/mocra-registration",
+          },
+        ],
+        all: { label: "Xem tất cả dịch vụ", href: "/services" },
+      },
+      {
+        id: "market",
+        tone: "image-right" as const,
+        title: "Phát triển thị trường quốc tế",
+        text: "Nâng cao năng lực hiển diện, tiếp cận và kết nối với nhà nhập khẩu thông qua giải pháp số và nền tảng Vexim Trade.",
+        image: {
+          src: "/home/content-operations-800.webp",
+          alt: "Máy tính xách tay trên bàn làm việc hiển thị trang quản trị nội dung",
+        },
+        links: [
+          { name: "Thiết kế website xuất khẩu", href: "/#website" },
+          { name: "SEO quốc tế", href: "/#seo" },
+          { name: "Vexim Trade", href: "/services/export-sales" },
+        ],
+        all: null,
+      },
+    ],
   },
   en: {
-    title: "Compliance and market development services",
-    lead: "Each group has its own page covering scope, process, the documents required and who to contact. This page only summarises scope.",
+    eyebrow: "SERVICES",
+    title: "What Vexim Global does",
+    lead: "Vexim Global helps food businesses meet export requirements, complete their regulatory files and develop international markets in a way that holds up over time.",
+    rows: [
+      {
+        id: "compliance",
+        tone: "image-left" as const,
+        title: "Export compliance advisory",
+        text: "Supporting businesses as they prepare, file and maintain the legal requirements for exporting food into key markets.",
+        image: {
+          src: "/home/quality-lab-800.webp",
+          srcSet: "/home/quality-lab-480.webp 480w, /home/quality-lab-800.webp 800w",
+          alt: "Laboratory technician checking a food sample",
+        },
+        links: [
+          { name: "FDA United States", href: "/services/fda" },
+          { name: "GACC China", href: "/services/gacc" },
+          { name: "MFDS South Korea", href: "/services/mfds" },
+          {
+            name: "MoCRA United States",
+            href: "/services/cosmetics/mocra-registration",
+          },
+        ],
+        all: { label: "See all services", href: "/services" },
+      },
+      {
+        id: "market",
+        tone: "image-right" as const,
+        title: "International market development",
+        text: "Strengthening how a business is found and reached, and connecting it with importers through digital work and the Vexim Trade platform.",
+        image: {
+          src: "/home/content-operations-800.webp",
+          alt: "Laptop on a desk showing a content dashboard",
+        },
+        links: [
+          { name: "Export website design", href: "/#website" },
+          { name: "International SEO", href: "/#seo" },
+          { name: "Vexim Trade", href: "/services/export-sales" },
+        ],
+        all: null,
+      },
+    ],
   },
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* Khối 4 — Dự án đã triển khai                                        */
+/* Khối 3 — Dự án tiêu biểu: Libra Việt Nam                            */
 /* ------------------------------------------------------------------ */
 
 export const HOME_CASE = {
   vi: {
-    title: "Một trường hợp đã hoàn tất: Libra Việt Nam",
-    lead: "Doanh nghiệp sản xuất bánh kẹo cần hồ sơ cho kế hoạch xuất khẩu sang Hoa Kỳ. Vexim Global rà soát nhà máy, chuẩn bị hồ sơ, hoàn tất đăng ký cơ sở và bàn giao thông tin đăng ký.",
+    eyebrow: "DỰ ÁN TIÊU BIỂU",
+    title: "Libra Việt Nam",
+    lead: "Hỗ trợ doanh nghiệp sản xuất thực phẩm hoàn thiện hồ sơ, đăng ký cơ sở và bàn giao thông tin để đáp ứng yêu cầu xuất khẩu vào thị trường Hoa Kỳ.",
+    link: { label: "Xem hồ sơ Libra đầy đủ", href: "/services/fda#case-libra" },
     steps: [
       {
-        title: "Rà soát nhà máy",
-        text: "Đối chiếu điều kiện cơ sở sản xuất với thông tin cần khai trong hồ sơ đăng ký.",
+        title: "Khảo sát cơ sở sản xuất",
+        text: "Rà soát thông tin cơ sở và xác định phạm vi chuẩn bị hồ sơ.",
         image: "/home/case/factory-800.webp",
-        srcSet:
-          "/home/case/factory-480.webp 480w, /home/case/factory-800.webp 800w",
-        alt: "Khu sản xuất của nhà máy Libra Việt Nam",
+        srcSet: "/home/case/factory-480.webp 480w, /home/case/factory-800.webp 800w",
+        alt: "Nhà máy Libra Việt Nam nhìn từ cổng",
       },
       {
-        title: "Chuẩn bị và nộp hồ sơ",
-        text: "Tập hợp dữ liệu cơ sở, đăng ký theo phạm vi đã thống nhất với doanh nghiệp.",
-        image: "/home/case/registration-800.webp",
+        title: "Chuẩn bị tài liệu đăng ký",
+        text: "Đối chiếu dữ liệu và hoàn thiện hồ sơ theo yêu cầu của FDA.",
+        image: "/home/case/dossier-800.webp",
         srcSet:
-          "/home/case/registration-480.webp 480w, /home/case/registration-800.webp 800w",
-        alt: "Thông tin xác nhận đăng ký cơ sở thực phẩm của Libra Việt Nam",
+          "/home/case/dossier-480.webp 480w, /home/case/dossier-800.webp 800w",
+        alt: "Tờ khai đăng ký cơ sở thực phẩm gửi Cục Quản lý Thực phẩm và Dược phẩm Hoa Kỳ",
       },
       {
-        title: "Bàn giao và theo kế hoạch xuất khẩu",
-        text: "Bàn giao thông tin đăng ký, hướng dẫn cập nhật và lịch gia hạn.",
-        image: "/home/case/shipment-800.webp",
+        title: "Thông tin đăng ký và bàn giao",
+        text: "Hoàn tất đăng ký cơ sở không đồng nhận FDA và bàn giao đầy đủ thông tin cho doanh nghiệp.",
+        image: "/home/case/certificate-800.webp",
         srcSet:
-          "/home/case/shipment-480.webp 480w, /home/case/shipment-800.webp 800w",
-        alt: "Tư liệu lô hàng trong kế hoạch xuất khẩu của Libra Việt Nam",
+          "/home/case/certificate-480.webp 480w, /home/case/certificate-800.webp 800w",
+        alt: "Giấy xác nhận đăng ký FDA cấp cho Công ty TNHH Việt Nam Libra",
       },
     ],
-    /* Bắt buộc giữ: giới hạn phạm vi của kết quả, theo quy định công bố. */
+    /* Giữ giới hạn phạm vi của kết quả, theo quy định công bố. */
     disclaimers: [
       "Đăng ký cơ sở thực phẩm không phải là FDA phê duyệt chất lượng sản phẩm.",
-      "Kết quả của một doanh nghiệp không phải bảo đảm thông quan cho mọi lô hàng.",
     ],
-    link: { label: "Xem hồ sơ Libra đầy đủ", href: "/services/fda#case-libra" },
   },
   en: {
-    title: "A completed case: Libra Vietnam",
-    lead: "A confectionery manufacturer needed documentation for an export plan to the United States. Vexim Global reviewed the facility, prepared the file, completed the facility registration and handed over the registration details.",
+    eyebrow: "SELECTED PROJECT",
+    title: "Libra Vietnam",
+    lead: "Supporting a food manufacturer to complete its file, register its facility and take delivery of the registration details required to export into the United States.",
+    link: { label: "Read the full Libra case", href: "/services/fda#case-libra" },
     steps: [
       {
         title: "Facility review",
-        text: "Checking the production site against the information a facility registration requires.",
+        text: "Checking the facility's information and defining the scope of the file.",
         image: "/home/case/factory-800.webp",
-        srcSet:
-          "/home/case/factory-480.webp 480w, /home/case/factory-800.webp 800w",
-        alt: "Production area at the Libra Vietnam facility",
+        srcSet: "/home/case/factory-480.webp 480w, /home/case/factory-800.webp 800w",
+        alt: "Production buildings at Libra Vietnam",
       },
       {
-        title: "Preparing and filing",
-        text: "Assembling facility data and filing within the scope agreed with the business.",
-        image: "/home/case/registration-800.webp",
+        title: "Preparing the registration file",
+        text: "Reconciling the data and completing the file to FDA requirements.",
+        image: "/home/case/dossier-800.webp",
         srcSet:
-          "/home/case/registration-480.webp 480w, /home/case/registration-800.webp 800w",
-        alt: "Confirmation details for the Libra Vietnam food facility registration",
+          "/home/case/dossier-480.webp 480w, /home/case/dossier-800.webp 800w",
+        alt: "Food facility registration form submitted to the U.S. Food and Drug Administration",
       },
       {
-        title: "Handover and export follow-up",
-        text: "Handing over the registration details, update guidance and the renewal schedule.",
-        image: "/home/case/shipment-800.webp",
+        title: "Registration details and handover",
+        text: "Completing the FDA food facility registration and handing over the full registration details to the business.",
+        image: "/home/case/certificate-800.webp",
         srcSet:
-          "/home/case/shipment-480.webp 480w, /home/case/shipment-800.webp 800w",
-        alt: "Shipment material from the Libra Vietnam export plan",
+          "/home/case/certificate-480.webp 480w, /home/case/certificate-800.webp 800w",
+        alt: "FDA registration confirmation issued to Vietnam Libra Company Limited",
       },
     ],
     disclaimers: [
       "Food facility registration is not an FDA approval of product quality.",
-      "One company's result does not guarantee clearance for every shipment.",
     ],
-    link: { label: "Read the full Libra case", href: "/services/fda#case-libra" },
   },
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* Khối 5 — Vexim Trade                                                */
+/* Khối 4 — Vexim Trade                                               */
 /* ------------------------------------------------------------------ */
 
 export const HOME_TRADE = {
   vi: {
-    title: "Kênh bán hàng sau khi hàng đã vào được thị trường",
-    text: "Vexim Trade giới thiệu nhà cung cấp nông sản Việt Nam tới người mua nước ngoài: hồ sơ theo quy cách ngành, xác minh từng bước, yêu cầu báo giá gửi thẳng đến doanh nghiệp.",
+    title: "Kết nối với nhà nhập khẩu quốc tế",
+    text: "Sau khi hoàn thiện tuân thủ và nâng cao hiển diện, doanh nghiệp có thể giới thiệu sản phẩm đến nhận yêu cầu báo giá từ nhà nhập khẩu trên Vexim Trade.",
     primary: { label: "Xem Vexim Trade", href: "/services/export-sales" },
     secondary: {
       label: "Đăng ký nhà cung cấp",
@@ -441,14 +531,13 @@ export const HOME_TRADE = {
       alt: "Trang chủ Vexim Trade",
       href: "https://www.veximtrade.com/",
     },
-    caption: "Trang chủ Vexim Trade, ảnh chụp từ website thật.",
   },
   en: {
-    title: "A sales channel once a product can enter the market",
-    text: "Vexim Trade introduces Vietnamese agricultural suppliers to overseas buyers: profiles in the industry's format, verification step by step, and quote requests delivered straight to the business.",
-    primary: { label: "About Vexim Trade", href: "/services/export-sales" },
+    title: "Connect with international importers",
+    text: "Once compliance is in place and visibility has improved, a business can present its products and receive quote requests from importers on Vexim Trade.",
+    primary: { label: "See Vexim Trade", href: "/services/export-sales" },
     secondary: {
-      label: "Supplier registration",
+      label: "Register as a supplier",
       href: "https://veximtrade.com/supplier/register",
     },
     image: {
@@ -458,34 +547,32 @@ export const HOME_TRADE = {
       alt: "The Vexim Trade homepage",
       href: "https://www.veximtrade.com/",
     },
-    caption: "The Vexim Trade homepage, captured from the live site.",
   },
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* Khối 6 — Năng lực & kinh nghiệm                                     */
+/* Khối 5 — Năng lực và kinh nghiệm                                    */
 /* ------------------------------------------------------------------ */
 
 export const HOME_CAPABILITY = {
   vi: {
-    title: "Cách chúng tôi làm việc",
-    lead: "Bốn bước áp dụng cho mọi thị trường. Phần doanh nghiệp cung cấp và phần Vexim thực hiện được chốt thành danh mục đầu việc trước khi bắt đầu.",
-    steps: [
+    title: "Năng lực và kinh nghiệm",
+    lead: "Đồng hành cùng doanh nghiệp thực phẩm từ giai đoạn chuẩn bị hồ sơ, tuân thủ pháp lý đến phát triển thị trường và kết nối với nhà nhập khẩu.",
+    items: [
       {
-        title: "Xác định thị trường và sản phẩm",
-        text: "Làm rõ mặt hàng, thị trường đích và mốc thời gian xuất hàng, từ đó xác định đúng bộ thủ tục cần có.",
+        icon: "shield" as const,
+        title: "Tuân thủ và pháp lý",
+        text: "Rà soát, chuẩn bị và đăng ký theo yêu cầu của các thị trường nhập khẩu.",
       },
       {
-        title: "Rà soát hồ sơ hiện có",
-        text: "Đối chiếu giấy tờ, thông tin cơ sở sản xuất và nhãn hiện tại với yêu cầu của thị trường đó.",
+        icon: "layers" as const,
+        title: "Phát triển năng lực thị trường",
+        text: "Website xuất khẩu, SEO quốc tế và kết nối nhà mua hàng.",
       },
       {
-        title: "Chuẩn bị và nộp hồ sơ",
-        text: "Lập danh mục đầu việc, phân công rõ phần doanh nghiệp cung cấp và phần Vexim thực hiện.",
-      },
-      {
-        title: "Theo dõi, bổ sung, bàn giao",
-        text: "Xử lý yêu cầu bổ sung của cơ quan quản lý, bàn giao kết quả và lịch gia hạn cần theo dõi.",
+        icon: "support" as const,
+        title: "Đồng hành thực tế",
+        text: "Hỗ trợ xuyên suốt quá trình, từ đánh giá ban đầu đến bàn giao kết quả.",
       },
     ],
     /**
@@ -494,53 +581,50 @@ export const HOME_CAPABILITY = {
      */
     proof: {
       value: "500+",
-      label: "doanh nghiệp Việt Nam đã làm việc cùng Vexim Global",
+      label: "doanh nghiệp đã làm việc cùng Vexim Global",
     },
     scope: {
-      title: "Phạm vi công việc",
+      title: "Thị trường và dịch vụ",
       items: [
-        "Thị trường Hoa Kỳ: FDA, US Agent, FSVP, LLC & EIN",
-        "Thị trường Trung Quốc: mã GACC",
-        "Thị trường Hàn Quốc: MFDS",
-        "Mỹ phẩm vào Hoa Kỳ: MoCRA",
-        "Hồ sơ pháp lý tại Mỹ: US Agent, LLC, EIN",
-        "Ngôn ngữ làm việc: tiếng Việt, tiếng Anh",
+        "Hoa Kỳ: FDA, US Agent, FSVP, LLC & EIN",
+        "Trung Quốc: GACC",
+        "Hàn Quốc: MFDS",
+        "Mỹ phẩm Hoa Kỳ: MoCRA",
+        "Ngôn ngữ làm việc: Tiếng Việt, Tiếng Anh",
       ],
     },
   },
   en: {
-    title: "How we work",
-    lead: "Four steps applied to every market. What the business provides and what Vexim handles is agreed as a task list before work starts.",
-    steps: [
+    title: "Capability and experience",
+    lead: "Working with food businesses from preparing the file and meeting legal requirements through to developing the market and connecting with importers.",
+    items: [
       {
-        title: "Define the market and the product",
-        text: "Establishing the product, the target market and the shipping timeline, which determines the exact set of procedures required.",
+        icon: "shield" as const,
+        title: "Compliance and legal",
+        text: "Reviewing, preparing and filing to the requirements of each importing market.",
       },
       {
-        title: "Review what already exists",
-        text: "Checking current paperwork, facility information and labelling against that market's requirements.",
+        icon: "layers" as const,
+        title: "Market capability",
+        text: "Export website, international SEO and buyer connections.",
       },
       {
-        title: "Prepare and file",
-        text: "Building the task list and agreeing which parts the business supplies and which parts Vexim handles.",
-      },
-      {
-        title: "Follow up, supplement, hand over",
-        text: "Handling regulator requests for further information, handing over the result and the renewal dates to track.",
+        icon: "support" as const,
+        title: "Working alongside you",
+        text: "Support throughout the process, from the first assessment to handover.",
       },
     ],
     proof: {
       value: "500+",
-      label: "Vietnamese businesses have worked with Vexim Global",
+      label: "businesses have worked with Vexim Global",
     },
     scope: {
-      title: "Scope of work",
+      title: "Markets and services",
       items: [
         "United States: FDA, US Agent, FSVP, LLC & EIN",
-        "China: GACC registration code",
+        "China: GACC",
         "South Korea: MFDS",
-        "Cosmetics into the United States: MoCRA",
-        "US legal presence: US Agent, LLC, EIN",
+        "US cosmetics: MoCRA",
         "Working languages: Vietnamese, English",
       ],
     },
@@ -548,7 +632,7 @@ export const HOME_CAPABILITY = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* Khối 7 — Kiến thức                                                  */
+/* Khối 6 — Kiến thức                                                  */
 /* ------------------------------------------------------------------ */
 
 /*
@@ -556,108 +640,161 @@ export const HOME_CAPABILITY = {
  *
  * Lý do: danh sách bài trên blog lấy từ CMS (Supabase); `lib/blog-data.tsx` chỉ
  * là dữ liệu mẫu cho trình soạn thảo và không được render ở `/blog/[slug]`.
- * Trước đây trang chủ liệt kê ba slug mẫu, tức là ba liên kết dẫn tới 404 —
- * vừa sai về nội dung, vừa là liên kết gãy. Chuyên mục là route thật, luôn
- * tồn tại, và đúng ngữ cảnh "kiến thức xuất khẩu" của khối này.
+ * Chuyên mục là route thật, luôn tồn tại, và đúng ngữ cảnh của khối này.
  */
 export const HOME_KNOWLEDGE = {
   vi: {
-    title: "Tài liệu và ghi chú về tuân thủ xuất khẩu",
-    lead: "Những thay đổi về quy định và cách chuẩn bị hồ sơ theo từng thị trường. Bài viết nằm trong các chuyên mục dưới đây.",
-    all: { label: "Xem blog", href: "/blog" },
-    topics: [
+    eyebrow: "KIẾN THỨC",
+    title: "Kiến thức xuất khẩu",
+    all: { label: "Xem tất cả bài viết", href: "/blog" },
+    readMore: "Đọc bài viết",
+    articles: [
       {
-        name: "FDA (Mỹ)",
-        note: "Đăng ký cơ sở, gia hạn, US Agent, nhãn và prior notice.",
+        title: "Hướng dẫn đăng ký cơ sở thực phẩm tại Hoa Kỳ",
+        text: "Các bước chuẩn bị, yêu cầu hồ sơ và những lưu ý quan trọng khi đăng ký cơ sở với FDA.",
         href: "/blog/category/FDA",
+        image: "/home/quality-lab-800.webp",
+        srcSet: "/home/quality-lab-480.webp 480w, /home/quality-lab-800.webp 800w",
+        alt: "Kỹ thuật viên phòng kiểm nghiệm kiểm tra mẫu thực phẩm",
       },
       {
-        name: "GACC (Trung Quốc)",
-        note: "Mã doanh nghiệp xuất khẩu theo yêu cầu của Hải quan Trung Quốc.",
+        title: "Tìm hiểu thủ tục xuất khẩu sang Trung Quốc",
+        text: "Tổng quan về yêu cầu, hồ sơ và quy trình đăng ký GACC cho doanh nghiệp thực phẩm.",
         href: "/blog/category/GACC",
+        image: "/home/warehouse-loading-800.webp",
+        srcSet:
+          "/home/warehouse-loading-480.webp 480w, /home/warehouse-loading-800.webp 800w",
+        alt: "Nhân viên kho đang xếp thùng hàng lên pallet",
       },
       {
-        name: "MFDS (Hàn Quốc)",
-        note: "Chứng nhận thực phẩm, mỹ phẩm và thiết bị y tế.",
-        href: "/blog/category/MFDS",
-      },
-      {
-        name: "Kiến thức pháp lý",
-        note: "Quy định, hiệp định và yêu cầu tuân thủ trong xuất nhập khẩu.",
-        href: "/blog/category/Kiến thức pháp lý",
+        title: "Theo dõi thị trường và chính sách thương mại quốc tế",
+        text: "Cập nhật xu hướng thị trường, chính sách nhập khẩu và các thay đổi ảnh hưởng đến xuất khẩu thực phẩm.",
+        href: "/blog/category/Tin tức thị trường",
+        image: "/home/port-logistics-800.webp",
+        srcSet:
+          "/home/port-logistics-480.webp 480w, /home/port-logistics-800.webp 800w",
+        alt: "Container tại cảng biển lúc hoàng hôn",
       },
     ],
   },
   en: {
-    title: "Notes on export compliance",
-    lead: "Regulatory changes and how filings are prepared market by market. Articles sit in the categories below.",
-    all: { label: "Read the blog", href: "/blog" },
-    topics: [
+    eyebrow: "INSIGHTS",
+    title: "Export knowledge",
+    all: { label: "See all articles", href: "/blog" },
+    readMore: "Read the article",
+    articles: [
       {
-        name: "FDA (United States)",
-        note: "Facility registration, renewal, US Agent, labelling and prior notice.",
+        title: "Registering a food facility in the United States",
+        text: "The preparation steps, the documents required and the points that matter when registering a facility with FDA.",
         href: "/blog/category/FDA",
+        image: "/home/quality-lab-800.webp",
+        srcSet: "/home/quality-lab-480.webp 480w, /home/quality-lab-800.webp 800w",
+        alt: "Laboratory technician checking a food sample",
       },
       {
-        name: "GACC (China)",
-        note: "Exporter codes required by China Customs.",
+        title: "Understanding the export procedure to China",
+        text: "An overview of the requirements, the file and the GACC registration process for food businesses.",
         href: "/blog/category/GACC",
+        image: "/home/warehouse-loading-800.webp",
+        srcSet:
+          "/home/warehouse-loading-480.webp 480w, /home/warehouse-loading-800.webp 800w",
+        alt: "Warehouse staff stacking cartons on a pallet",
       },
       {
-        name: "MFDS (South Korea)",
-        note: "Certification for food, cosmetics and medical devices.",
-        href: "/blog/category/MFDS",
-      },
-      {
-        name: "Legal knowledge",
-        note: "Regulations, trade agreements and compliance requirements.",
-        href: "/blog/category/Kiến thức pháp lý",
+        title: "Tracking markets and international trade policy",
+        text: "Market trends, import policy and the changes that affect food exports.",
+        href: "/blog/category/Tin tức thị trường",
+        image: "/home/port-logistics-800.webp",
+        srcSet:
+          "/home/port-logistics-480.webp 480w, /home/port-logistics-800.webp 800w",
+        alt: "Containers at a seaport at sunset",
       },
     ],
   },
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* Khối 8 — Liên hệ                                                    */
+/* Khối 7 — Liên hệ                                                    */
 /* ------------------------------------------------------------------ */
 
 export const HOME_CONTACT = {
   vi: {
-    title: "Trao đổi về thị trường bạn cần vào",
-    lead: "Cho chúng tôi biết sản phẩm, thị trường và mốc thời gian. Nếu hồ sơ chưa đủ điều kiện, chúng tôi sẽ nói rõ ngay từ đầu.",
+    title: "Liên hệ tư vấn",
+    lead: "Trao đổi với đội ngũ Vexim Global để được tư vấn giải pháp phù hợp với sản phẩm, thị trường và kế hoạch xuất khẩu của doanh nghiệp.",
+    hoursLabel: "Giờ làm việc",
   },
   en: {
-    title: "Tell us the market you need to enter",
-    lead: "Send us the product, the market and your timeline. If the file is not eligible yet, we will say so at the start.",
+    title: "Talk to our team",
+    lead: "Speak with the Vexim Global team about a solution that fits your product, your market and your export plan.",
+    hoursLabel: "Opening hours",
   },
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* Footer — chỉ những đích chính, không trộn dịch vụ của nhiều thị trường */
+/* Footer — bốn cột theo bản thiết kế                                  */
 /* ------------------------------------------------------------------ */
 
-export const HOME_FOOTER_LINKS: Record<
-  HomeLocale,
-  { name: string; href: string }[]
-> = {
-  vi: [
-    { name: "Đăng ký cơ sở thực phẩm FDA", href: "/services/fda" },
-    { name: "US Agent tại Hoa Kỳ", href: "/services/us-agent" },
-    { name: "FSVP", href: "/services/fsvp" },
-    { name: "LLC & EIN", href: "/services/llc-ein" },
-    { name: "Mã GACC (Trung Quốc)", href: "/services/gacc" },
-    { name: "Chứng nhận MFDS (Hàn Quốc)", href: "/services/mfds" },
-    { name: "MoCRA cho mỹ phẩm", href: "/services/cosmetics/mocra-registration" },
-    { name: "Vexim Trade", href: "/services/export-sales" },
-  ],
-  en: [
-    { name: "FDA food facility registration", href: "/services/fda" },
-    { name: "US Agent", href: "/services/us-agent" },
-    { name: "FSVP", href: "/services/fsvp" },
-    { name: "LLC & EIN", href: "/services/llc-ein" },
-    { name: "GACC registration code (China)", href: "/services/gacc" },
-    { name: "MFDS certification (Korea)", href: "/services/mfds" },
-    { name: "MoCRA for cosmetics", href: "/services/cosmetics/mocra-registration" },
-    { name: "Vexim Trade", href: "/services/export-sales" },
-  ],
-};
+export const HOME_FOOTER = {
+  vi: {
+    description:
+      "Vexim Global là đối tác đồng hành cùng doanh nghiệp thực phẩm Việt Nam trong tuân thủ xuất khẩu, phát triển thị trường và kết nối với nhà nhập khẩu quốc tế.",
+    servicesTitle: "Dịch vụ",
+    knowledgeTitle: "Kiến thức",
+    contactTitle: "Liên hệ",
+    services: [
+      { name: "Đăng ký cơ sở thực phẩm FDA", href: "/services/fda" },
+      { name: "US Agent tại Hoa Kỳ", href: "/services/us-agent" },
+      { name: "FSVP", href: "/services/fsvp" },
+      { name: "GACC Trung Quốc", href: "/services/gacc" },
+      { name: "MFDS Hàn Quốc", href: "/services/mfds" },
+      { name: "MoCRA Hoa Kỳ", href: "/services/cosmetics/mocra-registration" },
+      { name: "Thiết kế website xuất khẩu", href: "/#website" },
+      { name: "SEO quốc tế", href: "/#seo" },
+      { name: "Vexim Trade", href: "/services/export-sales" },
+    ],
+    knowledge: [
+      { name: "Tất cả bài viết", href: "/blog" },
+      { name: "Hướng dẫn xuất khẩu", href: "/blog/category/Xuất nhập khẩu" },
+      { name: "Cập nhật thị trường", href: "/blog/category/Tin tức thị trường" },
+      { name: "Quy định và tiêu chuẩn", href: "/blog/category/Kiến thức pháp lý" },
+      { name: "Cẩm nang doanh nghiệp", href: "/gioi-thieu" },
+    ],
+    hours: ["Thứ 2 - Thứ 6: 8:00 - 18:00", "Thứ 7: 8:00 - 12:00"],
+    copyright: "© 2025 Vexim Global. All rights reserved.",
+    legal: [
+      { name: "Chính sách bảo mật", href: "/privacy" },
+      { name: "Điều khoản sử dụng", href: "/privacy" },
+    ],
+  },
+  en: {
+    description:
+      "Vexim Global works alongside Vietnamese food businesses on export compliance, market development and connections with international importers.",
+    servicesTitle: "Services",
+    knowledgeTitle: "Insights",
+    contactTitle: "Contact",
+    services: [
+      { name: "FDA food facility registration", href: "/services/fda" },
+      { name: "US Agent", href: "/services/us-agent" },
+      { name: "FSVP", href: "/services/fsvp" },
+      { name: "GACC China", href: "/services/gacc" },
+      { name: "MFDS South Korea", href: "/services/mfds" },
+      { name: "MoCRA United States", href: "/services/cosmetics/mocra-registration" },
+      { name: "Export website design", href: "/#website" },
+      { name: "International SEO", href: "/#seo" },
+      { name: "Vexim Trade", href: "/services/export-sales" },
+    ],
+    knowledge: [
+      { name: "All articles", href: "/blog" },
+      { name: "Export guides", href: "/blog/category/Xuất nhập khẩu" },
+      { name: "Market updates", href: "/blog/category/Tin tức thị trường" },
+      { name: "Rules and standards", href: "/blog/category/Kiến thức pháp lý" },
+      { name: "Business handbook", href: "/gioi-thieu" },
+    ],
+    hours: ["Monday - Friday: 8:00 - 18:00", "Saturday: 8:00 - 12:00"],
+    copyright: "© 2025 Vexim Global. All rights reserved.",
+    legal: [
+      { name: "Privacy policy", href: "/en/privacy" },
+      { name: "Terms of use", href: "/en/privacy" },
+    ],
+  },
+} as const;

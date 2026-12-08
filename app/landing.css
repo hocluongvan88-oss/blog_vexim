@@ -52,9 +52,18 @@
   ::before {
     border-color: var(--color-border);
   }
+  /*
+   * Font chữ của toàn hệ: Be Vietnam Pro tự lưu trữ. Trước đây trang landing
+   * không khai báo font nên rơi về font hệ thống, khiến tiêu đề hẹp và sai nhịp
+   * so với bản thiết kế. Biến `--font-be-vietnam-pro` do next/font sinh ra nằm
+   * trên chính <body>, nên phải khai báo font-family ở đây (không qua :root).
+   */
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family:
+      var(--font-be-vietnam-pro, "Be Vietnam Pro"), "Be Vietnam Pro", system-ui,
+      -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;

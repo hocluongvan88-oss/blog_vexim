@@ -213,7 +213,6 @@ for (const [label, page, title, prefix] of [
     "/services/us-agent",
     "/services/cosmetics/mocra-registration",
     "/blog",
-    "/client-portal",
     `${prefix}/privacy`,
     "https://veximtrade.com",
     "https://veximtrade.com/supplier/register",
@@ -224,6 +223,19 @@ for (const [label, page, title, prefix] of [
       page(`[data-language-switcher] a[lang="${lang}"][href$="?lang=${lang}"]`)
         .length,
     );
+  /*
+   * Bản thiết kế không đưa "Cổng khách hàng" vào header hay footer trang chủ,
+   * nên phép kiểm tra đổi từ "có liên kết trên trang chủ" thành "đích vẫn
+   * sống": đường vào cổng là liên kết trên footer dùng chung của các trang
+   * dịch vụ và blog.
+   */
+  {
+    const portal = await fetch(`${base}/client-portal`, { redirect: "manual" });
+    assert.ok(
+      [200, 307, 308].includes(portal.status),
+      "The client portal stays reachable from the site footer",
+    );
+  }
   for (const el of page("a[href]").toArray()) {
     const url = new URL(page(el).attr("href"), `${siteUrl}${prefix}/`);
     if (
@@ -272,15 +284,27 @@ for (const [label, page, title, prefix] of [
     ),
     "The case keeps the limit-of-meaning disclaimer",
   );
+  /*
+   * Dải khách hàng nằm trong hero (đúng bản thiết kế), không còn là khối riêng
+   * `#clients`, nên ảnh được đếm trong section đầu tiên của <main>.
+   */
+  const clientStrip = page("main section").first();
   assert.equal(
-    page("#clients img").length,
+    clientStrip.find("img").filter(function () {
+      return (page(this).attr("src") || "").startsWith("/home/clients/");
+    }).length,
     5,
     "Client strip uses the five published client logos",
   );
-  for (const image of page("#clients img").toArray()) {
+  for (const image of clientStrip
+    .find("img")
+    .filter(function () {
+      return (page(this).attr("src") || "").startsWith("/home/clients/");
+    })
+    .toArray()) {
     assert.ok(page(image).attr("alt"), "client logos need alt text");
     assert.ok(
-      page(image).attr("src").startsWith("/home/clients/"),
+      (page(image).attr("src") || "").startsWith("/home/clients/"),
       "client logos are the published files, not new artwork",
     );
   }
@@ -290,6 +314,18 @@ for (const [label, page, title, prefix] of [
     0,
     "No fabricated browser chrome, dashboard or intent graphic",
   );
+  /*
+   * Bố cục mới dùng ảnh thật cho từng hàng dịch vụ và cho dải logo khách hàng,
+   * nên chỉ cần chắc chắn ảnh đó nằm trong kho tư liệu đã có, không phải ảnh
+   * mới tự dựng.
+   */
+  for (const image of page("#services img").toArray()) {
+    assert.ok(page(image).attr("alt"), "service rows need alt text");
+    assert.ok(
+      (page(image).attr("src") || "").startsWith("/home/"),
+      "service photos are existing artwork",
+    );
+  }
   /*
    * Con số duy nhất được công bố: 500+ doanh nghiệp (chủ website xác nhận
    * 18/11/2026, là số doanh nghiệp chứ không phải số hồ sơ). Bộ kiểm thử chặn
@@ -532,23 +568,30 @@ try {
           const el = document.querySelector(selector);
           return el ? el.getBoundingClientRect().toJSON() : null;
         };
-        /* Hero mới: cột chữ bên trái, ảnh nhà máy bên phải (hoặc xếp dưới). */
+        /*
+         * Hero theo bản thiết kế: ảnh nhà máy tràn hết bề rộng, chữ nằm trên
+         * ảnh. Vì vậy phép kiểm tra "hero hai cột" cũ được thay bằng: ảnh phủ
+         * đúng khung section, và chữ nằm trong khung đó.
+         */
         const heroSection = document.querySelector("main section");
         const heroCopy = heroSection.querySelector("h1").parentElement;
-        const heroFigure = heroSection.querySelector("figure");
+        const heroImage = heroSection.querySelector("img");
         return {
           cls: window.__homeCLS,
           width: document.documentElement.scrollWidth,
           lang: document.documentElement.lang,
           h1: document.querySelector("h1").textContent,
-          hero: heroCopy.getBoundingClientRect().toJSON(),
-          report: heroFigure.getBoundingClientRect().toJSON(),
+          hero: heroSection.getBoundingClientRect().toJSON(),
+          heroCopy: heroCopy.getBoundingClientRect().toJSON(),
+          heroImage: heroImage.getBoundingClientRect().toJSON(),
           brand: rect("header a[aria-label]"),
           menu: rect('button[aria-controls="home-mobile-nav"]'),
           cta: rect('nav details'),
           servicesTitleWidth:
             document.querySelector("#services h2").getBoundingClientRect().width,
-          clients: rect("#clients"),
+          serviceRows: [...document.querySelectorAll("#services .grid")]
+            .filter((el) => el.querySelector("img"))
+            .map((el) => el.getBoundingClientRect().top),
           steps: [...document.querySelectorAll("#projects ol > li")].map(
             (el) => el.getBoundingClientRect().top,
           ),
@@ -561,16 +604,20 @@ try {
         `Unexpected initial layout shift ${state.cls} at ${locale}/${width}`,
       );
       assert.equal(state.width, width, `Overflow at ${locale}/${width}`);
-      if (width >= 1024)
-        assert.ok(
-          state.report.left > state.hero.left + 100,
-          `Desktop hero is a two-column layout at ${width}`,
-        );
-      else
-        assert.ok(
-          state.report.top >= state.hero.bottom - 1,
-          `Hero stacks under 1024px at ${width}`,
-        );
+      /*
+       * Ảnh hero phủ kín section (chênh lệch dưới 2px do làm tròn), và chữ nằm
+       * trọn trong khung ảnh ở mọi bề rộng.
+       */
+      assert.ok(
+        Math.abs(state.heroImage.width - state.hero.width) < 2 &&
+          Math.abs(state.heroImage.height - state.hero.height) < 2,
+        `Hero image is full-bleed at ${locale}/${width}`,
+      );
+      assert.ok(
+        state.heroCopy.top >= state.hero.top - 1 &&
+          state.heroCopy.bottom <= state.hero.bottom + 1,
+        `Hero copy sits on the image at ${locale}/${width}`,
+      );
       /*
        * Ba bước của dự án: hàng ngang từ 768px, xếp dọc dưới ngưỡng đó. Đây là
        * thay cho phép kiểm tra "lưới 3 dịch vụ" của bố cục cũ — trang chủ mới
@@ -659,9 +706,16 @@ try {
         body: JSON.stringify({ success: ok }),
       });
     });
+    /*
+     * Bản thiết kế đặt dấu * cho tên công ty, điện thoại, email, dịch vụ và thị
+     * trường mục tiêu, nên biểu mẫu gửi được phải có đủ năm trường đó. Thị
+     * trường nay là <select> (giá trị cố định) chứ không còn là ô văn bản tự do.
+     */
     await page.locator("#audit-company").fill("Example Factory");
+    await page.locator("#audit-phone").fill("0912345678");
     await page.locator("#audit-email").fill("sales@factory.example");
-    await page.locator("#audit-markets").fill("EU");
+    await page.select("#audit-scope", "fda");
+    await page.select("#audit-markets", locale === "vi" ? "Hoa Kỳ" : "United States");
     await page.locator('#contact button[type="submit"]').click();
     await page.waitForSelector('#contact [role="alert"]');
     /* Chỉ xét trong <form>: khối thông tin liên hệ cũng có mailto riêng. */
@@ -670,10 +724,13 @@ try {
       (el) => el.href,
     );
     assert.ok(decodeURIComponent(href).includes("Example Factory"));
-    assert.equal(
-      posted.scope,
-      "",
-      "An enquiry without a chosen service is still delivered",
+    assert.ok(
+      /FDA/.test(posted.scope),
+      "The chosen service is delivered as the engagement scope",
+    );
+    assert.ok(
+      posted.markets === "Hoa Kỳ" || posted.markets === "United States",
+      "The chosen market is delivered",
     );
     assert.equal(posted.website, "", "No website yet is a valid enquiry");
     ok = true;
@@ -687,7 +744,9 @@ try {
     );
   }
   const choose = await browser.newPage();
-  await choose.setViewport({ width: 390, height: 844 });
+  /* Bộ chuyển ngữ nằm trong header ở desktop và trong menu ở di động; phép
+     kiểm tra này đo hành vi cookie nên dùng bề rộng desktop cho ổn định. */
+  await choose.setViewport({ width: 1440, height: 900 });
   await choose.setExtraHTTPHeaders({ "Accept-Language": "vi-VN" });
   await choose.goto(`${base}/privacy`, { waitUntil: "networkidle2" });
   for (const [lang, target] of [

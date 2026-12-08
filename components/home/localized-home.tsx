@@ -1,12 +1,10 @@
 import { JsonLd } from "@/components/json-ld"
 import { buildHomePageSchema, buildVietnameseHomePageSchema } from "@/lib/schema"
 import type { HomeLocale } from "@/lib/locale-routes"
-import { ConsultationProvider } from "./consultation-form"
 import { HomeHeader } from "./home-header"
 import {
   HomeCapability,
   HomeCase,
-  HomeClients,
   HomeContact,
   HomeFooter,
   HomeHero,
@@ -16,18 +14,16 @@ import {
 } from "./home-sections"
 
 /**
- * Thứ tự khối là một quyết định nội dung, không phải lựa chọn thẩm mỹ:
- * tuân thủ xuất khẩu đứng trước, phát triển thị trường và Vexim Trade đứng sau.
+ * Thứ tự khối bám đúng bản thiết kế đã duyệt:
  *
- *  1. Hero            — định vị
- *  2. Khách hàng      — doanh nghiệp đã làm việc cùng
- *  3. Dịch vụ         — phạm vi, nhóm theo nghiệp vụ rồi theo thị trường
- *  4. Dự án           — trường hợp Libra đã công bố
- *  5. Vexim Trade     — hướng mở rộng, khối navy thứ nhất
- *  6. Năng lực        — quy trình, phạm vi, con số đã xác nhận
- *  7. Kiến thức       — bài viết thật từ blog
- *  8. Liên hệ         — biểu mẫu thật, khối navy thứ hai
- *  9. Footer
+ *  1. Hero            — ảnh nhà máy, định vị, dải khách hàng tiêu biểu
+ *  2. Dịch vụ         — hai hàng ảnh ↔ thẻ xen kẽ
+ *  3. Dự án           — Libra Việt Nam, ba thẻ ảnh
+ *  4. Vexim Trade     — khối navy thứ nhất
+ *  5. Năng lực        — hai cột: năng lực và con số đã xác nhận
+ *  6. Kiến thức       — ba thẻ ảnh dẫn về chuyên mục blog thật
+ *  7. Liên hệ         — khối navy thứ hai với biểu mẫu thật
+ *  8. Footer
  *
  * FAQ đã được bỏ khỏi trang chủ theo yêu cầu: câu hỏi chuyên môn thuộc về
  * từng landing page dịch vụ, nơi chúng có ngữ cảnh và giữ được FAQ schema.
@@ -41,18 +37,15 @@ export function LocalizedHome({ locale }: { locale: HomeLocale }) {
       />
       <div lang={locale} data-vexim-homepage>
         <HomeHeader locale={locale} page="home" />
-        <ConsultationProvider>
-          <main id="main-content" lang={locale}>
-            <HomeHero locale={locale} />
-            <HomeClients locale={locale} />
-            <HomeServices locale={locale} />
-            <HomeCase locale={locale} />
-            <HomeTrade locale={locale} />
-            <HomeCapability locale={locale} />
-            <HomeKnowledge locale={locale} />
-            <HomeContact locale={locale} />
-          </main>
-        </ConsultationProvider>
+        <main id="main-content" lang={locale}>
+          <HomeHero locale={locale} />
+          <HomeServices locale={locale} />
+          <HomeCase locale={locale} />
+          <HomeTrade locale={locale} />
+          <HomeCapability locale={locale} />
+          <HomeKnowledge locale={locale} />
+          <HomeContact locale={locale} />
+        </main>
         <HomeFooter locale={locale} />
       </div>
     </>
