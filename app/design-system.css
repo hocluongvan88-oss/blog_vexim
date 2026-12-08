@@ -52,15 +52,28 @@
   --ds-danger-line: #e9c4bf;
 
   /* ---- Typography ---- */
+  /*
+   * Lưu ý: `--font-be-vietnam-pro` do next/font sinh ra trên <body>, KHÔNG có
+   * trên :root. Nếu khai báo `--ds-font` ở :root mà trỏ thẳng vào biến đó thì
+   * giá trị trở thành "guaranteed-invalid" và trình duyệt trả về chuỗi rỗng —
+   * đúng lỗi đã làm trang chủ rơi về font hệ thống. Vì vậy luôn kèm fallback
+   * và khai báo `font-family` trực tiếp trên <body> (xem app/landing.css).
+   */
   --ds-font:
-    var(--font-be-vietnam-pro), "Be Vietnam Pro", system-ui, -apple-system,
-    sans-serif;
+    var(--font-be-vietnam-pro, "Be Vietnam Pro"), "Be Vietnam Pro", system-ui,
+    -apple-system, sans-serif;
   --ds-font-vi:
-    var(--font-vexim-home-vi), var(--font-be-vietnam-pro), "Be Vietnam Pro",
-    system-ui, sans-serif;
+    var(--font-vexim-home-vi, "Be Vietnam Pro"),
+    var(--font-be-vietnam-pro, "Be Vietnam Pro"), "Be Vietnam Pro", system-ui,
+    sans-serif;
 
   /* ---- Nhịp lưới ---- */
   --ds-max: 1200px;
+  /*
+   * Trang chủ dùng bề rộng riêng, khớp bản thiết kế: lề mỗi bên 6,5% bề rộng
+   * cho tới khi chạm 1250px nội dung (ở 1440px: lề 93px, nội dung 1253px).
+   */
+  --ds-max-wide: 1250px;
   --ds-gutter: 24px;
   --ds-section: 72px;
   --ds-radius: 2px;
@@ -175,8 +188,30 @@
   padding-inline: var(--ds-gutter);
 }
 
+/*
+ * Khung nội dung của trang chủ. Bản thiết kế để lề 6,5% mỗi bên (724px → 47px,
+ * 1440px → 93px) và chặn trên ở 1250px nội dung. Dùng `width` + lề tự động thay
+ * cho padding để hai đầu khớp đúng chứ không cộng dồn padding của .ds-container.
+ */
+.ds-container--wide {
+  width: min(var(--ds-max-wide), calc(100% - clamp(32px, 13%, 190px)));
+  margin-inline: auto;
+  padding-inline: 0;
+}
+
 .ds-section {
   padding-block: var(--ds-section);
+}
+
+/* Nhịp hẹp hơn cho trang chủ: các khối nội dung cách nhau ~72px ở desktop. */
+.ds-section--tight {
+  padding-block: 40px;
+}
+
+@media (min-width: 768px) {
+  .ds-section--tight {
+    padding-block: 50px;
+  }
 }
 
 /* Nút: góc vuông 2px, không pill, không gradient, không bóng đổ. */

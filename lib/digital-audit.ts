@@ -6,6 +6,8 @@ export interface DigitalAuditRequest {
   markets: string
   email: string
   scope: string
+  /** Nội dung yêu cầu tư vấn — tùy chọn, do khách tự viết. */
+  message: string
 }
 
 const emailPattern = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/
@@ -20,6 +22,7 @@ export function validateDigitalAudit(input: unknown): { ok: true; data: DigitalA
   const markets = clean(values.markets).replace(/\r?\n/g, " ")
   const email = clean(values.email)
   const scope = clean(values.scope)
+  const message = clean(values.message)
   if (website.length > 2048 || /[\r\n]/.test(website)) return { ok: false, error: "Please enter a complete website URL." }
   if (website) {
     try {
@@ -32,9 +35,12 @@ export function validateDigitalAudit(input: unknown): { ok: true; data: DigitalA
   if (!markets || markets.length > 300 || /[\x00-\x1f\x7f]/.test(markets)) return { ok: false, error: "Please enter target export markets (up to 300 characters)." }
   if (!emailPattern.test(email) || email.length > 254 || /[\r\n]/.test(email)) return { ok: false, error: "Please enter a valid business email." }
   if (scope.length > 100 || /[\x00-\x1f\x7f]/.test(scope)) return { ok: false, error: "Please select a valid service scope." }
-  return { ok: true, data: { website, phone, company, markets, email, scope } }
+  if (message.length > 1000) return { ok: false, error: "Please keep the message under 1000 characters." }
+  return { ok: true, data: { website, phone, company, markets, email, scope, message } }
 }
 
 export function auditEmailText(data: DigitalAuditRequest) {
-  return ["New export channel request — Vexim Global", "", `Company: ${data.company}`, `Website: ${data.website || "Not provided"}`, `Phone: ${data.phone || "Not provided"}`, `Target export markets: ${data.markets}`, `Reply to: ${data.email}`, `Engagement scope: ${data.scope || "Not specified"}`, "", "No automated checking or result was promised."].join("\n")
+  return ["New export channel request — Vexim Global", "", `Company: ${data.company}`, `Website: ${data.website || "Not provided"}`, `Phone: ${data.phone || "Not provided"}`, `Target export markets: ${data.markets}`, `Reply to: ${data.email}`, `Engagement scope: ${data.scope || "Not specified"}`,
+    ...(data.message ? ["", "Customer message:", data.message] : []),
+    "", "No automated checking or result was promised."].join("\n")
 }

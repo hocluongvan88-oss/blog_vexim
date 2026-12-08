@@ -11,15 +11,17 @@ import {
   type HomePageKind,
 } from "@/lib/locale-routes";
 import { SERVICE_GROUPS } from "@/lib/home-page-content";
-import { VEXIM_PHONE_DISPLAY, VEXIM_PHONE_TEL_URL } from "@/lib/contact-info";
 
 /**
  * Header duy nhất của toàn site.
  *
- * Cấu trúc theo NHÓM NGHIỆP VỤ, không chia toàn bộ menu cấp cao nhất theo thị
- * trường: Giới thiệu · Tuân thủ xuất khẩu · Phát triển thị trường · Vexim Trade
- * · Kiến thức · Liên hệ tư vấn. Chỉ nhóm "Tuân thủ xuất khẩu" mới chia tiếp
- * theo thị trường, vì đó là cách khách hàng thực sự tìm dịch vụ.
+ * Một thanh duy nhất, nền trắng, đúng như bản thiết kế: logo bên trái; menu
+ * giữa là Giới thiệu · Dịch vụ ▾ · Dự án · Kiến thức · Liên hệ · | · Vexim
+ * Trade ↗; bên phải là bộ chuyển ngữ và nút "Tư vấn miễn phí". Bỏ dải tiện ích
+ * phía trên vì bản thiết kế không có.
+ *
+ * Nhóm "Dịch vụ" chia tiếp theo thị trường, vì đó là cách khách hàng thực sự
+ * tìm dịch vụ.
  *
  * Vì sao nhóm dịch vụ là <details>/<summary> chứ không phải dropdown hover:
  * bàn phím, trình đọc màn hình và cảm ứng đều dùng được mà không cần thêm
@@ -40,7 +42,6 @@ export function SiteHeader({
   const [expanded, setExpanded] = useState(false);
   const [dialogOpen, setDialogOpen] = useState(false);
   const header = useRef<HTMLElement>(null);
-  const account = useRef<HTMLDetailsElement>(null);
   const services = useRef<HTMLDetailsElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const text = HOME_CLIENT_MESSAGES[locale ?? "vi"];
@@ -69,7 +70,7 @@ export function SiteHeader({
   // `<details>` không tự đóng khi bấm ra ngoài: đóng giúp menu không bị treo mở.
   useEffect(() => {
     const close = (e: PointerEvent) => {
-      for (const ref of [account, services]) {
+      for (const ref of [services]) {
         if (!ref.current?.open) continue;
         if (!ref.current.contains(e.target as Node)) ref.current.open = false;
       }
@@ -91,53 +92,8 @@ export function SiteHeader({
         {text.nav.skip}
       </a>
 
-      {/* Dải tiện ích: một đường kẻ mảnh, không nền màu. */}
-      <div className="border-b border-rule bg-white">
-        <div className="ds-container flex h-9 items-center justify-between gap-4 text-[13px] text-ink-faint">
-          <span className="hidden truncate md:block">{text.top}</span>
-          <div className="flex items-center gap-4">
-            <a className="hover:text-ink" href={VEXIM_PHONE_TEL_URL}>
-              <span className="hidden sm:inline">Hotline/Zalo: </span>
-              <b className="font-medium text-ink">{VEXIM_PHONE_DISPLAY}</b>
-            </a>
-            <a
-              className="hidden items-center gap-1 hover:text-ink sm:inline-flex"
-              href="https://veximtrade.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {text.platform} <span aria-hidden="true">↗</span>
-            </a>
-            {locale && page && (
-              <nav
-                aria-label={text.language}
-                className="flex items-center gap-2 border-l border-rule pl-4"
-                data-language-switcher
-              >
-                {(["vi", "en"] as const).map((lang) => (
-                  <a
-                    key={lang}
-                    href={`${LOCALIZED_PATHS[page][lang]}?lang=${lang}`}
-                    lang={lang}
-                    aria-label={lang === "vi" ? "Tiếng Việt" : "English"}
-                    aria-current={locale === lang ? "page" : undefined}
-                    className={
-                      locale === lang
-                        ? "font-semibold text-ink"
-                        : "text-ink-faint hover:text-ink"
-                    }
-                  >
-                    {lang.toUpperCase()}
-                  </a>
-                ))}
-              </nav>
-            )}
-          </div>
-        </div>
-      </div>
-
       <header ref={header} className="border-b border-rule bg-white">
-        <div className="ds-container flex h-16 items-center justify-between gap-6 md:h-[76px]">
+        <div className="ds-container ds-container--wide flex h-[56px] items-center justify-between gap-4 md:h-[62px]">
           <a className="flex shrink-0 items-center" href={base} aria-label="Vexim Global">
             {/* Tệp gốc public/logo.png, chỉ cắt khoảng trong suốt thừa. */}
             <img
@@ -145,24 +101,24 @@ export function SiteHeader({
               alt="Vexim Global"
               width={320}
               height={205}
-              className="h-[42px] w-auto md:h-[48px]"
+              className="h-[36px] w-auto md:h-[42px]"
             />
           </a>
 
           <nav
-            className="hidden items-center gap-6 lg:flex"
+            className="hidden items-center gap-6 lg:flex xl:gap-7"
             aria-label={text.nav.main}
           >
-            <a className="text-[15px] text-ink hover:text-brand" href="/gioi-thieu">
+            <a className="text-[14px] font-medium text-ink hover:text-brand" href="/gioi-thieu">
               {text.nav.about}
             </a>
             <details ref={services} className="relative">
-              <summary className="flex cursor-pointer list-none items-center gap-1 text-[15px] text-ink hover:text-brand [&::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center gap-1 text-[14px] font-medium text-ink hover:text-brand [&::-webkit-details-marker]:hidden">
                 {text.nav.services}
                 <ChevronDown size={14} aria-hidden="true" />
               </summary>
               {/* Bảng menu: chỉ mở khi người dùng yêu cầu, không tự bung. */}
-              <div className="absolute left-0 top-[calc(100%+14px)] w-[min(880px,calc(100vw-48px))] border border-rule bg-white p-6 shadow-none">
+              <div className="absolute left-0 top-[calc(100%+12px)] w-[min(880px,calc(100vw-48px))] rounded-[8px] border border-rule bg-white p-6">
                 <div className="grid gap-8 md:grid-cols-[1.35fr_1fr]">
                   <div>
                     <p className="text-[15px] font-semibold text-ink">
@@ -225,44 +181,56 @@ export function SiteHeader({
               </div>
             </details>
             <a
-              className="text-[15px] text-ink hover:text-brand"
+              className="text-[14px] font-medium text-ink hover:text-brand"
               href={`${base}#projects`}
             >
               {text.nav.projects}
             </a>
-            <a className="text-[15px] text-ink hover:text-brand" href="/blog">
+            <a
+              className="text-[14px] font-medium text-ink hover:text-brand"
+              href={`${base}#insights`}
+            >
               {text.nav.news}
+            </a>
+            <a className="text-[14px] font-medium text-ink hover:text-brand" href={`${base}#contact`}>
+              {text.nav.contact}
+            </a>
+            <span aria-hidden="true" className="h-4 w-px bg-rule-strong" />
+            <a
+              className="inline-flex items-center gap-1 text-[14px] font-medium text-ink hover:text-brand"
+              href="https://veximtrade.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Vexim Trade <span aria-hidden="true">↗</span>
             </a>
           </nav>
 
-          <div className="flex items-center gap-2">
-            <details ref={account} className="relative hidden md:block">
-              <summary
-                className="flex cursor-pointer list-none items-center gap-1 px-2 py-2 text-[15px] text-ink hover:text-brand [&::-webkit-details-marker]:hidden"
-                aria-label={text.nav.login}
+          <div className="flex items-center gap-3">
+            {locale && page && (
+              <nav
+                aria-label={text.language}
+                className="hidden items-center gap-1.5 text-[12.5px] lg:flex"
+                data-language-switcher
               >
-                <span>{text.nav.login}</span>
-                <ChevronDown size={14} aria-hidden="true" />
-              </summary>
-              <div className="absolute right-0 top-[calc(100%+10px)] w-64 border border-rule bg-white p-2">
-                <a className="block px-3 py-2 hover:bg-paper-soft" href="/client-portal">
-                  <b className="block text-sm font-medium text-ink">
-                    {text.nav.loginClient}
-                  </b>
-                  <small className="text-[13px] text-ink-faint">
-                    {text.nav.loginClientHint}
-                  </small>
-                </a>
-                <a className="block px-3 py-2 hover:bg-paper-soft" href="/admin/login">
-                  <b className="block text-sm font-medium text-ink">
-                    {text.nav.loginAdmin}
-                  </b>
-                  <small className="text-[13px] text-ink-faint">
-                    {text.nav.loginAdminHint}
-                  </small>
-                </a>
-              </div>
-            </details>
+                {(["vi", "en"] as const).map((lang) => (
+                  <a
+                    key={lang}
+                    href={`${LOCALIZED_PATHS[page][lang]}?lang=${lang}`}
+                    lang={lang}
+                    aria-label={lang === "vi" ? "Tiếng Việt" : "English"}
+                    aria-current={locale === lang ? "page" : undefined}
+                    className={
+                      locale === lang
+                        ? "font-semibold text-ink"
+                        : "text-ink-faint hover:text-ink"
+                    }
+                  >
+                    {lang.toUpperCase()}
+                  </a>
+                ))}
+              </nav>
+            )}
             {/*
               Bọc nút trong <div> thay vì đặt `hidden` lên chính .ds-btn: .ds-btn
               là CSS không layer nên `display: inline-flex` của nó thắng utility
@@ -272,7 +240,7 @@ export function SiteHeader({
             <div className="hidden lg:block">
               <button
                 type="button"
-                className="ds-btn ds-btn--primary h-10 min-h-0 px-4 text-sm"
+                className="ds-btn ds-btn--primary h-10 min-h-0 px-4 text-[13.5px]"
                 onClick={() => setDialogOpen(true)}
                 aria-haspopup="dialog"
               >
@@ -349,17 +317,32 @@ export function SiteHeader({
                 </a>
               </li>
               <li>
-                <a className="block py-3 text-base text-ink" href="/blog" onClick={() => setExpanded(false)}>
+                <a
+                  className="block py-3 text-base text-ink"
+                  href={`${base}#insights`}
+                  onClick={() => setExpanded(false)}
+                >
                   {text.nav.news}
                 </a>
               </li>
               <li>
                 <a
                   className="block py-3 text-base text-ink"
-                  href="/client-portal"
+                  href={`${base}#contact`}
                   onClick={() => setExpanded(false)}
                 >
-                  {text.nav.loginClient}
+                  {text.nav.contact}
+                </a>
+              </li>
+              <li>
+                <a
+                  className="block py-3 text-base text-ink"
+                  href="https://veximtrade.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setExpanded(false)}
+                >
+                  Vexim Trade ↗
                 </a>
               </li>
             </ul>
@@ -370,6 +353,34 @@ export function SiteHeader({
             >
               {text.nav.consult}
             </a>
+            {/*
+              Trên di động bộ chuyển ngữ nằm trong menu: bản thiết kế chỉ vẽ
+              header di động với logo và nút menu, nhưng khách vẫn cần đổi ngôn
+              ngữ được ở mọi bề rộng.
+            */}
+            {locale && page && (
+              <nav
+                aria-label={text.language}
+                className="mt-4 flex items-center gap-3 border-t border-rule pt-4 text-sm lg:hidden"
+                data-language-switcher
+              >
+                {(["vi", "en"] as const).map((lang) => (
+                  <a
+                    key={lang}
+                    href={`${LOCALIZED_PATHS[page][lang]}?lang=${lang}`}
+                    lang={lang}
+                    aria-current={locale === lang ? "page" : undefined}
+                    className={
+                      locale === lang
+                        ? "font-semibold text-ink"
+                        : "text-ink-faint hover:text-ink"
+                    }
+                  >
+                    {lang.toUpperCase()}
+                  </a>
+                ))}
+              </nav>
+            )}
           </div>
         </nav>
       </header>
