@@ -77,11 +77,10 @@ export default function BlogSidebar() {
   return (
     <div className="space-y-6">
       {/* CTA Card — navy đậm + điểm nhấn xanh nhạt, CTA vàng/cam */}
-      <Card className="relative p-6 bg-gradient-to-br from-navy-950 via-navy-900 to-navy-800 text-white overflow-hidden">
-        <div className="pointer-events-none absolute -top-12 -right-12 w-40 h-40 rounded-full bg-sky-400/20 blur-3xl" aria-hidden="true" />
+      <Card className="relative p-6 bg-navy-900 text-white overflow-hidden">
         <div className="relative">
           <div className="flex items-center gap-2 mb-4">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-full bg-brand-strong flex items-center justify-center">
               <Award className="w-5 h-5 text-navy-950" />
             </div>
             <Badge className="bg-sky-400/20 text-sky-200 border-0">Miễn phí</Badge>

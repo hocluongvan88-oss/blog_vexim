@@ -236,7 +236,7 @@ export function SlashMenu({
       style={style}
       className={`${
         position ? "" : "relative z-50"
-      } w-80 rounded-xl border bg-popover text-popover-foreground shadow-xl overflow-hidden animate-in fade-in-0 zoom-in-95`}
+      } w-80 rounded-[2px] border bg-popover text-popover-foreground shadow-xl overflow-hidden animate-in fade-in-0 zoom-in-95`}
       onClick={(e) => e.stopPropagation()}
     >
       {showSearchInput ? (

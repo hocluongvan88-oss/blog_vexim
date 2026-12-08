@@ -41,15 +41,31 @@ try {
   const service = definitions.get(`${P.SITE_URL}/en#service`)
   assert.equal(service['@type'], 'Service')
   assert.equal(service.provider['@id'], P.ORGANIZATION_ID)
-  assert.equal(service.name, 'Connect with food importers looking for suppliers in Vietnam')
+  assert.equal(service.name, 'Export compliance and international market development')
   assert.equal(definitions.get(`${P.SITE_URL}/en#webpage`).inLanguage, 'en')
   assert.deepEqual(definitions.get(P.WEBSITE_ID).inLanguage, ['en', 'vi-VN'])
-  assert.equal(service.hasOfferCatalog.itemListElement.length, 3)
+  /*
+   * Catalog trang chủ nay liệt kê các nhóm dịch vụ tuân thủ + phát triển thị
+   * trường (mỗi mục dẫn tới landing page thật), không còn là 3 gói
+   * trade/seo/website. Vẫn kiểm tra: nhà cung cấp đúng, không có giá bịa, và
+   * mọi URL là URL công khai thật.
+   */
+  assert.ok(service.hasOfferCatalog.itemListElement.length >= 15)
   for (const offer of service.hasOfferCatalog.itemListElement) {
     assert.equal(offer.itemOffered.provider['@id'], P.ORGANIZATION_ID)
-    assert.ok(["trade", "seo", "website"].some(id => offer.itemOffered.url === `${P.SITE_URL}/en#${id}`))
+    assert.ok(
+      offer.itemOffered.url.startsWith(`${P.SITE_URL}/services/`) ||
+        offer.itemOffered.url.startsWith(`${P.SITE_URL}/en#`) ||
+        offer.itemOffered.url.startsWith(`${P.SITE_URL}/#`) ||
+        offer.itemOffered.url.startsWith('https://veximtrade.com'),
+      offer.itemOffered.url,
+    )
     assert.ok(!('price' in offer), 'No invented package price')
   }
+  assert.ok(
+    service.hasOfferCatalog.itemListElement[0].itemOffered.category.includes('compliance'),
+    'Compliance services come first',
+  )
   for (const item of P.SERVICE_CATALOG) {
     assert.ok(!definitions.has(P.serviceId(item.key)), 'Legacy compliance/Trade services are not the homepage primary catalog')
     const node = normalize(B.buildServiceNode(item))
@@ -66,12 +82,12 @@ try {
   for (const ref of viReferences) assert.ok(viNodes.has(ref), `Unresolved VI @id: ${ref}`)
   assert.equal(viNodes.get(`${P.SITE_URL}/#webpage`).inLanguage, 'vi-VN')
   assert.equal(viNodes.get(`${P.SITE_URL}/#webpage`).mainEntity['@id'], `${P.SITE_URL}/#service`)
-  assert.equal(viNodes.get(`${P.SITE_URL}/#service`).name, 'Tìm khách hàng nhập khẩu cho doanh nghiệp thực phẩm Việt Nam')
-  assert.equal(viNodes.get(`${P.SITE_URL}/#service`).hasOfferCatalog.itemListElement.length, 3)
+  assert.equal(viNodes.get(`${P.SITE_URL}/#service`).name, 'Tuân thủ xuất khẩu và phát triển thị trường quốc tế')
+  assert.ok(viNodes.get(`${P.SITE_URL}/#service`).hasOfferCatalog.itemListElement.length >= 15)
   assert.deepEqual(viNodes.get(P.ORGANIZATION_ID), organization, 'Business identity must be shared across languages')
   assert.deepEqual(JSON.parse(readFileSync('docs/seo/homepage-schema-vi.json', 'utf8')), viGraph)
   assert.ok(readFileSync('public/og-image-vi.jpg').length < 300_000)
-  console.log(`PASS: EN/VI page graphs, ${references.length} + ${viReferences.length} resolved @id references, unchanged business entity, 3 linked services each, schema exports current`)
+  console.log(`PASS: EN/VI page graphs, ${references.length} + ${viReferences.length} resolved @id references, unchanged business entity, compliance-first catalog, schema exports current`)
 
   // Optional integration check against actual SSR HTML, not an assumption from source.
   const base = process.env.SCHEMA_TEST_BASE_URL

@@ -55,8 +55,8 @@ export default async function AdminDashboard() {
       title: "Bản nháp",
       value: draftPosts || 0,
       icon: Clock,
-      color: "text-yellow-600",
-      bgColor: "bg-yellow-50",
+      color: "text-warning-ink",
+      bgColor: "bg-warning-soft",
     },
     {
       title: "Lượt xem (tháng này)",
@@ -89,8 +89,8 @@ export default async function AdminDashboard() {
       title: "Bài viết phổ biến nhất",
       value: recentPosts?.[0]?.views_count || 0,
       icon: Users,
-      color: "text-orange-600",
-      bgColor: "bg-orange-50",
+      color: "text-brand",
+      bgColor: "bg-warning-soft",
       description: recentPosts?.[0]?.title?.substring(0, 20) + "..." || "Chưa có",
     },
   ]

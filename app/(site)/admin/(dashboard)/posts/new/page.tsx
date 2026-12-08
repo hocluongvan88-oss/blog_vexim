@@ -161,8 +161,8 @@ export default function NewPostPage() {
     const element = document.querySelector(`[data-block-id="${blockId}"]`)
     if (!element) return
     element.scrollIntoView({ behavior: "smooth", block: "center" })
-    element.classList.add("ring-2", "ring-amber-400", "rounded-lg")
-    window.setTimeout(() => element.classList.remove("ring-2", "ring-amber-400", "rounded-lg"), 1800)
+    element.classList.add("ring-2", "ring-brand", "rounded-lg")
+    window.setTimeout(() => element.classList.remove("ring-2", "ring-brand", "rounded-lg"), 1800)
   }, [])
 
   /**
@@ -558,7 +558,7 @@ export default function NewPostPage() {
       <div className="flex-1 max-w-[1600px] w-full mx-auto px-4 md:px-6 py-6">
         {/* Banner khôi phục bản nháp tự động */}
         {pendingDraft && (
-          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 shadow-xs">
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-[2px] border border-warning-line bg-warning-soft px-4 py-3 text-sm text-warning-ink shadow-xs">
             <div className="flex items-center gap-2">
               <RotateCcw className="h-4 w-4 flex-shrink-0" />
               <span>
@@ -597,7 +597,7 @@ export default function NewPostPage() {
                   <Select value={category} onValueChange={setCategory}>
                     <SelectTrigger
                       className={`h-8 text-xs w-auto min-w-[180px] rounded-full px-3 ${
-                        !category ? "border-amber-400 bg-amber-50/50 text-amber-900" : "bg-muted/50 font-medium"
+                        !category ? "border-warning-line bg-warning-soft/50 text-warning-ink" : "bg-muted/50 font-medium"
                       }`}
                     >
                       <SelectValue placeholder="Chọn danh mục bài viết *" />
@@ -675,7 +675,7 @@ export default function NewPostPage() {
 
               {/* Khu vực Ảnh bìa đóng/mở gọn gàng */}
               {(showCoverSection || featuredImage) && (
-                <div className="rounded-xl border bg-muted/15 p-4 space-y-3">
+                <div className="rounded-[2px] border bg-muted/15 p-4 space-y-3">
                   <div className="flex items-center justify-between">
                     <Label className="text-sm font-semibold text-primary">Ảnh bìa bài viết (Featured Image)</Label>
                     <Button
@@ -699,7 +699,7 @@ export default function NewPostPage() {
                         placeholder="Mô tả ngắn nội dung ảnh bìa giúp Google hiểu hình ảnh..."
                         value={featuredImageAlt}
                         onChange={(e) => setFeaturedImageAlt(e.target.value)}
-                        className={`mt-1 h-8 text-xs ${!featuredImageAlt ? "border-amber-400" : "border-emerald-400"}`}
+                        className={`mt-1 h-8 text-xs ${!featuredImageAlt ? "border-warning-line" : "border-emerald-400"}`}
                       />
                     </div>
                   )}

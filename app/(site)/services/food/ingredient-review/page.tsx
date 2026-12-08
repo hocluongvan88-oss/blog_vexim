@@ -101,8 +101,8 @@ export default function IngredientReviewPage() {
               </p>
             </Card>
 
-            <Card className="p-6 hover:shadow-lg transition-shadow border-l-4 border-l-amber-500">
-              <FileWarning className="w-10 h-10 text-amber-500 mb-4" />
+            <Card className="p-6 hover:shadow-lg transition-shadow border-l-4 border-l-brand">
+              <FileWarning className="w-10 h-10 text-warning-ink mb-4" />
               <h3 className="text-xl font-bold text-primary mb-3">Import Alert 99-33</h3>
               <p className="text-muted-foreground leading-relaxed">
                 FDA có Import Alert tự động detention cho nhiều loại thực phẩm Việt Nam. 
@@ -248,7 +248,7 @@ export default function IngredientReviewPage() {
                 solution: "Yêu cầu COA từ nhà cung cấp, kiểm tra source materials",
               },
             ].map((item, idx) => (
-              <Card key={idx} className="p-6 border-l-4 border-l-amber-500">
+              <Card key={idx} className="p-6 border-l-4 border-l-brand">
                 <div className="flex flex-col md:flex-row md:items-start gap-4">
                   <div className="flex-1">
                     <h3 className="text-lg font-bold text-primary mb-2">{item.issue}</h3>

@@ -132,7 +132,7 @@ export default function CosmeticLabelCompliancePage() {
             </Card>
 
             <Card className="p-6">
-              <AlertTriangle className="w-10 h-10 text-amber-500 mb-4" />
+              <AlertTriangle className="w-10 h-10 text-warning-ink mb-4" />
               <h3 className="text-xl font-bold text-primary mb-3">Warning Statements</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>- Coal tar hair dyes: Caution statement + patch test</li>

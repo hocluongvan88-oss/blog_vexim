@@ -216,14 +216,19 @@ export function getService(key: string): ServiceCatalogItem | undefined {
 }
 
 /** Chuỗi mô tả doanh nghiệp dùng chung cho meta description và schema `description`. */
+/**
+ * Mô tả doanh nghiệp dùng chung cho meta description và schema `description`.
+ * Thứ bậc phải đúng: tuân thủ xuất khẩu là năng lực chính, phát triển thị
+ * trường là hướng mở rộng.
+ */
 export const ORGANIZATION_DESCRIPTION =
-  "Vexim Global builds the export sales channel for Vietnamese manufacturers: the Vexim Trade B2B marketplace, product websites buyers can check, buyer work in each target market, and monthly content that keeps it current. Regulatory resources remain available separately."
+  "Vexim Global helps Vietnamese food manufacturers meet the legal requirements of their importing markets — FDA food facility registration, US Agent, FSVP, LLC & EIN, GACC codes for China, MFDS for Korea and MoCRA for cosmetics — and then build the website and search presence buyers check before enquiring."
 
 /** Số hiển thị ở footer / schema, ví dụ "0373 685 634". */
 export const PHONE_DISPLAY = VEXIM_PHONE_DISPLAY
 
 /** Homepage title and description; service pages keep their own localized metadata. */
-export const SITE_TITLE = "Reach International Buyers for Vietnamese Food Exports | Vexim Global"
+export const SITE_TITLE = "Export Compliance & International Market Development | Vexim Global"
 export const SITE_DESCRIPTION =
-  "Connect with food importers through the Vexim Trade B2B marketplace, international SEO and an export website. Explore practical support for Vietnamese suppliers."
-export const OG_IMAGE_ALT = "Vexim Global — connecting Vietnamese food exporters with international importers"
+  "FDA food facility registration, US Agent, FSVP, LLC & EIN, GACC codes for China, MFDS for Korea and MoCRA for cosmetics. Then an export website and search presence overseas."
+export const OG_IMAGE_ALT = "Vexim Global — export compliance and international market development"

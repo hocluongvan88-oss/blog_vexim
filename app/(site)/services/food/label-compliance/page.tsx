@@ -152,7 +152,7 @@ export default function LabelCompliancePage() {
             </Card>
 
             <Card className="p-6 hover:shadow-lg transition-shadow">
-              <AlertTriangle className="w-10 h-10 text-amber-500 mb-4" />
+              <AlertTriangle className="w-10 h-10 text-warning-ink mb-4" />
               <h3 className="text-xl font-bold text-primary mb-3">Allergen Declaration</h3>
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li>- 9 major allergens (FALCPA + Sesame)</li>

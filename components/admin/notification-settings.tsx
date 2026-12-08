@@ -102,7 +102,7 @@ export function NotificationSettings() {
   return (
     <Card className="p-6">
       <div className="flex items-center gap-2 mb-4">
-        <Bell className="h-5 w-5 text-orange-600" />
+        <Bell className="h-5 w-5 text-brand" />
         <h3 className="text-lg font-semibold">Thông Báo Email</h3>
       </div>
 

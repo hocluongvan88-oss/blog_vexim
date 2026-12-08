@@ -706,11 +706,11 @@ export const HOME_MESSAGES = {
 } as const;
 
 export const VI_HOME_META = {
-  title: "Tìm khách hàng nhập khẩu cho doanh nghiệp thực phẩm | Vexim Global",
+  title: "Tuân thủ xuất khẩu & phát triển thị trường quốc tế | Vexim Global",
   description:
-    "Tiếp cận nhà nhập khẩu qua sàn B2B Vexim Trade, SEO quốc tế và website xuất khẩu. Khám phá giải pháp cho doanh nghiệp thực phẩm Việt Nam và nhận tư vấn miễn phí.",
+    "Đăng ký cơ sở thực phẩm FDA, US Agent, FSVP, LLC & EIN, mã GACC cho hàng vào Trung Quốc, MFDS cho Hàn Quốc và MoCRA cho mỹ phẩm. Sau đó là website xuất khẩu và hiện diện tìm kiếm ở thị trường mục tiêu.",
   ogAlt:
-    "Vexim Global — tìm khách hàng nhập khẩu cho doanh nghiệp thực phẩm Việt Nam",
+    "Vexim Global — tuân thủ xuất khẩu và phát triển thị trường quốc tế",
 } as const;
 
 export const VI_PRIVACY_META = {

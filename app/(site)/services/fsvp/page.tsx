@@ -147,12 +147,12 @@ export default function FSVPMainPage() {
           </div>
 
           <div className="mt-12 max-w-4xl mx-auto">
-            <Card className="p-6 bg-amber-50 border border-amber-200">
+            <Card className="p-6 bg-warning-soft border border-warning-line">
               <div className="flex items-start gap-4">
-                <AlertTriangle className="w-6 h-6 text-amber-600 flex-shrink-0 mt-1" />
+                <AlertTriangle className="w-6 h-6 text-warning-ink flex-shrink-0 mt-1" />
                 <div>
-                  <h3 className="font-bold text-amber-800 mb-2">Không có FSVP = Hàng bị từ chối nhập khẩu</h3>
-                  <p className="text-amber-700">
+                  <h3 className="font-bold text-warning-ink mb-2">Không có FSVP = Hàng bị từ chối nhập khẩu</h3>
+                  <p className="text-warning-ink">
                     FDA có quyền từ chối nhập khẩu nếu không có FSVP Importer hợp lệ hoặc FSVP Plan không đầy đủ. 
                     Phạt vi phạm FSVP có thể lên đến $10,000/vi phạm và hàng bị giữ tại cảng.
                   </p>

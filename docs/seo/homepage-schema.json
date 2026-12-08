@@ -17,7 +17,7 @@
       "image": {
         "@id": "https://www.veximglobal.com/#logo"
       },
-      "description": "Vexim Global builds the export sales channel for Vietnamese manufacturers: the Vexim Trade B2B marketplace, product websites buyers can check, buyer work in each target market, and monthly content that keeps it current. Regulatory resources remain available separately.",
+      "description": "Vexim Global helps Vietnamese food manufacturers meet the legal requirements of their importing markets — FDA food facility registration, US Agent, FSVP, LLC & EIN, GACC codes for China, MFDS for Korea and MoCRA for cosmetics — and then build the website and search presence buyers check before enquiring.",
       "telephone": "+84373685634",
       "email": "contact@veximglobal.com",
       "address": {
@@ -108,8 +108,8 @@
       "@type": "WebPage",
       "@id": "https://www.veximglobal.com/en#webpage",
       "url": "https://www.veximglobal.com/en",
-      "name": "Reach International Buyers for Vietnamese Food Exports | Vexim Global",
-      "description": "Connect with food importers through the Vexim Trade B2B marketplace, international SEO and an export website. Explore practical support for Vietnamese suppliers.",
+      "name": "Export Compliance & International Market Development | Vexim Global",
+      "description": "FDA food facility registration, US Agent, FSVP, LLC & EIN, GACC codes for China, MFDS for Korea and MoCRA for cosmetics. Then an export website and search presence overseas.",
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://www.veximglobal.com/#website"
@@ -166,8 +166,8 @@
     {
       "@type": "Service",
       "@id": "https://www.veximglobal.com/en#service",
-      "name": "Connect with food importers looking for suppliers in Vietnam",
-      "description": "Vexim Global brings together the Vexim Trade B2B marketplace, international SEO and export websites. Help buyers find your business, review your capabilities and request a quote directly.",
+      "name": "Export compliance and international market development",
+      "description": "Vexim Global helps Vietnamese food businesses meet the legal requirements of their importing markets, build an export website and reach international buyers.",
       "url": "https://www.veximglobal.com/en",
       "provider": {
         "@id": "https://www.veximglobal.com/#organization"
@@ -175,20 +175,32 @@
       "mainEntityOfPage": {
         "@id": "https://www.veximglobal.com/en#webpage"
       },
+      "areaServed": [
+        {
+          "@type": "Country",
+          "name": "Việt Nam",
+          "identifier": "VN"
+        },
+        {
+          "@type": "Country",
+          "name": "Hoa Kỳ",
+          "identifier": "US"
+        }
+      ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
         "@id": "https://www.veximglobal.com/en#offer-catalog",
-        "name": "Services for food exporters",
+        "name": "Compliance and market development services",
         "itemListElement": [
           {
             "@type": "Offer",
-            "url": "https://www.veximglobal.com/en#trade",
+            "url": "https://www.veximglobal.com/services/fda",
             "itemOffered": {
               "@type": "Service",
-              "@id": "https://www.veximglobal.com/en#offer-trade",
-              "name": "Vexim Trade",
-              "description": "A storefront for Vietnam’s food exporters. Importers can review your profile, compare supply capabilities and send quote requests straight to your team.",
-              "url": "https://www.veximglobal.com/en#trade",
+              "@id": "https://www.veximglobal.com/en#offer-export-compliance-food-facility-registration",
+              "name": "Food facility registration",
+              "url": "https://www.veximglobal.com/services/fda",
+              "category": "Export compliance",
               "provider": {
                 "@id": "https://www.veximglobal.com/#organization"
               }
@@ -196,13 +208,209 @@
           },
           {
             "@type": "Offer",
-            "url": "https://www.veximglobal.com/en#seo",
+            "url": "https://www.veximglobal.com/services/food/fda-renewal",
             "itemOffered": {
               "@type": "Service",
-              "@id": "https://www.veximglobal.com/en#offer-seo",
-              "name": "International SEO",
-              "description": "Help buyers in your target markets discover accurate supplier information on Google and AI search tools.",
-              "url": "https://www.veximglobal.com/en#seo",
+              "@id": "https://www.veximglobal.com/en#offer-export-compliance-registration-renewal",
+              "name": "Registration renewal",
+              "url": "https://www.veximglobal.com/services/food/fda-renewal",
+              "category": "Export compliance",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/us-agent",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/en#offer-export-compliance-us-agent",
+              "name": "US Agent",
+              "url": "https://www.veximglobal.com/services/us-agent",
+              "category": "Export compliance",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/fsvp",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/en#offer-export-compliance-fsvp",
+              "name": "FSVP",
+              "url": "https://www.veximglobal.com/services/fsvp",
+              "category": "Export compliance",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/llc-ein",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/en#offer-export-compliance-llc-ein",
+              "name": "LLC & EIN",
+              "url": "https://www.veximglobal.com/services/llc-ein",
+              "category": "Export compliance",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/fda-label-check",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/en#offer-export-compliance-fda-labelling",
+              "name": "FDA labelling",
+              "url": "https://www.veximglobal.com/services/fda-label-check",
+              "category": "Export compliance",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/food/prior-notice",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/en#offer-export-compliance-prior-notice",
+              "name": "Prior Notice",
+              "url": "https://www.veximglobal.com/services/food/prior-notice",
+              "category": "Export compliance",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/ai-traceability",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/en#offer-export-compliance-data-traceability",
+              "name": "Data traceability",
+              "url": "https://www.veximglobal.com/services/ai-traceability",
+              "category": "Export compliance",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/gacc",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/en#offer-export-compliance-gacc-registration-code",
+              "name": "GACC registration code",
+              "url": "https://www.veximglobal.com/services/gacc",
+              "category": "Export compliance",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/mfds",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/en#offer-export-compliance-mfds-certification",
+              "name": "MFDS certification",
+              "url": "https://www.veximglobal.com/services/mfds",
+              "category": "Export compliance",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/cosmetics/mocra-registration",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/en#offer-export-compliance-facility-registration",
+              "name": "Facility registration",
+              "url": "https://www.veximglobal.com/services/cosmetics/mocra-registration",
+              "category": "Export compliance",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/cosmetics/product-listing",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/en#offer-export-compliance-product-listing",
+              "name": "Product listing",
+              "url": "https://www.veximglobal.com/services/cosmetics/product-listing",
+              "category": "Export compliance",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/cosmetics/responsible-person",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/en#offer-export-compliance-responsible-person",
+              "name": "Responsible Person",
+              "url": "https://www.veximglobal.com/services/cosmetics/responsible-person",
+              "category": "Export compliance",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/cosmetics/label-compliance",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/en#offer-export-compliance-cosmetic-labelling",
+              "name": "Cosmetic labelling",
+              "url": "https://www.veximglobal.com/services/cosmetics/label-compliance",
+              "category": "Export compliance",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/cosmetics/ingredient-review",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/en#offer-export-compliance-ingredient-review",
+              "name": "Ingredient review",
+              "url": "https://www.veximglobal.com/services/cosmetics/ingredient-review",
+              "category": "Export compliance",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/cosmetics/mocra-renewal",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/en#offer-export-compliance-mocra-renewal",
+              "name": "MoCRA renewal",
+              "url": "https://www.veximglobal.com/services/cosmetics/mocra-renewal",
+              "category": "Export compliance",
               "provider": {
                 "@id": "https://www.veximglobal.com/#organization"
               }
@@ -213,10 +421,66 @@
             "url": "https://www.veximglobal.com/en#website",
             "itemOffered": {
               "@type": "Service",
-              "@id": "https://www.veximglobal.com/en#offer-website",
-              "name": "Export websites",
-              "description": "A multilingual company profile with factory credentials, current documentation and a clear route to a quote.",
+              "@id": "https://www.veximglobal.com/en#offer-market-development-export-website",
+              "name": "Export website",
               "url": "https://www.veximglobal.com/en#website",
+              "category": "Market development",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/en#seo",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/en#offer-market-development-international-seo",
+              "name": "International SEO",
+              "url": "https://www.veximglobal.com/en#seo",
+              "category": "Market development",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/export-delegation",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/en#offer-market-development-export-delegation",
+              "name": "Export delegation",
+              "url": "https://www.veximglobal.com/services/export-delegation",
+              "category": "Market development",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://www.veximglobal.com/services/export-sales",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/en#offer-trade-about-vexim-trade",
+              "name": "About Vexim Trade",
+              "url": "https://www.veximglobal.com/services/export-sales",
+              "category": "Vexim Trade",
+              "provider": {
+                "@id": "https://www.veximglobal.com/#organization"
+              }
+            }
+          },
+          {
+            "@type": "Offer",
+            "url": "https://veximtrade.com/supplier/register",
+            "itemOffered": {
+              "@type": "Service",
+              "@id": "https://www.veximglobal.com/en#offer-trade-supplier-registration",
+              "name": "Supplier registration",
+              "url": "https://veximtrade.com/supplier/register",
+              "category": "Vexim Trade",
               "provider": {
                 "@id": "https://www.veximglobal.com/#organization"
               }

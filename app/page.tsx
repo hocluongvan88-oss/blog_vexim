@@ -15,7 +15,7 @@ const image = `${SITE_URL}/og-image-vi.jpg`
 export const metadata: Metadata = {
   title: { absolute: VI_HOME_META.title },
   description: VI_HOME_META.description,
-  keywords: ["nhà nhập khẩu thực phẩm", "SEO quốc tế", "thiết kế website xuất khẩu", "sàn B2B Vexim Trade"],
+  keywords: ["tuân thủ xuất khẩu", "đăng ký FDA", "mã GACC", "MFDS", "MoCRA", "US Agent", "FSVP", "website xuất khẩu"],
   manifest: null, // The root manifest is for the separate admin dashboard.
   alternates: { canonical: SITE_URL, languages: languageUrls("home") },
   openGraph: {

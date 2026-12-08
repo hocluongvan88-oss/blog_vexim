@@ -15,10 +15,10 @@ export default function MoCRARenewal() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-slate-50 to-white">
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-orange-600 to-orange-800 text-white py-16 px-4 md:px-8">
+      <section className="bg-navy-900 text-white py-16 px-4 md:px-8">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-4xl md:text-5xl font-bold mb-4 text-balance">Gia hạn MoCRA Hàng Năm</h1>
-          <p className="text-xl text-orange-100 text-pretty">
+          <p className="text-xl text-[color:var(--ds-on-navy-muted)] text-pretty">
             Cập nhật đăng ký Facility và sản phẩm mỹ phẩm MoCRA đúng hạn với FDA hàng năm
           </p>
         </div>
@@ -30,12 +30,12 @@ export default function MoCRARenewal() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <Clock className="w-5 h-5 text-orange-600" />
+                <Clock className="w-5 h-5 text-brand" />
                 Thời gian xử lý
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-lg font-semibold text-orange-700">1-2 tuần</p>
+              <p className="text-lg font-semibold text-primary">1-2 tuần</p>
               <p className="text-sm text-gray-600 mt-1">Để chuẩn bị và gửi hồ sơ gia hạn</p>
             </CardContent>
           </Card>
@@ -43,12 +43,12 @@ export default function MoCRARenewal() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <RotateCw className="w-5 h-5 text-orange-600" />
+                <RotateCw className="w-5 h-5 text-brand" />
                 Chu kỳ gia hạn
               </CardTitle>
             </CardHeader>
             <CardContent>
-              <p className="text-lg font-semibold text-orange-700">Hàng năm</p>
+              <p className="text-lg font-semibold text-primary">Hàng năm</p>
               <p className="text-sm text-gray-600 mt-1">Vào tháng 7 của mỗi năm</p>
             </CardContent>
           </Card>
@@ -57,7 +57,7 @@ export default function MoCRARenewal() {
         {/* What is MoCRA Renewal */}
         <div className="mb-12">
           <h2 className="text-3xl font-bold mb-6">Gia hạn MoCRA là gì?</h2>
-          <div className="bg-orange-50 border-l-4 border-orange-600 p-6 rounded">
+          <div className="bg-warning-soft border-l-4 border-warning-ink p-6 rounded">
             <p className="text-gray-800 mb-4">
               Gia hạn MoCRA là quy trình hàng năm mà mỗi công ty sản xuất, nhập khẩu hoặc phân phối mỹ phẩm tại Hoa Kỳ 
               phải cập nhật thông tin Facility và danh sách sản phẩm với FDA.
@@ -73,11 +73,11 @@ export default function MoCRARenewal() {
         <div className="mb-12">
           <h2 className="text-3xl font-bold mb-6">Lịch gia hạn MoCRA</h2>
           <div className="space-y-4">
-            <Card className="border-orange-200">
+            <Card className="border-warning-line">
               <CardContent className="pt-6">
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-10 w-10 rounded-full bg-orange-600 text-white font-bold">
+                    <div className="flex items-center justify-center h-10 w-10 rounded-full bg-brand text-white font-bold">
                       1
                     </div>
                   </div>
@@ -89,11 +89,11 @@ export default function MoCRARenewal() {
               </CardContent>
             </Card>
 
-            <Card className="border-orange-200">
+            <Card className="border-warning-line">
               <CardContent className="pt-6">
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-10 w-10 rounded-full bg-orange-600 text-white font-bold">
+                    <div className="flex items-center justify-center h-10 w-10 rounded-full bg-brand text-white font-bold">
                       2
                     </div>
                   </div>
@@ -105,11 +105,11 @@ export default function MoCRARenewal() {
               </CardContent>
             </Card>
 
-            <Card className="border-orange-200">
+            <Card className="border-warning-line">
               <CardContent className="pt-6">
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
-                    <div className="flex items-center justify-center h-10 w-10 rounded-full bg-orange-600 text-white font-bold">
+                    <div className="flex items-center justify-center h-10 w-10 rounded-full bg-brand text-white font-bold">
                       3
                     </div>
                   </div>
@@ -199,7 +199,7 @@ export default function MoCRARenewal() {
                   <div className="flex gap-3">
                     <input 
                       type="checkbox" 
-                      className="w-5 h-5 text-orange-600 rounded flex-shrink-0 mt-0.5"
+                      className="w-5 h-5 text-brand rounded flex-shrink-0 mt-0.5"
                     />
                     <label className="text-gray-700 cursor-pointer">{item}</label>
                   </div>
@@ -210,12 +210,12 @@ export default function MoCRARenewal() {
         </div>
 
         {/* Key Points */}
-        <div className="bg-amber-50 border-l-4 border-amber-600 p-6 rounded mb-12">
+        <div className="bg-warning-soft border-l-4 border-warning-ink p-6 rounded mb-12">
           <div className="flex gap-3 mb-3">
-            <AlertCircle className="w-6 h-6 text-amber-600 flex-shrink-0" />
-            <h3 className="font-semibold text-lg text-amber-900">Lưu ý quan trọng</h3>
+            <AlertCircle className="w-6 h-6 text-warning-ink flex-shrink-0" />
+            <h3 className="font-semibold text-lg text-warning-ink">Lưu ý quan trọng</h3>
           </div>
-          <ul className="space-y-2 text-amber-900 text-sm ml-9">
+          <ul className="space-y-2 text-warning-ink text-sm ml-9">
             <li>• Deadline gia hạn là 31/7 hàng năm - nếu trễ, Facility sẽ bị vô hiệu lực</li>
             <li>• Tất cả sản phẩm phải được khai báo trong Product Listing, không được bỏ sót</li>
             <li>• Nếu Responsible Person thay đổi, phải cập nhật ngay lập tức, không chờ gia hạn</li>
@@ -224,14 +224,14 @@ export default function MoCRARenewal() {
         </div>
 
         {/* CTA Section */}
-        <div className="bg-gradient-to-r from-orange-50 to-orange-100 rounded-lg p-8 text-center">
+        <div className="bg-gradient-to-r from-paper-soft to-brand-soft rounded-lg p-8 text-center">
           <h3 className="text-2xl font-bold mb-4">Cần gia hạn MoCRA?</h3>
           <p className="text-gray-700 mb-6">
             Chúng tôi quản lý toàn bộ quy trình chuẩn bị và gửi gia hạn MoCRA đảm bảo không trễ deadline
           </p>
           <div className="flex gap-4 justify-center flex-wrap">
-            <Button asChild size="lg" className="bg-orange-600 hover:bg-orange-700">
-              <Link href="/contact">Tư vấn miễn phí</Link>
+            <Button asChild size="lg" className="bg-brand hover:bg-brand-strong">
+              <Link href="/#contact">Tư vấn miễn phí</Link>
             </Button>
             <Button asChild variant="outline" size="lg">
               <Link href="/services?tab=cosmetics">Xem các dịch vụ khác</Link>

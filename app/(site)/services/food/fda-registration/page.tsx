@@ -101,12 +101,12 @@ export default function FDARegistrationPage() {
               </p>
             </div>
 
-            <div className="mt-8 p-6 bg-amber-50 border border-amber-200 rounded-lg">
+            <div className="mt-8 p-6 bg-warning-soft border border-warning-line rounded-lg">
               <div className="flex items-start gap-4">
-                <AlertTriangle className="w-6 h-6 text-amber-600 flex-shrink-0 mt-1" />
+                <AlertTriangle className="w-6 h-6 text-warning-ink flex-shrink-0 mt-1" />
                 <div>
-                  <h3 className="font-bold text-amber-800 mb-2">Lưu ý quan trọng</h3>
-                  <p className="text-amber-700">
+                  <h3 className="font-bold text-warning-ink mb-2">Lưu ý quan trọng</h3>
+                  <p className="text-warning-ink">
                     FDA Registration phải được gia hạn mỗi 2 năm một lần (trong tháng 10 của năm chẵn: 2024, 2026...). 
                     Nếu không gia hạn đúng hạn, Registration sẽ bị hủy và hàng hóa sẽ bị từ chối nhập khẩu.
                   </p>

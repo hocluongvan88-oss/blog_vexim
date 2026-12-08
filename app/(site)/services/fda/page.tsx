@@ -97,7 +97,7 @@ function MediaPanel({
   const src = FDA_LANDING_MEDIA[mediaKey]
   return (
     <div
-      className={`relative flex min-h-64 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 ${className}`}
+      className={`relative flex min-h-64 items-center justify-center overflow-hidden rounded-[2px] border border-slate-200 bg-slate-50 ${className}`}
     >
       {src ? (
         <a
@@ -159,11 +159,11 @@ export default function FDAPage() {
                   </ol>
                 </nav>
                 <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/15 px-4 py-2 text-sm font-medium backdrop-blur-sm">
-                  <Globe2 className="h-4 w-4 text-amber-300" aria-hidden="true" />
+                  <Globe2 className="h-4 w-4 text-[color:var(--ds-blue-300)]" aria-hidden="true" />
                   Đồng hành cùng doanh nghiệp xuất khẩu Mỹ
                 </p>
                 <h1 className="text-balance text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl">
-                  Dịch vụ đăng ký FDA <span className="mt-3 block text-amber-300">Vững bước vào thị trường Mỹ</span>
+                  Dịch vụ đăng ký FDA <span className="mt-3 block text-[color:var(--ds-blue-300)]">Vững bước vào thị trường Mỹ</span>
                 </h1>
                 <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/90">
                   Vexim Global đồng hành từ tư vấn, chuẩn bị hồ sơ đến đăng ký và hỗ trợ sau đăng ký. Làm rõ yêu cầu
@@ -226,7 +226,7 @@ export default function FDAPage() {
               {FDA_BUSINESS_TYPES.map((item, index) => (
                 <article
                   key={item.title}
-                  className="rounded-xl border border-border p-5 transition-shadow hover:shadow-md md:p-6"
+                  className="rounded-[2px] border border-border p-5 transition-shadow hover:shadow-md md:p-6"
                 >
                   <div className="mb-4 flex items-center justify-between">
                     <span className="text-xs font-bold tracking-widest text-slate-400">0{index + 1}</span>
@@ -280,7 +280,7 @@ export default function FDAPage() {
                   text: "Có hồ sơ năng lực và trường hợp khách hàng công khai để doanh nghiệp tự tham khảo.",
                 },
               ].map(({ icon: Icon, title, text }) => (
-                <article key={title} className="rounded-xl border border-border bg-white p-6 text-center">
+                <article key={title} className="rounded-[2px] border border-border bg-white p-6 text-center">
                   <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary text-accent">
                     <Icon className="h-7 w-7" aria-hidden="true" />
                   </div>
@@ -289,7 +289,7 @@ export default function FDAPage() {
                 </article>
               ))}
             </div>
-            <div className="mt-8 rounded-xl border border-border bg-white px-6 py-7 text-center md:px-10">
+            <div className="mt-8 rounded-[2px] border border-border bg-white px-6 py-7 text-center md:px-10">
               <h3 className="text-xl font-bold text-primary">Dịch vụ FDA theo từng nhóm sản phẩm</h3>
               <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
                 Thực phẩm, mỹ phẩm và các lĩnh vực khác có yêu cầu riêng. Phân loại sản phẩm trước khi xác nhận thủ tục,
@@ -349,7 +349,7 @@ export default function FDAPage() {
                       </th>
                       <th scope="col" className="bg-primary p-5 text-sm font-bold text-white">
                         <span className="inline-flex items-center gap-2">
-                          <BadgeCheck className="h-5 w-5 text-amber-300" aria-hidden="true" />
+                          <BadgeCheck className="h-5 w-5 text-white" aria-hidden="true" />
                           Vexim Global
                         </span>
                       </th>
@@ -399,7 +399,7 @@ export default function FDAPage() {
             />
             <ol className="relative grid gap-5 md:grid-cols-5">
               {FDA_LANDING_PROCESS.map((step, index) => (
-                <li key={step.title} className="relative rounded-xl border border-border bg-white p-5 text-center">
+                <li key={step.title} className="relative rounded-[2px] border border-border bg-white p-5 text-center">
                   <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-xl font-bold text-white">
                     {index + 1}
                   </div>
@@ -528,7 +528,7 @@ export default function FDAPage() {
               {FDA_PARTNERS.map((partner) => (
                 <div
                   key={partner.name}
-                  className="relative flex h-24 items-center justify-center rounded-xl border border-border px-4"
+                  className="relative flex h-24 items-center justify-center rounded-[2px] border border-border px-4"
                 >
                   {FDA_LANDING_MEDIA[partner.media] ? (
                     <Image
@@ -561,14 +561,14 @@ export default function FDAPage() {
                   Liên hệ trực tiếp với chúng tôi qua các kênh sau.
                 </p>
                 <div className="mt-7 space-y-4">
-                  <div className="flex gap-4 rounded-xl border border-border bg-white p-5">
+                  <div className="flex gap-4 rounded-[2px] border border-border bg-white p-5">
                     <Building2 className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
                     <div>
                       <p className="text-sm font-bold text-primary">VEXIM GLOBAL COMPANY LIMITED</p>
                       <p className="mt-2 text-sm text-muted-foreground">MST: 0111040294</p>
                     </div>
                   </div>
-                  <div className="flex gap-4 rounded-xl border border-border bg-white p-5">
+                  <div className="flex gap-4 rounded-[2px] border border-border bg-white p-5">
                     <MapPin className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
                     <div>
                       <p className="text-sm font-semibold text-primary">Văn phòng Việt Nam</p>
@@ -577,7 +577,7 @@ export default function FDAPage() {
                       </p>
                     </div>
                   </div>
-                  <div className="flex gap-4 rounded-xl border border-border bg-white p-5">
+                  <div className="flex gap-4 rounded-[2px] border border-border bg-white p-5">
                     <Globe2 className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
                     <div>
                       <p className="text-sm font-semibold text-primary">U.S. Agent (Mỹ)</p>
@@ -591,7 +591,7 @@ export default function FDAPage() {
                       <p className="mt-2 text-xs text-muted-foreground">EIN: 35-2957758</p>
                     </div>
                   </div>
-                  <div className="flex gap-4 rounded-xl border border-border bg-white p-5">
+                  <div className="flex gap-4 rounded-[2px] border border-border bg-white p-5">
                     <Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
                     <div className="min-w-0">
                       <p className="text-xs text-muted-foreground">Email</p>
@@ -603,7 +603,7 @@ export default function FDAPage() {
                       </a>
                     </div>
                   </div>
-                  <div className="flex gap-4 rounded-xl border border-border bg-white p-5">
+                  <div className="flex gap-4 rounded-[2px] border border-border bg-white p-5">
                     <Phone className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
                     <div>
                       <p className="text-xs text-muted-foreground">Hotline</p>
@@ -619,7 +619,7 @@ export default function FDAPage() {
               </div>
               <div className="rounded-2xl border border-border bg-white p-5 shadow-lg shadow-primary/5 sm:p-8">
                 <div className="mb-6 flex items-start gap-3 border-b border-border pb-5">
-                  <div className="rounded-xl bg-secondary p-3 text-accent">
+                  <div className="rounded-[2px] bg-secondary p-3 text-accent">
                     <MessageSquareText className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
@@ -644,7 +644,7 @@ export default function FDAPage() {
               {FDA_FAQS.map((faq) => (
                 <details
                   key={faq.question}
-                  className="group rounded-xl border border-border bg-white open:bg-secondary/20"
+                  className="group rounded-[2px] border border-border bg-white open:bg-secondary/20"
                 >
                   <summary className="cursor-pointer px-5 py-5 text-base font-semibold leading-relaxed text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
                     {faq.question}

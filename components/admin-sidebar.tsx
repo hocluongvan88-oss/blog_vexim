@@ -168,7 +168,7 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
                   <item.icon className="w-5 h-5" />
                   <span className="flex-1">{item.title}</span>
                   {item.href === "/admin/conversations" && pendingCount > 0 && (
-                    <Badge className="bg-orange-500 text-white px-2 py-0.5 text-xs">
+                    <Badge className="bg-warning-soft0 text-white px-2 py-0.5 text-xs">
                       {pendingCount}
                     </Badge>
                   )}

@@ -227,8 +227,12 @@ try {
   await page.waitForSelector('[role="dialog"]', { visible: true })
   await page.keyboard.press("Escape")
   await page.waitForFunction(() => !document.querySelector('[role="dialog"]'))
-  // The site-wide header CTA opens the same dialog from its controlled state.
-  const headerCta = 'header button[class*="headerCta"][aria-haspopup="dialog"]'
+  /*
+   * Header CTA vẫn phải mở đúng hộp thoại tư vấn (hành vi nghiệp vụ của bản
+   * cũ). Class trang trí đổi theo hệ nhận diện mới, nên chọn theo ngữ nghĩa:
+   * nút aria-haspopup="dialog" nằm trong header và ngoài <main>.
+   */
+  const headerCta = 'header button[aria-haspopup="dialog"]'
   assert.ok(await page.$(headerCta), "Header exposes the consultation dialog")
   await page.click(headerCta)
   await page.waitForSelector('[role="dialog"]', { visible: true })

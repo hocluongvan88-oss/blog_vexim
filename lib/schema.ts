@@ -29,7 +29,7 @@ import {
 } from "./business-profile"
 
 import { TRADE, TRADE_CATEGORIES, buildTradeOrganization } from "./vexim-trade-content"
-import { HOME_HERO, HOME_SOLUTIONS } from "./homepage-content"
+import { HOME_HERO, SERVICE_GROUPS } from "./home-page-content"
 import { VI_HOME_META } from "./home-i18n"
 
 const HOME_PAGE_ID = `${SITE_URL}/#webpage`
@@ -114,24 +114,56 @@ export function buildSiteSchema() {
   }
 }
 
-/** Visible service areas, with language-specific page/fragment URLs. */
+/**
+ * Dịch vụ hiển thị trên trang chủ, kèm URL riêng cho từng ngôn ngữ.
+ *
+ * `itemListElement` KHÔNG còn là ba "gói" trade/seo/website: trang chủ nay mô
+ * tả dịch vụ tuân thủ xuất khẩu là năng lực chính, nên catalog schema phải
+ * khớp đúng những nhóm mà khách nhìn thấy. Mỗi mục dẫn tới landing page thật
+ * (`/services/...`), không dùng anchor `#` giả.
+ */
 export function buildHomeServiceSchema(locale: "en" | "vi" = "en") {
   const url = locale === "vi" ? SITE_URL : `${SITE_URL}/en`
   const prefix = locale === "vi" ? `${SITE_URL}/` : url
   const hero = HOME_HERO[locale]
+  const groups = SERVICE_GROUPS[locale]
+  const offers = groups.flatMap((group) =>
+    group.markets.flatMap((market) =>
+      market.links.map((link) => ({
+        "@type": "Offer",
+        url: link.href.startsWith("http") ? link.href : `${SITE_URL}${link.href}`,
+        itemOffered: {
+          "@type": "Service",
+          /* `@id` phải duy nhất: hai dịch vụ cùng trỏ về một khối (#website,
+             #seo) vẫn cần hai danh tính riêng, nên dùng tên dịch vụ làm khóa. */
+          "@id": `${prefix}#offer-${group.id}-${link.name
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/đ/gi, "d")
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "")}`,
+          name: link.name,
+          url: link.href.startsWith("http") ? link.href : `${SITE_URL}${link.href}`,
+          category: group.name,
+          provider: { "@id": ORGANIZATION_ID },
+        },
+      })),
+    ),
+  )
   return {
     "@context": "https://schema.org", "@type": "Service",
     "@id": locale === "vi" ? HOME_SERVICE_ID : `${url}#service`,
-    name: `${hero.lead} ${hero.accent}`,
-    description: hero.description, url,
-    provider: { "@id": ORGANIZATION_ID }, mainEntityOfPage: { "@id": `${prefix}#webpage` },
+    name: hero.h1,
+    description: hero.lead,
+    url,
+    provider: { "@id": ORGANIZATION_ID },
+    mainEntityOfPage: { "@id": `${prefix}#webpage` },
+    areaServed: servedCountries(),
     hasOfferCatalog: {
       "@type": "OfferCatalog", "@id": `${prefix}#offer-catalog`,
-      name: locale === "vi" ? "Giải pháp cho doanh nghiệp xuất khẩu thực phẩm" : "Services for food exporters",
-      itemListElement: HOME_SOLUTIONS[locale].map(item => ({
-        "@type": "Offer", url: `${prefix}#${item.id}`,
-        itemOffered: { "@type": "Service", "@id": `${prefix}#offer-${item.id}`, name: item.name, description: item.description, url: `${prefix}#${item.id}`, provider: { "@id": ORGANIZATION_ID } },
-      })),
+      name: locale === "vi" ? "Dịch vụ tuân thủ và phát triển thị trường" : "Compliance and market development services",
+      itemListElement: offers,
     },
   }
 }

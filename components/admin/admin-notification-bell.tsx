@@ -41,7 +41,7 @@ function timeAgo(iso: string): string {
 
 const URGENCY_STYLES: Record<string, string> = {
   high: "border-l-red-500 bg-red-50/60",
-  medium: "border-l-amber-500 bg-amber-50/50",
+  medium: "border-l-brand bg-warning-soft/50",
   low: "border-l-blue-400 bg-blue-50/40",
 }
 
@@ -119,7 +119,7 @@ export function AdminNotificationBell({ className }: { className?: string }) {
         <Button variant="ghost" size="icon" className={cn("relative bg-transparent", className)}>
           <Bell className="h-5 w-5" />
           {unreadCount > 0 && (
-            <Badge className="absolute -top-1 -right-1 h-5 min-w-5 px-1 flex items-center justify-center bg-orange-500 text-white text-[11px]">
+            <Badge className="absolute -top-1 -right-1 h-5 min-w-5 px-1 flex items-center justify-center bg-warning-soft0 text-white text-[11px]">
               {unreadCount > 99 ? "99+" : unreadCount}
             </Badge>
           )}
@@ -129,7 +129,7 @@ export function AdminNotificationBell({ className }: { className?: string }) {
       <PopoverContent align="end" className="w-[360px] p-0">
         <div className="flex items-center justify-between border-b px-3 py-2">
           <span className="text-sm font-semibold text-primary">
-            Thông báo {unreadCount > 0 && <span className="text-orange-600">({unreadCount} mới)</span>}
+            Thông báo {unreadCount > 0 && <span className="text-brand">({unreadCount} mới)</span>}
           </span>
           {unreadCount > 0 && (
             <button

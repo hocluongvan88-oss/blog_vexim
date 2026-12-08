@@ -452,13 +452,13 @@ export default function ConversationsPage() {
             <TrendingUp className="h-6 w-6 lg:h-8 lg:w-8 text-purple-500" />
           </div>
         </Card>
-        <Card className="p-3 lg:p-4 border-orange-200 bg-orange-50">
+        <Card className="p-3 lg:p-4 border-warning-line bg-warning-soft">
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-xs lg:text-sm text-orange-700 font-medium">Chờ</p>
-              <p className="text-xl lg:text-2xl font-bold text-orange-900">{stats.pending}</p>
+              <p className="text-xs lg:text-sm text-warning-ink font-medium">Chờ</p>
+              <p className="text-xl lg:text-2xl font-bold text-warning-ink">{stats.pending}</p>
             </div>
-            <AlertCircle className="h-6 w-6 lg:h-8 lg:w-8 text-orange-600" />
+            <AlertCircle className="h-6 w-6 lg:h-8 lg:w-8 text-brand" />
           </div>
         </Card>
       </div>
@@ -488,7 +488,7 @@ export default function ConversationsPage() {
                     className={cn(
                       "p-3 cursor-pointer hover:shadow-md transition-shadow relative group",
                       selectedConv?.id === conv.id && "border-primary border-2",
-                      conv.handover_mode === "manual" && "border-l-4 border-l-orange-500 bg-orange-50/30"
+                      conv.handover_mode === "manual" && "border-l-4 border-l-brand bg-warning-soft/30"
                     )}
                     onClick={() => handleSelectConversation(conv)}
                   >
@@ -525,7 +525,7 @@ export default function ConversationsPage() {
                     </div>
 
                     {conv.handover_mode === "manual" && (
-                      <Badge className="mt-2 text-xs bg-amber-100 text-amber-700">
+                      <Badge className="mt-2 text-xs bg-warning-soft text-warning-ink">
                         Admin mode
                       </Badge>
                     )}

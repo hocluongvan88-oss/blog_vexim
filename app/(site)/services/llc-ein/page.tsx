@@ -415,35 +415,35 @@ export default function LLCEINPage() {
       <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <Card className="p-8 border-l-4 border-yellow-500 bg-yellow-50/50">
+            <Card className="p-8 border-l-4 border-warning-line bg-warning-soft/50">
               <div className="flex items-start gap-4">
-                <AlertTriangle className="w-8 h-8 text-yellow-600 flex-shrink-0" />
+                <AlertTriangle className="w-8 h-8 text-warning-ink flex-shrink-0" />
                 <div>
                   <h3 className="text-xl font-bold text-primary mb-4">Lưu ý quan trọng cho doanh nghiệp Việt Nam</h3>
                   <ul className="space-y-3 text-muted-foreground">
                     <li className="flex items-start gap-2">
-                      <span className="font-bold text-yellow-600">1.</span>
+                      <span className="font-bold text-warning-ink">1.</span>
                       <span>
                         <strong>Không cần SSN/ITIN:</strong> Người nước ngoài có thể xin EIN mà không cần số an sinh 
                         xã hội Mỹ. IRS có quy trình riêng cho foreign-owned entities.
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="font-bold text-yellow-600">2.</span>
+                      <span className="font-bold text-warning-ink">2.</span>
                       <span>
                         <strong>Registered Agent bắt buộc:</strong> LLC phải có Registered Agent với địa chỉ thực tại 
                         tiểu bang đăng ký. Vexim cung cấp dịch vụ Registered Agent.
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="font-bold text-yellow-600">3.</span>
+                      <span className="font-bold text-warning-ink">3.</span>
                       <span>
                         <strong>Nghĩa vụ thuế:</strong> Dù không có hoạt động tại Mỹ, LLC vẫn có thể phải nộp báo cáo 
                         thuế hàng năm (Form 5472, 1120). Cần tư vấn kế toán thuế.
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="font-bold text-yellow-600">4.</span>
+                      <span className="font-bold text-warning-ink">4.</span>
                       <span>
                         <strong>Annual Report:</strong> Hầu hết tiểu bang yêu cầu nộp Annual Report và phí duy trì 
                         hàng năm. Không nộp sẽ bị thu hồi LLC.
@@ -514,23 +514,23 @@ export default function LLCEINPage() {
             </Card>
 
             <Card className="p-6 text-center hover:shadow-lg transition-shadow bg-primary text-white">
-              <div className="text-4xl font-bold text-yellow-400 mb-2">$699</div>
+              <div className="text-4xl font-bold text-white mb-2">$699</div>
               <h3 className="text-xl font-bold mb-3">Combo LLC + EIN</h3>
               <ul className="text-left space-y-2 text-white/90 text-sm">
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-yellow-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-white flex-shrink-0 mt-0.5" />
                   <span>Tất cả dịch vụ LLC</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-yellow-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-white flex-shrink-0 mt-0.5" />
                   <span>Tất cả dịch vụ EIN</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-yellow-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-white flex-shrink-0 mt-0.5" />
                   <span>Tiết kiệm $99</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-yellow-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle2 className="w-4 h-4 text-white flex-shrink-0 mt-0.5" />
                   <span>Hỗ trợ mở bank account</span>
                 </li>
               </ul>

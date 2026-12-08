@@ -318,35 +318,35 @@ export default function MoCRARegistrationPage() {
       <section className="py-16 md:py-24 bg-secondary/30">
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto">
-            <Card className="p-8 border-l-4 border-yellow-500 bg-yellow-50/50">
+            <Card className="p-8 border-l-4 border-warning-line bg-warning-soft/50">
               <div className="flex items-start gap-4">
-                <AlertTriangle className="w-8 h-8 text-yellow-600 flex-shrink-0" />
+                <AlertTriangle className="w-8 h-8 text-warning-ink flex-shrink-0" />
                 <div>
                   <h3 className="text-xl font-bold text-primary mb-4">Lưu ý quan trọng về MoCRA</h3>
                   <ul className="space-y-3 text-muted-foreground">
                     <li className="flex items-start gap-2">
-                      <span className="font-bold text-yellow-600">1.</span>
+                      <span className="font-bold text-warning-ink">1.</span>
                       <span>
                         <strong>Cosmetic vs OTC Drug:</strong> Sản phẩm có therapeutic claims (chống nắng, trị mụn, 
                         chống gàu) được FDA xếp loại OTC Drug, yêu cầu NDC và Drug Listing thay vì MoCRA.
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="font-bold text-yellow-600">2.</span>
+                      <span className="font-bold text-warning-ink">2.</span>
                       <span>
                         <strong>Deadline quan trọng:</strong> Facility Registration phải gia hạn 2 năm/lần (tháng 7). 
                         Product Listing phải cập nhật hàng năm và khi ra sản phẩm mới.
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="font-bold text-yellow-600">3.</span>
+                      <span className="font-bold text-warning-ink">3.</span>
                       <span>
                         <strong>Adverse Event Reporting:</strong> Serious adverse events phải báo cáo FDA trong 15 
                         business days. Responsible Person chịu trách nhiệm này.
                       </span>
                     </li>
                     <li className="flex items-start gap-2">
-                      <span className="font-bold text-yellow-600">4.</span>
+                      <span className="font-bold text-warning-ink">4.</span>
                       <span>
                         <strong>Small Business Exemption:</strong> Doanh nghiệp nhỏ (dưới $1M doanh thu hàng năm) 
                         được miễn một số yêu cầu, nhưng vẫn phải đăng ký Facility và Listing.

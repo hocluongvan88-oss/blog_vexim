@@ -411,13 +411,13 @@ export default function KnowledgeBasePage() {
   return (
     <div className="space-y-4 p-4 lg:space-y-6 lg:p-6">
       {diagnostics && (
-        <Card className={diagnostics.summary.healthy ? "border-green-500/40" : "border-amber-500/50"}>
+        <Card className={diagnostics.summary.healthy ? "border-green-500/40" : "border-warning-line"}>
           <CardHeader className="pb-3">
             <CardTitle className="flex items-center gap-2 text-base lg:text-lg">
               {diagnostics.summary.healthy ? (
                 <ShieldCheck className="h-5 w-5 text-green-600" />
               ) : (
-                <AlertTriangle className="h-5 w-5 text-amber-600" />
+                <AlertTriangle className="h-5 w-5 text-warning-ink" />
               )}
               AI đang đọc được {diagnostics.summary.usableChunks.toLocaleString()} đoạn kiến thức
             </CardTitle>
@@ -430,7 +430,7 @@ export default function KnowledgeBasePage() {
           {diagnostics.hints.length > 0 && (
             <CardContent className="space-y-2 pt-0">
               {diagnostics.hints.map((hint, i) => (
-                <p key={i} className="flex gap-2 text-xs lg:text-sm text-amber-700 dark:text-amber-400">
+                <p key={i} className="flex gap-2 text-xs lg:text-sm text-warning-ink dark:text-warning-ink">
                   <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
                   {hint}
                 </p>
@@ -555,7 +555,7 @@ export default function KnowledgeBasePage() {
             ) : diagnostics?.summary.healthy ? (
               <ShieldCheck className="mr-1 lg:mr-2 h-3 w-3 lg:h-4 lg:w-4 text-green-600" />
             ) : (
-              <AlertTriangle className="mr-1 lg:mr-2 h-3 w-3 lg:h-4 lg:w-4 text-amber-600" />
+              <AlertTriangle className="mr-1 lg:mr-2 h-3 w-3 lg:h-4 lg:w-4 text-warning-ink" />
             )}
             <span className="hidden lg:inline">Kiểm tra AI đọc được gì</span>
             <span className="lg:hidden">Kiểm tra</span>
@@ -657,7 +657,7 @@ export default function KnowledgeBasePage() {
                       onChange={(e) => setContent(e.target.value)}
                     />
                     {content.length > 30000 && (
-                      <p className="text-xs text-orange-600 dark:text-orange-400 mt-2">
+                      <p className="text-xs text-brand mt-2">
                         Cảnh báo: Tài liệu dài hơn 30,000 ký tự có thể xử lý chậm. 
                         {content.length > 50000 && ' Khuyến nghị chia thành nhiều tài liệu nhỏ hơn.'}
                       </p>
@@ -859,7 +859,7 @@ export default function KnowledgeBasePage() {
                           }
                           if (report && report.realChunks !== doc.chunks_count) {
                             return (
-                              <span className="flex items-center gap-1 text-amber-600" title={`Thực tế trong CSDL: ${report.realChunks}`}>
+                              <span className="flex items-center gap-1 text-warning-ink" title={`Thực tế trong CSDL: ${report.realChunks}`}>
                                 {doc.chunks_count} → {report.realChunks}
                               </span>
                             )

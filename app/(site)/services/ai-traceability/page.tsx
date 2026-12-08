@@ -82,7 +82,7 @@ export default function AITraceabilityPage() {
                 ].map((stat, idx) => (
                   <div
                     key={idx}
-                    className="text-center p-4 rounded-xl bg-card/50 backdrop-blur-sm border border-border"
+                    className="text-center p-4 rounded-[2px] bg-card/50 backdrop-blur-sm border border-border"
                   >
                     <div className="text-3xl md:text-4xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent mb-2">
                       {stat.value}
