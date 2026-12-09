@@ -73,7 +73,7 @@ for (const [locale, page, expectedHeading] of [
   assert.ok(page(`a[href="${approachHref}"]`).text().includes(locale === "en" ? "How we work" : "Cách làm việc"));
   assert.equal(page(".vc-proof-stat strong").text(), "500+");
   assert.equal(page(".vc-proof-copy > ol > li").length, 4);
-  assert.ok(page("#insights .vc-blog-card").length <= 3, "homepage shows up to three recent published articles");
+  assert.ok(page("#insights .vc-blog-card").length <= 4, "homepage loads up to four recent published articles");
   assert.equal(page("#insights a[href^='/blog/category/']").length, 0, "homepage cards link to articles, not categories");
   for (const card of page("#insights .vc-blog-card").toArray()) {
     assert.match(page(card).find("a").first().attr("href") || "", /^\/blog\/[^/]+$/);
@@ -88,7 +88,9 @@ for (const [locale, page, expectedHeading] of [
   assert.equal(page("#approach .vc-approach-heading > *").length, 3, "approach eyebrow, title and description stack above the process");
   assert.equal(page("#trade .vc-trade-grid > *").length, 2, "trade section retains its two-column text and diagram layout");
   assert.equal(page("#trade .vc-trade-heading > *").length, 4, "trade title, description and actions stay grouped in the text column");
-  assert.equal(page("#contact .vc-contact-heading > *").length, 3, "contact title and description span the section above its form/details");
+  assert.equal(page("#contact .vc-contact-grid > *").length, 2, "contact details and form return to a two-column layout");
+  assert.equal(page("#contact .vc-contact-details > .vc-contact-heading").length, 1, "contact heading stays with contact details in the left column");
+  assert.equal(page("#contact .vc-contact-details > dl").length, 1, "contact details stay below the heading in the left column");
   assert.equal(page("#contact form").length, 1);
   assert.ok(page('#contact input[name="company"][required]').length);
   assert.ok(page('#contact input[name="email"][type="email"][required]').length);
@@ -106,17 +108,24 @@ for (const [locale, page, expectedHeading] of [
 
 const css = readFileSync("components/home/vexim-compliance-home.css", "utf8");
 const formSource = readFileSync("components/home/consultation-form.tsx", "utf8");
+const homepageArticlesSource = readFileSync("lib/homepage-articles.ts", "utf8");
 assert.match(formSource, /fetch\("\/api\/digital-audit"/);
 assert.match(css, /@media \(max-width: 767px\)/);
 assert.match(css, /prefers-reduced-motion/);
 assert.match(css, /\.vc-service-card/);
+assert.match(homepageArticlesSource, /\.limit\(4\)/);
+assert.match(css, /\.vc-blog-card:nth-child\(n\+4\) \{ display: none; \}/);
+assert.match(css, /\.vc-blog-card:nth-child\(4\) \{ display: block; \}/);
 assert.match(css, /\.vc-services-heading \{ display: flex; flex-direction: column;/);
 assert.match(css, /\.vc-approach-heading \{ display: flex; flex-direction: column;/);
 assert.match(css, /\.vc-insights-heading \{ display: flex; flex-direction: column;/);
 assert.match(css, /\.vc-insights-heading h2 \{ max-width: none; width: 100%;/);
 assert.match(css, /\.vc-services-heading h2 \{ width: 100%;/);
 assert.match(css, /\.vc-services-lead \{ width: 100%; max-width: none;/);
-assert.match(css, /\.vc-approach-heading h2 \{ max-width: none; width: 100%;/);
+assert.match(css, /\.vc-approach-heading h2 \{ max-width: none; width: 100%;.*text-wrap: initial;/);
+assert.match(css, /\.vc-trade-visual \{ min-width: 0; margin: 0; padding: 0; \}/);
+assert.match(css, /\.vc-trade-node-featured \.vc-trade-node-icon/);
+assert.doesNotMatch(css, /\.vc-trade-node \{[^}]*border:/);
 assert.match(css, /\.vc-trade-grid \{ display: grid; grid-template-columns: minmax\(0,\.9fr\) minmax\(0,1\.1fr\);/);
 assert.match(css, /\.vc-trade h2 \{ width: 100%;/);
 assert.match(css, /\.vc-hero h1 \{ width: 100%;/);

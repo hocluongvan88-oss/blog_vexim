@@ -21,7 +21,7 @@ export async function getHomepageArticles(): Promise<HomepageArticle[]> {
       .select("id, title, slug, excerpt, category, featured_image, published_at")
       .eq("status", "published")
       .order("published_at", { ascending: false })
-      .limit(3)
+      .limit(4)
 
     if (error) {
       console.error("[homepage] Could not load published articles:", error)

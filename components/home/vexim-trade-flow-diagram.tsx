@@ -31,13 +31,17 @@ export function VeximTradeFlowDiagram({ locale }: { locale: HomeLocale }) {
           const Icon = node.icon
           return (
             <div className="vc-trade-flow-part" key={node.title}>
-              <div className="vc-trade-node">
-                <span className="vc-trade-node-number">0{index + 1}</span>
-                <span className="vc-trade-node-icon"><Icon aria-hidden="true" strokeWidth={1.7} /></span>
+              <div className={`vc-trade-node${index === 1 ? " vc-trade-node-featured" : ""}`}>
+                <div className="vc-trade-node-visual">
+                  <span className="vc-trade-node-number">0{index + 1}</span>
+                  <span className="vc-trade-node-icon"><Icon aria-hidden="true" strokeWidth={1.65} /></span>
+                </div>
                 <h3>{node.title}</h3>
                 <p>{node.text}</p>
               </div>
-              {index < t.nodes.length - 1 && <ArrowRight className="vc-trade-flow-arrow" aria-hidden="true" strokeWidth={1.7} />}
+              {index < t.nodes.length - 1 && (
+                <div className="vc-trade-flow-link" aria-hidden="true"><span /><ArrowRight className="vc-trade-flow-arrow" strokeWidth={1.6} /></div>
+              )}
             </div>
           )
         })}
