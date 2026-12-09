@@ -3,8 +3,8 @@
   --vc-dark: #22354d;
   --vc-copy: #626d79;
   --vc-blue: #375575;
-  --vc-accent: #896a3e;
-  --vc-soft: #f5f2eb;
+  --vc-accent: #55718d;
+  --vc-soft: #ffffff;
   --vc-line: rgb(27 43 67 / 15%);
   --vc-max: 1280px;
   color: var(--vc-copy);
@@ -60,18 +60,18 @@
 .vexim-consulo-home h2 { font-size: clamp(35px,4vw,53px); line-height: 1.13; }
 
 /* Full-width image hero, following the reference's photographic opening. */
-.vc-hero { position: relative; isolation: isolate; display: grid; min-height: clamp(600px,calc(100svh - 110px),820px); place-items: center; overflow: hidden; padding-block: clamp(72px,10vh,124px); color: #fff; background: #35475a; }
+.vc-hero { position: relative; isolation: isolate; display: grid; min-height: clamp(600px,calc(100svh - 110px),820px); place-items: center; overflow: hidden; padding-block: clamp(72px,10vh,124px); color: var(--vc-ink); background: #fff; }
 .vc-hero-image,.vc-hero-shade { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
 .vc-hero-image { object-fit: cover; object-position: center 54%; }
-.vc-hero-shade { background: linear-gradient(90deg,rgb(20 35 52 / 34%),rgb(20 35 52 / 43%) 45%,rgb(20 35 52 / 28%)),linear-gradient(0deg,rgb(20 35 52 / 28%),transparent 40%,rgb(20 35 52 / 8%)); }
+.vc-hero-shade { background: linear-gradient(90deg,rgb(255 255 255 / 12%),rgb(255 255 255 / 34%) 45%,rgb(255 255 255 / 12%)),linear-gradient(0deg,rgb(255 255 255 / 15%),transparent 40%,rgb(255 255 255 / 14%)); }
 .vc-hero-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.vc-hero h1 { width: 100%; margin-top: 27px; color: #fff; font-size: clamp(48px,6.2vw,82px); line-height: 1.04; text-shadow: 0 3px 24px rgb(0 0 0 / 20%); }
-.vc-hero .vc-lead { max-width: 68ch; margin-top: 24px !important; color: rgb(255 255 255 / 92%); font-size: clamp(15px,1.5vw,19px); line-height: 1.65; }
+.vc-hero h1 { width: 100%; margin-top: 27px; color: var(--vc-ink); font-size: clamp(48px,6.2vw,82px); line-height: 1.04; text-shadow: 0 2px 18px rgb(255 255 255 / 58%); }
+.vc-hero .vc-lead { max-width: 68ch; margin-top: 24px !important; color: rgb(27 43 67 / 88%); font-size: clamp(15px,1.5vw,19px); line-height: 1.65; }
 .vc-hero .vc-pillars { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 24px !important; }
-.vc-hero .vc-pillars li { color: #fff; font-size: 12px; text-shadow: 0 1px 8px rgb(0 0 0 / 30%); }
-.vc-hero .vc-pillars li span { border-color: rgb(255 255 255 / 48%); color: #fff; }
+.vc-hero .vc-pillars li { color: var(--vc-ink); font-size: 12px; text-shadow: 0 1px 8px rgb(255 255 255 / 45%); }
+.vc-hero .vc-pillars li span { border-color: rgb(27 43 67 / 35%); color: var(--vc-accent); }
 .vc-hero .vc-company-actions { justify-content: center; margin-top: 31px; }
-.vc-hero-link { display: inline-flex; align-items: center; gap: 8px; color: #fff !important; font-size: 13px; font-weight: 650; text-decoration: none; }
+.vc-hero-link { display: inline-flex; align-items: center; gap: 8px; color: var(--vc-ink) !important; font-size: 13px; font-weight: 650; text-decoration: none; }
 .vc-hero-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .vc-lead { max-width: 56ch; margin-top: 19px !important; color: var(--vc-copy); font-size: 16px; line-height: 1.75; }
 .vc-pillars { display: grid; gap: 11px; margin-top: 25px !important; list-style: none; }
@@ -87,7 +87,7 @@
 .vc-text-link:hover { color: var(--vc-blue) !important; text-decoration: underline; text-underline-offset: 4px; }
 
 /* Full image service gallery and floating glass information cards */
-.vc-services { overflow: hidden; background: #f8f8f8; }
+.vc-services { overflow: hidden; background: #fff; }
 .vc-services-heading { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-bottom: 48px; }
 .vc-services-heading > div { width: 100%; }
 .vc-services-heading h2 { width: 100%; margin-top: 15px; }
@@ -111,7 +111,7 @@
 .vc-service-dots button.is-active { width: 38px; background: var(--vc-blue); }
 
 /* Vexim Trade feature band in the reference's recurring-revenue position */
-.vc-trade { color: var(--vc-ink); background: #f8f6f1; }
+.vc-trade { color: var(--vc-ink); background: #fff; }
 .vc-trade-grid { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: center; gap: clamp(50px,8vw,104px); }
 .vc-trade h2 { width: 100%; margin-top: 17px; color: var(--vc-ink); }
 .vc-trade-copy { max-width: 56ch; margin-top: 18px !important; color: var(--vc-copy); font-size: 14px; line-height: 1.75; }
@@ -128,18 +128,18 @@
 .vc-trade-node-number { position: absolute; top: -14px; left: 0; color: #798494; font-size: 10px; font-weight: 700; letter-spacing: .1em; }
 .vc-trade-node-icon { display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid rgb(27 43 67 / 22%); border-radius: 50%; color: var(--vc-blue); background: #fff; }
 .vc-trade-node-icon svg { width: 22px; height: 22px; }
-.vc-trade-node-featured .vc-trade-node-icon { border-color: var(--vc-accent); color: #fff; background: var(--vc-blue); box-shadow: 0 0 0 5px rgb(137 106 62 / 10%); }
+.vc-trade-node-featured .vc-trade-node-icon { border-color: var(--vc-accent); color: #fff; background: var(--vc-blue); box-shadow: 0 0 0 5px rgb(85 113 141 / 10%); }
 .vc-trade-node h3 { margin-top: 13px; color: var(--vc-ink); font-size: 13px; font-weight: 650; line-height: 1.35; }
 .vc-trade-node p { margin-top: 7px !important; color: var(--vc-copy); font-size: 10px; line-height: 1.55; }
 .vc-trade-flow-link { position: relative; display: flex; height: 48px; align-items: center; justify-content: flex-end; margin-top: 2px; color: var(--vc-accent); }
-.vc-trade-flow-link > span { position: absolute; right: 5px; left: 0; height: 1px; background: linear-gradient(90deg,rgb(137 106 62 / 18%),rgb(137 106 62 / 72%)); }
-.vc-trade-flow-arrow { z-index: 1; width: 17px; height: 17px; padding-left: 3px; background: #f8f6f1; }
+.vc-trade-flow-link > span { position: absolute; right: 5px; left: 0; height: 1px; background: linear-gradient(90deg,rgb(85 113 141 / 18%),rgb(85 113 141 / 72%)); }
+.vc-trade-flow-arrow { z-index: 1; width: 17px; height: 17px; padding-left: 3px; background: #fff; }
 .vc-trade-flow-caption { margin-top: 23px; padding-top: 11px; border-top: 1px solid var(--vc-line); color: #737e8b; font-size: 11px; line-height: 1.5; }
 
 /* Verified proof and process occupy the reference testimonial spread without invented quotes. */
 .vc-proof { background: var(--vc-soft); }
 .vc-proof-grid { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: center; gap: clamp(45px,7vw,90px); }
-.vc-proof-stat { overflow: hidden; border: 1px solid rgb(27 43 67 / 8%); border-radius: 8px; color: var(--vc-ink); background: linear-gradient(145deg,#f3f0e9,#e9eef2); }
+.vc-proof-stat { overflow: hidden; border: 1px solid rgb(27 43 67 / 8%); border-radius: 8px; color: var(--vc-ink); background: linear-gradient(145deg,#fff,#f5f8fb); }
 .vc-proof-stat > .vc-eyebrow { padding: 26px 28px 0; color: var(--vc-accent); }
 .vc-proof-stat > strong { display: block; padding: 9px 28px 0; color: var(--vc-ink); font-size: clamp(62px,7vw,88px); font-weight: 650; line-height: 1; letter-spacing: -.06em; }
 .vc-proof-stat > p:not(.vc-eyebrow) { max-width: 30ch; padding: 10px 28px 22px; color: #5f6c78; font-size: 13px; line-height: 1.55; }
@@ -232,7 +232,7 @@
   .vc-logo-set img { max-width: 100px; height: 34px; }
   .vc-hero { min-height: 650px; padding-block: 66px; }
   .vc-hero-image { object-position: 20% center; }
-  .vc-hero-shade { background: linear-gradient(90deg,rgb(20 35 52 / 44%),rgb(20 35 52 / 50%) 52%,rgb(20 35 52 / 38%)),linear-gradient(0deg,rgb(20 35 52 / 40%),transparent 42%,rgb(20 35 52 / 18%)); }
+  .vc-hero-shade { background: linear-gradient(90deg,rgb(255 255 255 / 24%),rgb(255 255 255 / 40%) 52%,rgb(255 255 255 / 24%)),linear-gradient(0deg,rgb(255 255 255 / 24%),transparent 42%,rgb(255 255 255 / 22%)); }
   .vc-hero h1 { width: 100%; margin-top: 21px; font-size: clamp(39px,10vw,56px); }
   .vc-hero .vc-lead { margin-top: 17px !important; font-size: 14px; }
   .vc-hero .vc-pillars { flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 18px !important; text-align: left; }
@@ -268,7 +268,7 @@
   .vc-trade-node h3 { margin-top: 2px; }
   .vc-trade-node p { margin-top: 5px !important; }
   .vc-trade-flow-link { width: 48px; height: 28px; justify-content: center; margin: 3px 0 3px; }
-  .vc-trade-flow-link > span { top: 0; bottom: 0; left: 23px; width: 1px; height: auto; background: linear-gradient(180deg,rgb(137 106 62 / 18%),rgb(137 106 62 / 72%)); }
+  .vc-trade-flow-link > span { top: 0; bottom: 0; left: 23px; width: 1px; height: auto; background: linear-gradient(180deg,rgb(85 113 141 / 18%),rgb(85 113 141 / 72%)); }
   .vc-trade-flow-arrow { align-self: flex-end; transform: rotate(90deg); }
   .vc-project-grid { display: flex; gap: 14px; overflow-x: auto; margin-inline: -20px; padding-inline: 20px; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .vc-project-grid::-webkit-scrollbar { display: none; }
