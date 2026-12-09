@@ -172,18 +172,16 @@ export function VeximComplianceHome({ locale, content = DEFAULT_HOME_CONTENT[loc
           </section>
 
           <section className="vc-contact vc-section" id="contact">
-            <div className="vc-container">
-              <header className="vc-contact-heading">
-                <p className="vc-eyebrow vc-eyebrow-light">{t.contactEyebrow}</p>
-                <h2>{HOME_CLIENT_MESSAGES[locale].nav.contact}</h2>
-                <p className="vc-contact-lead">{HOME_CLIENT_MESSAGES[locale].form.note}</p>
-              </header>
-              <div className="vc-contact-grid">
-                <div>
-                  <dl><div><dt>{t.phone}</dt><dd><a href={VEXIM_PHONE_TEL_URL}>{VEXIM_PHONE_DISPLAY}</a></dd></div><div><dt>{t.email}</dt><dd><a href={`mailto:${PUBLIC_EMAIL}`}>{PUBLIC_EMAIL}</a></dd></div><div><dt>{t.address}</dt><dd>{ADDRESS.streetAddress}, {ADDRESS.addressLocality}</dd></div><div><dt>{t.hours}</dt><dd>{OPENING_HOURS_LABELS.map((line)=><span key={line}>{line}</span>)}</dd></div></dl>
-                </div>
-                <div className="vc-contact-form"><h3>{t.contactCta}</h3><ConsultationForm locale={locale} options={CONSULTATION_OPTIONS[locale]} labels={{company:form.company,companyHint:form.companyHint,phone:form.phone,email:form.email,website:form.website,service:form.service,choose:form.choose,markets:form.markets,marketsHint:form.marketsHint,submit:form.submit}}/></div>
+            <div className="vc-container vc-contact-grid">
+              <div className="vc-contact-details">
+                <header className="vc-contact-heading">
+                  <p className="vc-eyebrow vc-eyebrow-light">{t.contactEyebrow}</p>
+                  <h2>{HOME_CLIENT_MESSAGES[locale].nav.contact}</h2>
+                  <p className="vc-contact-lead">{HOME_CLIENT_MESSAGES[locale].form.note}</p>
+                </header>
+                <dl><div><dt>{t.phone}</dt><dd><a href={VEXIM_PHONE_TEL_URL}>{VEXIM_PHONE_DISPLAY}</a></dd></div><div><dt>{t.email}</dt><dd><a href={`mailto:${PUBLIC_EMAIL}`}>{PUBLIC_EMAIL}</a></dd></div><div><dt>{t.address}</dt><dd>{ADDRESS.streetAddress}, {ADDRESS.addressLocality}</dd></div><div><dt>{t.hours}</dt><dd>{OPENING_HOURS_LABELS.map((line)=><span key={line}>{line}</span>)}</dd></div></dl>
               </div>
+              <div className="vc-contact-form"><h3>{t.contactCta}</h3><ConsultationForm locale={locale} options={CONSULTATION_OPTIONS[locale]} labels={{company:form.company,companyHint:form.companyHint,phone:form.phone,email:form.email,website:form.website,service:form.service,choose:form.choose,markets:form.markets,marketsHint:form.marketsHint,submit:form.submit}}/></div>
             </div>
           </section>
         </main>
