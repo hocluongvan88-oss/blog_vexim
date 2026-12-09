@@ -232,57 +232,19 @@ for (const [label, page, title, prefix] of [
     )
       assert.equal(page(url.hash).length, 1, `Unresolved fragment: ${url}`);
   }
-  /*
-   * Bằng chứng thật vẫn phải là bằng chứng thật: ảnh chụp Vexim Trade dẫn
-   * thẳng ra sàn, ảnh nhà máy/phòng kiểm tra là ảnh có sẵn trong repo, logo
-   * khách hàng lấy từ tư liệu đã công bố ở /services/fda. Không ảnh chụp SERP,
-   * không mockup thiết bị, không ảnh stock đóng vai nhà máy của khách.
-   */
-  const tradeImage = page(
-    '#trade img[src="/home/buyer-meeting-800.webp"]',
-  );
+  /* Reference photography is copied from the supplied, self-contained HTML. */
+  const tradeImage = page('#trade img[src="/home/reference/trade.webp"]');
   assert.equal(tradeImage.length, 1);
   assert.ok(tradeImage.attr("alt"));
-  assert.equal(tradeImage.attr("width"), "800");
-  assert.equal(tradeImage.attr("height"), "436");
-  assert.ok(
-    page('#trade a[href="https://www.veximtrade.com/"]').length,
-    "Vexim Trade card links to the live platform",
-  );
-  assert.ok(
-    readFileSync("public/home/export/veximtrade-marketplace.webp").length <
-      120000,
-  );
-  assert.equal(
-    page("#projects img").length,
-    3,
-    "The single published case shows its three real photographs",
-  );
-  for (const image of page("#projects img").toArray()) {
-    assert.ok(page(image).attr("alt"), "case photos need alt text");
-    assert.ok(
-      page(image).attr("src").startsWith("/home/case/"),
-      "case photos are resized copies of the published Libra material",
-    );
+  assert.equal(tradeImage.attr("width"), "301");
+  assert.equal(tradeImage.attr("height"), "166");
+  assert.ok(page('#trade a[href="https://www.veximtrade.com/"]').length);
+  for (const asset of ["logo.webp", "hero-seaport.webp", "coffee.webp", "compliance.webp", "website.webp", "trade.webp", "fda-article.webp", "gacc-article.webp", "mocra-article.webp"]) {
+    const bytes = readFileSync(`public/home/reference/${asset}`);
+    assert.ok(bytes.length > 1000 && bytes.length < 100000, `reference asset ${asset}`);
   }
-  assert.ok(
-    /không phải là FDA phê duyệt|not an FDA approval/i.test(
-      page("#projects").text(),
-    ),
-    "The case keeps the limit-of-meaning disclaimer",
-  );
-  assert.equal(
-    page("#clients .editorial-client-logos img").length,
-    5,
-    "Client strip uses the five published client logos",
-  );
-  for (const image of page("#clients .editorial-client-logos img").toArray()) {
-    assert.ok(page(image).attr("alt"), "client logos need alt text");
-    assert.ok(
-      page(image).attr("src").startsWith("/home/clients/"),
-      "client logos are the published files, not new artwork",
-    );
-  }
+  assert.equal(page("#clients").length, 0, "Reference has no invented client strip");
+  assert.equal(page("#projects img").length, 0, "Reference has no fabricated case study");
   assert.equal(
     page('#hero, #solutions img[src*="/home/device"], img[src*="buyer-intent"]')
       .length,
@@ -509,110 +471,51 @@ try {
       await page.goto(`${base}${pathname}`, { waitUntil: "networkidle2" });
       const state = await page.evaluate(async () => {
         await document.fonts.ready;
-        await Promise.all(
-          [...document.images].map(async (image) => {
-            image.loading = "eager";
-            await image.decode();
-          }),
-        );
+        await Promise.all([...document.images].map(async (image) => {
+          image.loading = "eager";
+          await image.decode();
+        }));
         const rect = (selector) => {
           const el = document.querySelector(selector);
           return el ? el.getBoundingClientRect().toJSON() : null;
         };
-        /* Hero mới: cột chữ bên trái, ảnh nhà máy bên phải (hoặc xếp dưới). */
-        const heroSection = document.querySelector("main section");
-        const heroCopy = heroSection.querySelector("h1").parentElement;
-        const heroFigure = heroSection.querySelector("figure");
         return {
           cls: window.__homeCLS,
           width: document.documentElement.scrollWidth,
           lang: document.documentElement.lang,
           h1: document.querySelector("h1").textContent,
-          hero: heroCopy.getBoundingClientRect().toJSON(),
-          report: heroFigure.getBoundingClientRect().toJSON(),
-          brand: rect("header a[aria-label]"),
-          menu: rect('button[aria-controls="home-mobile-nav"]'),
-          cta: rect('nav details'),
-          servicesTitleWidth:
-            document.querySelector("#services h2").getBoundingClientRect().width,
-          clients: rect("#clients"),
-          steps: [...document.querySelectorAll("#projects ol > li")].map(
-            (el) => el.getBoundingClientRect().top,
-          ),
+          hero: rect("#home"),
+          heroCopy: rect(".hero-copy"),
+          heroImage: rect(".hero-image"),
+          brand: rect("header .brand"),
+          menu: rect(".menu-toggle"),
+          cta: rect(".nav-cta"),
+          serviceCards: [...document.querySelectorAll("#services .service")].map((el) => el.getBoundingClientRect().toJSON()),
         };
       });
       assert.equal(state.lang, locale);
       assert.equal(state.h1, locale === "vi" ? viHeading : heading);
-      assert.ok(
-        state.cls < 0.1,
-        `Unexpected initial layout shift ${state.cls} at ${locale}/${width}`,
-      );
+      assert.ok(state.cls < 0.1, `Unexpected initial layout shift ${state.cls} at ${locale}/${width}`);
       assert.equal(state.width, width, `Overflow at ${locale}/${width}`);
-      if (width >= 1024)
-        assert.ok(
-          state.report.left > state.hero.left + 100,
-          `Desktop hero is a two-column layout at ${width}`,
-        );
+      assert.equal(state.serviceCards.length, 3, "Reference has three service panels");
+      if (width >= 651)
+        assert.ok(Math.abs(state.serviceCards[1].left - state.serviceCards[0].left) > 1 && state.serviceCards[1].top === state.serviceCards[0].top, `Service panels align in a row at ${width}`);
       else
-        assert.ok(
-          state.report.top >= state.hero.bottom - 1,
-          `Hero stacks under 1024px at ${width}`,
-        );
-      /*
-       * Ba bước của dự án: hàng ngang từ 768px, xếp dọc dưới ngưỡng đó. Đây là
-       * thay cho phép kiểm tra "lưới 3 dịch vụ" của bố cục cũ — trang chủ mới
-       * không còn lưới card dịch vụ, chỉ còn danh sách nhóm.
-       */
-      assert.ok(
-        width <= 620
-          ? state.steps[1] > state.steps[0]
-          : Math.abs(state.steps[1] - state.steps[0]) < 1,
-        `Case steps reflow at ${width}`,
-      );
-      if (state.menu.width) {
-        /* Dưới 1024px: logo, nút menu và vùng CTA không được chồng nhau. */
-        assert.ok(
-          state.menu.width >= 42 &&
-            state.menu.left >= state.brand.right &&
-            state.menu.right <= width,
-          `Header overlap at ${locale}/${width}`,
-        );
-        await page.locator('button[aria-controls="home-mobile-nav"]').click();
-        /* Nhóm dịch vụ trên di động là accordion, không phải dropdown bay. */
-        const accordion = await page.$$("#home-mobile-nav details");
-        assert.ok(accordion.length >= 3, "Service groups are accordions");
-        /* Mở accordion nhóm "Tuân thủ xuất khẩu" rồi chọn một landing page. */
-        await page.locator("#home-mobile-nav details > summary").click();
-        assert.equal(
-          await page.$eval("#home-mobile-nav details", (el) => el.open),
-          true,
-          "Accordion opens in place",
-        );
-        /* Link dịch vụ thật nằm trong accordion và trỏ tới landing page riêng. */
-        assert.ok(
-          (await page.$$('#home-mobile-nav details a[href="/services/fda"]')).length,
-          1,
-          "Compliance links reach their own landing page",
-        );
-        await page.locator('#home-mobile-nav a[href$="#projects"]').click();
-        assert.equal(
-          await page.$eval("#home-mobile-nav", (el) => el.hidden),
-          true,
-          "Mobile menu closes after choosing a destination",
-        );
-        assert.equal(new URL(page.url()).pathname, pathname);
-        assert.equal(new URL(page.url()).hash, "#projects");
+        assert.ok(state.serviceCards[1].top > state.serviceCards[0].top, `Service panels stack on mobile at ${width}`);
+      if (width >= 651)
+        assert.ok(state.heroImage.left > state.hero.left, `Hero background is cropped from the right at ${width}`);
+      else
+        assert.ok(Math.abs(state.heroImage.height - 235) < 1 && Math.abs(state.heroImage.bottom - state.hero.bottom) < 1, `Hero image anchors to the mobile hero bottom at ${width}`);
+      if (width <= 960) {
+        assert.ok(state.menu.width >= 42 && state.menu.left >= state.brand.right && state.cta.left >= state.menu.right, `Header layout at ${locale}/${width}`);
+        await page.locator(".menu-toggle").click();
+        assert.equal(await page.$eval(".mobile-menu", (el) => el.open), true, "Mobile navigation opens");
+        assert.ok(await page.$eval("#navigation", (el) => getComputedStyle(el).display !== "none"), "Mobile navigation is visible");
+        await page.locator(".compliance-menu > summary").click();
+        assert.equal(await page.$eval(".compliance-menu", (el) => el.open), true, "Compliance links expand in the mobile menu");
+        assert.ok(await page.$('#navigation a[href="/services/fda"]'), "FDA route remains available");
+        await page.locator(".menu-toggle").click();
       }
-      await page.evaluate(() => scrollTo({ top: 500, behavior: "instant" }));
-      /* Dải tiện ích + thanh điều hướng cùng nằm trong một khối dính trên cùng. */
-      assert.ok(
-        Math.abs(
-          await page.$eval("[data-site-header]", (el) =>
-            el.getBoundingClientRect().top,
-          ),
-        ) < 1,
-        "Sticky header",
-      );
       if (screenshots && [390, 1440].includes(width)) {
         await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
         await page.screenshot({
@@ -620,6 +523,8 @@ try {
           fullPage: true,
         });
       }
+
+
     }
     /*
      * Liên kết CTA trong menu "Phát triển thị trường" phải chọn sẵn đúng dịch
