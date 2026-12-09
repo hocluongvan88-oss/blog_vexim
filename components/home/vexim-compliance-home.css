@@ -38,8 +38,7 @@
 
 /* Partner logo ticker */
 .vc-client-strip { overflow: hidden; padding-block: 24px; border-bottom: 1px solid rgb(28 37 57 / 8%); background: #fff; }
-.vc-client-row { display: grid; grid-template-columns: minmax(210px,.65fr) minmax(0,1.55fr); align-items: center; gap: 38px; }
-.vc-client-row > p { color: var(--vc-ink); font-size: 13px; font-weight: 600; line-height: 1.45; }
+.vc-client-row { display: grid; grid-template-columns: 1fr; align-items: center; gap: 0; }
 .vc-logo-marquee { overflow: hidden; mask-image: linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent); }
 .vc-logo-track { display: flex; width: max-content; animation: vc-logo-scroll 28s linear infinite; }
 .vc-logo-marquee:hover .vc-logo-track { animation-play-state: paused; }
@@ -55,12 +54,22 @@
 .vexim-consulo-home h1 { max-width: 15ch; margin-top: 18px; font-size: clamp(43px,5vw,66px); line-height: 1.08; }
 .vexim-consulo-home h2 { font-size: clamp(35px,4vw,53px); line-height: 1.13; }
 
-/* Company split */
-.vc-company-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,.95fr); align-items: center; gap: clamp(48px,7vw,96px); }
-.vc-company-image { min-height: 470px; }
-.vc-company-image img { width: 100%; height: 550px; object-fit: cover; border-radius: 9px; }
-.vc-company-copy { padding-block: 12px; }
-.vc-company-copy h1 { max-width: 16ch; }
+/* Full-width image hero, following the reference's photographic opening. */
+.vc-hero { position: relative; isolation: isolate; display: grid; min-height: clamp(600px,calc(100svh - 110px),820px); place-items: center; overflow: hidden; padding-block: clamp(72px,10vh,124px); color: #fff; background: #17212c; }
+.vc-hero-image,.vc-hero-shade { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
+.vc-hero-image { object-fit: cover; object-position: center 54%; }
+.vc-hero-shade { background: linear-gradient(90deg,rgb(12 20 31 / 52%),rgb(12 20 31 / 63%) 45%,rgb(12 20 31 / 42%)),linear-gradient(0deg,rgb(12 20 31 / 42%),transparent 40%,rgb(12 20 31 / 12%)); }
+.vc-hero-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.vc-hero-eyebrow { padding: 8px 17px; border: 1px solid rgb(255 255 255 / 24%); border-radius: 24px; color: #fff; background: rgb(255 255 255 / 12%); backdrop-filter: blur(8px); letter-spacing: .03em; }
+.vc-hero-eyebrow::before { display: none; }
+.vc-hero h1 { max-width: 19ch; margin-top: 27px; color: #fff; font-size: clamp(48px,6.2vw,82px); line-height: 1.04; text-shadow: 0 3px 24px rgb(0 0 0 / 20%); }
+.vc-hero .vc-lead { max-width: 68ch; margin-top: 24px !important; color: rgb(255 255 255 / 92%); font-size: clamp(15px,1.5vw,19px); line-height: 1.65; }
+.vc-hero .vc-pillars { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-top: 24px !important; }
+.vc-hero .vc-pillars li { color: #fff; font-size: 12px; text-shadow: 0 1px 8px rgb(0 0 0 / 30%); }
+.vc-hero .vc-pillars li span { border-color: rgb(255 255 255 / 48%); color: #fff; }
+.vc-hero .vc-company-actions { justify-content: center; margin-top: 31px; }
+.vc-hero-link { display: inline-flex; align-items: center; gap: 8px; color: #fff !important; font-size: 13px; font-weight: 650; text-decoration: none; }
+.vc-hero-link:hover { text-decoration: underline; text-underline-offset: 4px; }
 .vc-lead { max-width: 56ch; margin-top: 19px !important; color: var(--vc-copy); font-size: 16px; line-height: 1.75; }
 .vc-pillars { display: grid; gap: 11px; margin-top: 25px !important; list-style: none; }
 .vc-pillars li { display: flex; align-items: center; gap: 11px; color: var(--vc-ink); font-size: 13px; }
@@ -180,9 +189,8 @@
 @media (max-width: 1023px) {
   .vc-section { padding-block: 82px; }
   .vexim-consulo-home [data-home-header] > div:first-child { height: 72px; }
-  .vc-company-grid,.vc-trade-grid { gap: 38px; }
-  .vc-company-image { min-height: 400px; }
-  .vc-company-image img { height: 440px; }
+  .vc-hero { min-height: clamp(600px,calc(100svh - 110px),760px); }
+  .vc-trade-grid { gap: 38px; }
   .vc-service-card { flex-basis: calc((100% - 22px)/2); }
   .vc-project-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .vc-project-card:last-child { display: none; }
@@ -195,20 +203,19 @@
   .vexim-consulo-home [data-home-utility] > div { min-height: 30px; height: 30px; }
   .vexim-consulo-home [data-home-header] > div:first-child { height: 66px; gap: 10px; }
   .vexim-consulo-home [data-home-header] img[alt="Vexim Global"] { height: 42px; }
-  .vc-client-row { grid-template-columns: 1fr; gap: 12px; }
-  .vc-client-row > p { text-align: center; font-size: 11px; }
+  .vc-client-row { grid-template-columns: 1fr; gap: 0; }
   .vc-logo-marquee { margin-inline: -20px; }
   .vc-logo-set { gap: 30px; }
   .vc-logo-set img { max-width: 100px; height: 34px; }
-  .vc-company-grid { grid-template-columns: 1fr; gap: 28px; }
-  .vc-company-image { min-height: 0; }
-  .vc-company-image img { height: auto; aspect-ratio: 1.38; }
-  .vexim-consulo-home h1 { max-width: 16ch; font-size: clamp(37px,10vw,49px); }
-  .vexim-consulo-home h2 { font-size: clamp(31px,8vw,40px); }
-  .vc-lead { margin-top: 15px !important; font-size: 14px; }
-  .vc-pillars { gap: 9px; margin-top: 18px !important; }
-  .vc-pillars li { align-items: flex-start; font-size: 12px; }
-  .vc-company-actions { gap: 16px; margin-top: 22px; }
+  .vc-hero { min-height: 650px; padding-block: 66px; }
+  .vc-hero-image { object-position: 20% center; }
+  .vc-hero-shade { background: linear-gradient(90deg,rgb(12 20 31 / 62%),rgb(12 20 31 / 68%) 52%,rgb(12 20 31 / 56%)),linear-gradient(0deg,rgb(12 20 31 / 50%),transparent 42%,rgb(12 20 31 / 24%)); }
+  .vc-hero h1 { max-width: 16ch; margin-top: 21px; font-size: clamp(39px,10vw,56px); }
+  .vc-hero .vc-lead { margin-top: 17px !important; font-size: 14px; }
+  .vc-hero .vc-pillars { flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 18px !important; text-align: left; }
+  .vc-hero .vc-pillars li { align-items: flex-start; font-size: 11px; }
+  .vc-hero .vc-company-actions { justify-content: center; gap: 16px; margin-top: 22px; }
+  .vc-hero-link { font-size: 12px; }
   .vc-button { min-height: 47px; padding-left: 17px; font-size: 11px; }
   .vc-button > span { width: 28px; height: 28px; }
   .vc-section-heading { grid-template-columns: 1fr; gap: 13px; margin-bottom: 29px; }

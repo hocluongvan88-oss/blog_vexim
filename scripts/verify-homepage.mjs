@@ -50,8 +50,13 @@ for (const [locale, page, expectedHeading] of [
   assert.equal(page("main#main-content").length, 1);
   assert.equal(page("main h1").length, 1);
   assert.equal(page("main h1").text(), expectedHeading);
+  assert.doesNotMatch(page(".vexim-consulo-home").text(), /[—–]/, `${locale}: homepage copy has no long dashes`);
   assert.equal(page("[data-home-header]").length, 1);
+  assert.equal(page("#company .vc-hero-image").attr("src"), "/home/vexim-home-hero.jpg");
+  assert.ok(page("#company").index() < page("#clients").index(), "the full-width photo hero appears before the client ticker");
   assert.equal(page("#clients img").length, 10, "five genuine client logos loop in the ticker");
+  assert.equal(page("#clients").text().trim(), "", "the client ticker contains logos only, without a heading");
+  assert.doesNotMatch(page("#clients").text(), /Doanh nghiệp đã làm việc cùng Vexim Global|Businesses that have worked with Vexim Global/);
   assert.equal(page("#services .vc-service-card").length, 6);
   assert.equal(page("#services .vc-service-dots button").length, 6);
   assert.equal(page("#trade .vc-trade-image img").length, 1);

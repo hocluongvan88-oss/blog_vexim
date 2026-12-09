@@ -4,7 +4,6 @@ import {
   HOME_FOOTER_LINKS,
   HOME_CAPABILITY,
   HOME_CASE,
-  HOME_CLIENTS,
   HOME_CLIENT_LOGOS,
   HOME_CONTACT,
   HOME_HERO,
@@ -24,7 +23,7 @@ import { HOME_CLIENT_MESSAGES } from "@/lib/home-client-i18n"
  *
  * Nguyên tắc thị giác (Corporate B2B Editorial): đường kẻ và khoảng trắng tách
  * khối, không dùng card/badge/icon trang trí/số thứ tự/gradient/bóng đổ. Nhịp
- * điệu đến từ việc đổi bố cục giữa các khối — hero hai cột có ảnh tràn, khách
+ * điệu đến từ việc đổi bố cục giữa các khối: hero hai cột có ảnh tràn, khách
  * hàng là một hàng logo phẳng, dịch vụ là danh sách nhóm theo đường kẻ, dự án
  * là ba bước có ảnh, Vexim Trade là khối navy duy nhất, năng lực là cột chữ và
  * cột phạm vi, kiến thức là danh sách bài không khung, liên hệ là nền navy thứ
@@ -80,52 +79,35 @@ export function HomeHero({ locale }: Props) {
 }
 
 /* ------------------------------------------------------------------ */
-/* 2. Khách hàng — một hàng logo phẳng, không khung                    */
+/* 2. Khách hàng: một hàng logo phẳng, không khung                    */
 /* ------------------------------------------------------------------ */
 
 export function HomeClients({ locale }: Props) {
-  const t = HOME_CLIENTS[locale]
   return (
-    <section id="clients" aria-labelledby="clients-title" className="border-b border-rule">
+    <section id="clients" aria-label={locale === "en" ? "Business logos" : "Logo các doanh nghiệp"} className="border-b border-rule">
       <div className="ds-container py-10 md:py-12">
-        <div className="grid gap-6 md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] md:items-center md:gap-12">
-          <div>
-            <h2
-              id="clients-title"
-              className="text-lg font-semibold leading-snug text-ink"
-            >
-              {t.title}
-            </h2>
-            <p className="mt-2 max-w-[46ch] text-[14px] leading-relaxed text-ink-faint">
-              {t.lead}
-            </p>
-            <Link className="mt-3 inline-block text-[14px] text-brand underline underline-offset-4 hover:text-primary" href={t.caseLink.href}>
-              {t.caseLink.label} <span aria-hidden="true">→</span>
-            </Link>
-          </div>
-          <ul className="flex flex-wrap items-center gap-x-8 gap-y-5 md:justify-end md:gap-x-10">
-            {HOME_CLIENT_LOGOS.map((logo) => (
-              <li key={logo.name}>
-                <img
-                  src={logo.src}
-                  alt={logo.name}
-                  width={logo.width}
-                  height={logo.height}
-                  className="h-7 w-auto max-w-[124px] object-contain md:h-8"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="flex flex-wrap items-center justify-center gap-x-8 gap-y-5 md:gap-x-10">
+          {HOME_CLIENT_LOGOS.map((logo) => (
+            <li key={logo.name}>
+              <img
+                src={logo.src}
+                alt={logo.name}
+                width={logo.width}
+                height={logo.height}
+                className="h-7 w-auto max-w-[124px] object-contain md:h-8"
+                loading="lazy"
+                decoding="async"
+              />
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
 }
 
 /* ------------------------------------------------------------------ */
-/* 3. Dịch vụ — danh sách nhóm theo đường kẻ                           */
+/* 3. Dịch vụ: danh sách nhóm theo đường kẻ                           */
 /* ------------------------------------------------------------------ */
 
 export function HomeServices({ locale }: Props) {
@@ -210,7 +192,7 @@ export function HomeServices({ locale }: Props) {
 }
 
 /* ------------------------------------------------------------------ */
-/* 4. Dự án đã triển khai — ba bước có ảnh                             */
+/* 4. Dự án đã triển khai: ba bước có ảnh                             */
 /* ------------------------------------------------------------------ */
 
 export function HomeCase({ locale }: Props) {
@@ -266,7 +248,7 @@ export function HomeCase({ locale }: Props) {
 }
 
 /* ------------------------------------------------------------------ */
-/* 5. Vexim Trade — khối navy duy nhất ở thân trang                    */
+/* 5. Vexim Trade: khối navy duy nhất ở thân trang                    */
 /* ------------------------------------------------------------------ */
 
 export function HomeTrade({ locale }: Props) {
@@ -379,7 +361,7 @@ export function HomeCapability({ locale }: Props) {
 }
 
 /* ------------------------------------------------------------------ */
-/* 7. Kiến thức — danh sách bài, không khung card                      */
+/* 7. Kiến thức: danh sách bài, không khung card                      */
 /* ------------------------------------------------------------------ */
 
 export function HomeKnowledge({ locale }: Props) {
@@ -421,7 +403,7 @@ export function HomeKnowledge({ locale }: Props) {
 }
 
 /* ------------------------------------------------------------------ */
-/* 8. Liên hệ — nền navy thứ hai, biểu mẫu thật                        */
+/* 8. Liên hệ: nền navy thứ hai, biểu mẫu thật                        */
 /* ------------------------------------------------------------------ */
 
 export function HomeContact({ locale }: Props) {

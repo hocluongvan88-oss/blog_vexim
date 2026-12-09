@@ -11,7 +11,7 @@ Use the Consulo index-3 visual rhythm for a company/service information page abo
 ## Current homepage order
 
 1. Vexim site navigation and client-logo ticker.
-2. Company split section with Vexim positioning and local image.
+2. Full-width photographic hero section with Vexim positioning and local image, followed by the client-logo ticker.
 3. Six service cards: FDA, GACC, MFDS, MoCRA, export website/SEO and Vexim Trade.
 4. Dark Vexim Trade feature band.
 5. Verified 500+ business proof, working process and scope of service (not a testimonial section with fabricated quotes).

@@ -1,5 +1,5 @@
 /**
- * Nội dung trang chủ — nguồn duy nhất cho cả phần hiển thị lẫn JSON-LD.
+ * Nội dung trang chủ: nguồn duy nhất cho cả phần hiển thị lẫn JSON-LD.
  *
  * Định vị: tuân thủ xuất khẩu là năng lực cốt lõi và là lý do khách liên hệ;
  * phát triển thị trường (Vexim Trade, website, SEO quốc tế) là hướng mở rộng
@@ -59,7 +59,7 @@ export const SERVICE_GROUPS: Record<HomeLocale, ServiceGroup[]> = {
       markets: [
         {
           id: "us-fda",
-          name: "Hoa Kỳ — FDA",
+          name: "Hoa Kỳ: FDA",
           links: [
             { name: "Đăng ký cơ sở thực phẩm", href: "/services/fda" },
             { name: "Gia hạn đăng ký", href: "/services/food/fda-renewal" },
@@ -73,17 +73,17 @@ export const SERVICE_GROUPS: Record<HomeLocale, ServiceGroup[]> = {
         },
         {
           id: "cn-gacc",
-          name: "Trung Quốc — GACC",
+          name: "Trung Quốc: GACC",
           links: [{ name: "Đăng ký mã GACC", href: "/services/gacc" }],
         },
         {
           id: "kr-mfds",
-          name: "Hàn Quốc — MFDS",
+          name: "Hàn Quốc: MFDS",
           links: [{ name: "Chứng nhận MFDS", href: "/services/mfds" }],
         },
         {
           id: "cosmetics-mocra",
-          name: "Mỹ phẩm — MoCRA",
+          name: "Mỹ phẩm: MoCRA",
           links: [
             {
               name: "Đăng ký cơ sở",
@@ -156,7 +156,7 @@ export const SERVICE_GROUPS: Record<HomeLocale, ServiceGroup[]> = {
       markets: [
         {
           id: "us-fda",
-          name: "United States — FDA",
+          name: "United States: FDA",
           links: [
             { name: "Food facility registration", href: "/services/fda" },
             { name: "Registration renewal", href: "/services/food/fda-renewal" },
@@ -170,17 +170,17 @@ export const SERVICE_GROUPS: Record<HomeLocale, ServiceGroup[]> = {
         },
         {
           id: "cn-gacc",
-          name: "China — GACC",
+          name: "China: GACC",
           links: [{ name: "GACC registration code", href: "/services/gacc" }],
         },
         {
           id: "kr-mfds",
-          name: "South Korea — MFDS",
+          name: "South Korea: MFDS",
           links: [{ name: "MFDS certification", href: "/services/mfds" }],
         },
         {
           id: "cosmetics-mocra",
-          name: "Cosmetics — MoCRA",
+          name: "Cosmetics: MoCRA",
           links: [
             {
               name: "Facility registration",
@@ -255,7 +255,7 @@ export const CONSULTATION_OPTIONS: Record<
     { id: "fda", name: "Đăng ký FDA / US Agent" },
     { id: "gacc", name: "Mã GACC (Trung Quốc)" },
     { id: "mfds", name: "Chứng nhận MFDS (Hàn Quốc)" },
-    { id: "mocra", name: "Mỹ phẩm — MoCRA" },
+    { id: "mocra", name: "Mỹ phẩm: MoCRA" },
     { id: "website", name: "Website xuất khẩu" },
     { id: "seo", name: "SEO quốc tế" },
     { id: "trade", name: "Vexim Trade" },
@@ -264,7 +264,7 @@ export const CONSULTATION_OPTIONS: Record<
     { id: "fda", name: "FDA registration / US Agent" },
     { id: "gacc", name: "GACC code (China)" },
     { id: "mfds", name: "MFDS certification (South Korea)" },
-    { id: "mocra", name: "Cosmetics — MoCRA" },
+    { id: "mocra", name: "Cosmetics: MoCRA" },
     { id: "website", name: "Export website" },
     { id: "seo", name: "International SEO" },
     { id: "trade", name: "Vexim Trade" },
@@ -272,7 +272,7 @@ export const CONSULTATION_OPTIONS: Record<
 };
 
 /* ------------------------------------------------------------------ */
-/* Khối 1 — Hero                                                       */
+/* Khối 1: Hero                                                       */
 /* ------------------------------------------------------------------ */
 
 export const HOME_HERO = {
@@ -282,10 +282,10 @@ export const HOME_HERO = {
     primaryCta: "Tìm hiểu dịch vụ",
     secondaryCta: "Liên hệ tư vấn",
     image: {
-      src: "/home/vietnam-factory-exterior.webp",
-      width: 1200,
-      height: 655,
-      alt: "Khu nhà xưởng của một doanh nghiệp sản xuất thực phẩm tại Việt Nam",
+      src: "/home/vexim-home-hero.jpg",
+      width: 1536,
+      height: 640,
+      alt: "Doanh nghiệp Việt Nam trao đổi về hoạt động xuất khẩu tại cơ sở sản xuất thực phẩm",
     },
   },
   en: {
@@ -294,30 +294,17 @@ export const HOME_HERO = {
     primaryCta: "See our services",
     secondaryCta: "Talk to us",
     image: {
-      src: "/home/vietnam-factory-exterior.webp",
-      width: 1200,
-      height: 655,
-      alt: "Production buildings of a food manufacturer in Vietnam",
+      src: "/home/vexim-home-hero.jpg",
+      width: 1536,
+      height: 640,
+      alt: "Vietnamese businesses discussing export operations at a food production facility",
     },
   },
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* Khối 2 — Khách hàng                                                 */
+/* Khối 2: Khách hàng                                                 */
 /* ------------------------------------------------------------------ */
-
-export const HOME_CLIENTS = {
-  vi: {
-    title: "Doanh nghiệp đã làm việc cùng Vexim Global",
-    lead: "Hồ sơ từng trường hợp nằm ở trang dịch vụ tương ứng, kèm tài liệu đã công bố.",
-    caseLink: { label: "Đọc trường hợp Libra", href: "/services/fda#case-libra" },
-  },
-  en: {
-    title: "Businesses that have worked with Vexim Global",
-    lead: "Each case is documented on the relevant service page, with the material already published there.",
-    caseLink: { label: "Read the Libra case", href: "/services/fda#case-libra" },
-  },
-} as const;
 
 /** Logo thật của khách hàng, dùng lại từ tư liệu đã công bố ở /services/fda. */
 export const HOME_CLIENT_LOGOS = [
@@ -329,7 +316,7 @@ export const HOME_CLIENT_LOGOS = [
 ] as const;
 
 /* ------------------------------------------------------------------ */
-/* Khối 3 — Dịch vụ                                                    */
+/* Khối 3: Dịch vụ                                                    */
 /* ------------------------------------------------------------------ */
 
 export const HOME_SERVICES = {
@@ -344,7 +331,7 @@ export const HOME_SERVICES = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* Khối 4 — Dự án đã triển khai                                        */
+/* Khối 4: Dự án đã triển khai                                        */
 /* ------------------------------------------------------------------ */
 
 export const HOME_CASE = {
@@ -422,7 +409,7 @@ export const HOME_CASE = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* Khối 5 — Vexim Trade                                                */
+/* Khối 5: Vexim Trade                                                */
 /* ------------------------------------------------------------------ */
 
 export const HOME_TRADE = {
@@ -463,7 +450,7 @@ export const HOME_TRADE = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* Khối 6 — Năng lực & kinh nghiệm                                     */
+/* Khối 6: Năng lực & kinh nghiệm                                     */
 /* ------------------------------------------------------------------ */
 
 export const HOME_CAPABILITY = {
@@ -548,7 +535,7 @@ export const HOME_CAPABILITY = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* Khối 7 — Kiến thức                                                  */
+/* Khối 7: Kiến thức                                                  */
 /* ------------------------------------------------------------------ */
 
 /*
@@ -556,7 +543,7 @@ export const HOME_CAPABILITY = {
  *
  * Lý do: danh sách bài trên blog lấy từ CMS (Supabase); `lib/blog-data.tsx` chỉ
  * là dữ liệu mẫu cho trình soạn thảo và không được render ở `/blog/[slug]`.
- * Trước đây trang chủ liệt kê ba slug mẫu, tức là ba liên kết dẫn tới 404 —
+ * Trước đây trang chủ liệt kê ba slug mẫu, tức là ba liên kết dẫn tới 404:
  * vừa sai về nội dung, vừa là liên kết gãy. Chuyên mục là route thật, luôn
  * tồn tại, và đúng ngữ cảnh "kiến thức xuất khẩu" của khối này.
  */
@@ -618,7 +605,7 @@ export const HOME_KNOWLEDGE = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* Khối 8 — Liên hệ                                                    */
+/* Khối 8: Liên hệ                                                    */
 /* ------------------------------------------------------------------ */
 
 export const HOME_CONTACT = {
@@ -633,7 +620,7 @@ export const HOME_CONTACT = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* Footer — chỉ những đích chính, không trộn dịch vụ của nhiều thị trường */
+/* Footer: chỉ những đích chính, không trộn dịch vụ của nhiều thị trường */
 /* ------------------------------------------------------------------ */
 
 export const HOME_FOOTER_LINKS: Record<
