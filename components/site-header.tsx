@@ -93,50 +93,52 @@ export function SiteHeader({
         {text.nav.skip}
       </a>
 
-      {/* Dải tiện ích: một đường kẻ mảnh, không nền màu. */}
-      <div data-home-utility={locale ? "" : undefined} className="border-b border-rule bg-white">
-        <div className="ds-container flex h-9 items-center justify-between gap-4 text-[13px] text-ink-faint">
-          <span className="hidden truncate md:block">{text.top}</span>
-          <div className="flex items-center gap-4">
-            <a className="hover:text-ink" href={VEXIM_PHONE_TEL_URL}>
-              <span className="hidden sm:inline">Hotline/Zalo: </span>
-              <b className="font-medium text-ink">{VEXIM_PHONE_DISPLAY}</b>
-            </a>
-            <a
-              className="hidden items-center gap-1 hover:text-ink sm:inline-flex"
-              href="https://veximtrade.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {text.platform} <span aria-hidden="true">↗</span>
-            </a>
-            {locale && page && (
-              <nav
-                aria-label={text.language}
-                className="flex items-center gap-2 border-l border-rule pl-4"
-                data-language-switcher
+      {/* Dải tiện ích được giữ nguyên trên các trang nội dung; trang chủ dùng một hàng điều hướng gọn. */}
+      {!(locale && page === "home") && (
+        <div data-home-utility={locale ? "" : undefined} className="border-b border-rule bg-white">
+          <div className="ds-container flex h-9 items-center justify-between gap-4 text-[13px] text-ink-faint">
+            <span className="hidden truncate md:block">{text.top}</span>
+            <div className="flex items-center gap-4">
+              <a className="hover:text-ink" href={VEXIM_PHONE_TEL_URL}>
+                <span className="hidden sm:inline">Hotline/Zalo: </span>
+                <b className="font-medium text-ink">{VEXIM_PHONE_DISPLAY}</b>
+              </a>
+              <a
+                className="hidden items-center gap-1 hover:text-ink sm:inline-flex"
+                href="https://veximtrade.com"
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                {(["vi", "en"] as const).map((lang) => (
-                  <a
-                    key={lang}
-                    href={`${LOCALIZED_PATHS[page][lang]}?lang=${lang}`}
-                    lang={lang}
-                    aria-label={lang === "vi" ? "Tiếng Việt" : "English"}
-                    aria-current={locale === lang ? "page" : undefined}
-                    className={
-                      locale === lang
-                        ? "font-semibold text-ink"
-                        : "text-ink-faint hover:text-ink"
-                    }
-                  >
-                    {lang.toUpperCase()}
-                  </a>
-                ))}
-              </nav>
-            )}
+                {text.platform} <span aria-hidden="true">↗</span>
+              </a>
+              {locale && page && (
+                <nav
+                  aria-label={text.language}
+                  className="flex items-center gap-2 border-l border-rule pl-4"
+                  data-language-switcher
+                >
+                  {(["vi", "en"] as const).map((lang) => (
+                    <a
+                      key={lang}
+                      href={`${LOCALIZED_PATHS[page][lang]}?lang=${lang}`}
+                      lang={lang}
+                      aria-label={lang === "vi" ? "Tiếng Việt" : "English"}
+                      aria-current={locale === lang ? "page" : undefined}
+                      className={
+                        locale === lang
+                          ? "font-semibold text-ink"
+                          : "text-ink-faint hover:text-ink"
+                      }
+                    >
+                      {lang.toUpperCase()}
+                    </a>
+                  ))}
+                </nav>
+              )}
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       <header ref={header} data-home-header={locale ? "" : undefined} className="border-b border-rule bg-white">
         <div className="ds-container flex h-16 items-center justify-between gap-6 md:h-[76px]">
@@ -236,6 +238,31 @@ export function SiteHeader({
             <a className="text-[15px] text-ink hover:text-brand" href="/blog">
               {text.nav.news}
             </a>
+            {locale && page === "home" && (
+              <div
+                aria-label={text.language}
+                className="flex h-11 items-center gap-2 border-l border-rule pl-5 text-[13px]"
+                data-language-switcher
+                data-home-language-switcher
+              >
+                {(["vi", "en"] as const).map((lang) => (
+                  <a
+                    key={lang}
+                    href={`${LOCALIZED_PATHS[page][lang]}?lang=${lang}`}
+                    lang={lang}
+                    aria-label={lang === "vi" ? "Tiếng Việt" : "English"}
+                    aria-current={locale === lang ? "page" : undefined}
+                    className={
+                      locale === lang
+                        ? "font-semibold text-ink"
+                        : "text-ink-faint hover:text-ink"
+                    }
+                  >
+                    {lang.toUpperCase()}
+                  </a>
+                ))}
+              </div>
+            )}
           </nav>
 
           <div className="flex items-center gap-2">
@@ -365,6 +392,27 @@ export function SiteHeader({
                   {text.nav.loginClient}
                 </a>
               </li>
+              {locale && page === "home" && (
+                <li>
+                  <div className="flex items-center justify-between py-3 text-sm" aria-label={text.language} data-language-switcher>
+                    <span className="text-ink-faint">{text.language}</span>
+                    <div className="flex items-center gap-4">
+                      {(["vi", "en"] as const).map((lang) => (
+                        <a
+                          key={lang}
+                          href={`${LOCALIZED_PATHS[page][lang]}?lang=${lang}`}
+                          lang={lang}
+                          aria-label={lang === "vi" ? "Tiếng Việt" : "English"}
+                          aria-current={locale === lang ? "page" : undefined}
+                          className={locale === lang ? "font-semibold text-ink" : "text-ink-faint"}
+                        >
+                          {lang.toUpperCase()}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </li>
+              )}
             </ul>
             <a
               className="ds-btn ds-btn--primary mt-4 w-full"
