@@ -421,14 +421,6 @@ export const HOME_TRADE = {
       label: "Đăng ký nhà cung cấp",
       href: "https://veximtrade.com/supplier/register",
     },
-    image: {
-      src: "/home/export/veximtrade-marketplace.webp",
-      width: 760,
-      height: 312,
-      alt: "Trang chủ Vexim Trade",
-      href: "https://www.veximtrade.com/",
-    },
-    caption: "Trang chủ Vexim Trade, ảnh chụp từ website thật.",
   },
   en: {
     title: "A sales channel once a product can enter the market",
@@ -438,14 +430,6 @@ export const HOME_TRADE = {
       label: "Supplier registration",
       href: "https://veximtrade.com/supplier/register",
     },
-    image: {
-      src: "/home/export/veximtrade-marketplace.webp",
-      width: 760,
-      height: 312,
-      alt: "The Vexim Trade homepage",
-      href: "https://www.veximtrade.com/",
-    },
-    caption: "The Vexim Trade homepage, captured from the live site.",
   },
 } as const;
 
@@ -539,68 +523,19 @@ export const HOME_CAPABILITY = {
 /* ------------------------------------------------------------------ */
 
 /*
- * Khối kiến thức dẫn tới CHUYÊN MỤC THẬT của blog, không tới slug bài viết.
- *
- * Lý do: danh sách bài trên blog lấy từ CMS (Supabase); `lib/blog-data.tsx` chỉ
- * là dữ liệu mẫu cho trình soạn thảo và không được render ở `/blog/[slug]`.
- * Trước đây trang chủ liệt kê ba slug mẫu, tức là ba liên kết dẫn tới 404:
- * vừa sai về nội dung, vừa là liên kết gãy. Chuyên mục là route thật, luôn
- * tồn tại, và đúng ngữ cảnh "kiến thức xuất khẩu" của khối này.
+ * Card bài viết lấy trực tiếp từ các bài đã xuất bản trong Supabase.
+ * Đây chỉ là tiêu đề và mô tả mặc định cho khối; danh sách bài không dùng dữ liệu mẫu.
  */
 export const HOME_KNOWLEDGE = {
   vi: {
     title: "Tài liệu và ghi chú về tuân thủ xuất khẩu",
-    lead: "Những thay đổi về quy định và cách chuẩn bị hồ sơ theo từng thị trường. Bài viết nằm trong các chuyên mục dưới đây.",
+    lead: "Những thay đổi về quy định và cách chuẩn bị hồ sơ theo từng thị trường.",
     all: { label: "Xem blog", href: "/blog" },
-    topics: [
-      {
-        name: "FDA (Mỹ)",
-        note: "Đăng ký cơ sở, gia hạn, US Agent, nhãn và prior notice.",
-        href: "/blog/category/FDA",
-      },
-      {
-        name: "GACC (Trung Quốc)",
-        note: "Mã doanh nghiệp xuất khẩu theo yêu cầu của Hải quan Trung Quốc.",
-        href: "/blog/category/GACC",
-      },
-      {
-        name: "MFDS (Hàn Quốc)",
-        note: "Chứng nhận thực phẩm, mỹ phẩm và thiết bị y tế.",
-        href: "/blog/category/MFDS",
-      },
-      {
-        name: "Kiến thức pháp lý",
-        note: "Quy định, hiệp định và yêu cầu tuân thủ trong xuất nhập khẩu.",
-        href: "/blog/category/Kiến thức pháp lý",
-      },
-    ],
   },
   en: {
     title: "Notes on export compliance",
-    lead: "Regulatory changes and how filings are prepared market by market. Articles sit in the categories below.",
+    lead: "Regulatory changes and how filings are prepared market by market.",
     all: { label: "Read the blog", href: "/blog" },
-    topics: [
-      {
-        name: "FDA (United States)",
-        note: "Facility registration, renewal, US Agent, labelling and prior notice.",
-        href: "/blog/category/FDA",
-      },
-      {
-        name: "GACC (China)",
-        note: "Exporter codes required by China Customs.",
-        href: "/blog/category/GACC",
-      },
-      {
-        name: "MFDS (South Korea)",
-        note: "Certification for food, cosmetics and medical devices.",
-        href: "/blog/category/MFDS",
-      },
-      {
-        name: "Legal knowledge",
-        note: "Regulations, trade agreements and compliance requirements.",
-        href: "/blog/category/Kiến thức pháp lý",
-      },
-    ],
   },
 } as const;
 

@@ -17,6 +17,8 @@ import { ADDRESS, OPENING_HOURS_LABELS, PUBLIC_EMAIL } from "@/lib/business-prof
 import { VEXIM_PHONE_DISPLAY, VEXIM_PHONE_TEL_URL } from "@/lib/contact-info"
 import { ConsultationLink, ConsultationForm } from "./consultation-form"
 import { HOME_CLIENT_MESSAGES } from "@/lib/home-client-i18n"
+import { getHomepageArticles } from "@/lib/homepage-articles"
+import { VeximTradeFlowDiagram } from "@/components/home/vexim-trade-flow-diagram"
 
 /**
  * Nội dung trang chủ, mỗi khối một bố cục riêng.
@@ -277,22 +279,7 @@ export function HomeTrade({ locale }: Props) {
             </a>
           </div>
         </div>
-        <figure>
-          <a href={t.image.href} target="_blank" rel="noopener noreferrer">
-            <img
-              src={t.image.src}
-              alt={t.image.alt}
-              width={t.image.width}
-              height={t.image.height}
-              className="h-auto w-full"
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
-          <figcaption className="mt-2 text-[13px] text-[color:var(--ds-on-navy-muted)]">
-            {t.caption}
-          </figcaption>
-        </figure>
+        <VeximTradeFlowDiagram locale={locale} />
       </div>
     </section>
   )
@@ -364,8 +351,9 @@ export function HomeCapability({ locale }: Props) {
 /* 7. Kiến thức: danh sách bài, không khung card                      */
 /* ------------------------------------------------------------------ */
 
-export function HomeKnowledge({ locale }: Props) {
+export async function HomeKnowledge({ locale }: Props) {
   const t = HOME_KNOWLEDGE[locale]
+  const articles = await getHomepageArticles()
   return (
     <section id="insights" className="ds-section border-b border-rule">
       <div className="ds-container grid gap-8 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)] lg:gap-16">
@@ -384,15 +372,13 @@ export function HomeKnowledge({ locale }: Props) {
           </Link>
         </div>
         <ul className="divide-y divide-rule border-y border-rule">
-          {t.topics.map((topic) => (
-            <li key={topic.href}>
-              <Link className="group grid gap-1 py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:gap-6" href={topic.href}>
+          {articles.map((article) => (
+            <li key={article.id}>
+              <Link className="group grid gap-1 py-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:gap-6" href={`/blog/${article.slug}`}>
                 <h3 className="text-[17px] font-medium leading-snug text-ink group-hover:text-brand">
-                  {topic.name}
+                  {article.title}
                 </h3>
-                <p className="text-[14px] leading-relaxed text-ink-faint">
-                  {topic.note}
-                </p>
+                {article.excerpt && <p className="text-[14px] leading-relaxed text-ink-faint">{article.excerpt}</p>}
               </Link>
             </li>
           ))}
