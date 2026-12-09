@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation"
 import {
   LayoutDashboard,
   FileText,
+  FilePenLine,
   PlusCircle,
   Settings,
   Globe,
@@ -95,6 +96,11 @@ export function AdminSidebar({ adminUser }: AdminSidebarProps) {
       title: "Kho Tri Thức AI",
       href: "/admin/knowledge-base",
       icon: Brain,
+    },
+    {
+      title: "Chỉnh sửa homepage",
+      href: "/admin/homepage",
+      icon: FilePenLine,
     },
     {
       title: "Tất cả bài viết",
