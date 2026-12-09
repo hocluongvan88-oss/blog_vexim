@@ -15,6 +15,7 @@
  */
 @import "tailwindcss" source(none);
 @import "./design-system.css";
+@import "../components/home/editorial-home.css";
 /* Chỉ đúng những tệp mà 4 trang landing thật sự render (đã dò theo cây import):
    components/home/*, site-header và hộp thoại tư vấn + 3 component UI của nó.
    Khai báo cả thư mục `components/ui` sẽ kéo CSS của toàn bộ 57 component

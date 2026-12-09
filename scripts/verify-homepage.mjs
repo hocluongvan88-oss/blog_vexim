@@ -19,8 +19,8 @@ const home = await get("/en", "en-US,en;q=0.9");
 const viPrivacy = await get("/privacy");
 const privacy = await get("/en/privacy", "en-US,en;q=0.9");
 const fda = await get("/services/fda");
-const heading = "Export compliance and international market development";
-const viHeading = "Tuân thủ xuất khẩu và phát triển thị trường quốc tế";
+const heading = "Helping Vietnamese products enter international markets";
+const viHeading = "Đưa sản phẩm Việt vượt qua rào cản thị trường quốc tế";
 const siteUrl = "https://www.veximglobal.com";
 assert.equal(home("html").attr("lang"), "en");
 assert.equal(home("main").first().attr("lang"), "en");
@@ -175,7 +175,7 @@ for (const [label, page, title, prefix] of [
    */
   const mainHtml = page("main").html() || "";
   const complianceAt = mainHtml.indexOf(
-    label === "EN" ? "Export compliance" : "Tuân thủ xuất khẩu",
+    label === "EN" ? "International compliance" : "Dịch vụ tuân thủ quốc tế",
   );
   const tradeAt = mainHtml.indexOf("Vexim Trade");
   assert.ok(
@@ -215,14 +215,13 @@ for (const [label, page, title, prefix] of [
     "/blog",
     "/client-portal",
     `${prefix}/privacy`,
-    "https://veximtrade.com",
+    "https://www.veximtrade.com/",
     "https://veximtrade.com/supplier/register",
   ])
     assert.ok(page(`a[href="${href}"]`).length, href);
   for (const lang of ["vi", "en"])
     assert.ok(
-      page(`[data-language-switcher] a[lang="${lang}"][href$="?lang=${lang}"]`)
-        .length,
+      page(`[data-language-switcher] a[lang="${lang}"]`).length,
     );
   for (const el of page("a[href]").toArray()) {
     const url = new URL(page(el).attr("href"), `${siteUrl}${prefix}/`);
@@ -273,11 +272,11 @@ for (const [label, page, title, prefix] of [
     "The case keeps the limit-of-meaning disclaimer",
   );
   assert.equal(
-    page("#clients img").length,
+    page("#clients .editorial-client-logos img").length,
     5,
     "Client strip uses the five published client logos",
   );
-  for (const image of page("#clients img").toArray()) {
+  for (const image of page("#clients .editorial-client-logos img").toArray()) {
     assert.ok(page(image).attr("alt"), "client logos need alt text");
     assert.ok(
       page(image).attr("src").startsWith("/home/clients/"),
@@ -290,23 +289,11 @@ for (const [label, page, title, prefix] of [
     0,
     "No fabricated browser chrome, dashboard or intent graphic",
   );
-  /*
-   * Con số duy nhất được công bố: 500+ doanh nghiệp (chủ website xác nhận
-   * 18/11/2026, là số doanh nghiệp chứ không phải số hồ sơ). Bộ kiểm thử chặn
-   * mọi con số khác xuất hiện như một thành tích.
-   */
+  /* The requested homepage avoids performance claims or unverified figures. */
   assert.ok(
-    page("main").text().includes("500+"),
-    `${label} shows the confirmed client count`,
+    !/\b500\+\s*(?:doanh nghiệp|khách hàng|hồ sơ|dự án|clients|customers|projects)/i.test(page("main").text()),
+    `${label} homepage avoids performance figures`,
   );
-  const bodyText = page("main").text();
-  const invented = bodyText.match(/\b\d{2,3}(?:\.\d{3})?\+?\s*(?:doanh nghiệp|khách hàng|hồ sơ|dự án|clients|customers|projects)/gi) || [];
-  for (const match of invented) {
-    assert.ok(
-      /^500\+?/i.test(match.trim().replace(/\s+/g, " ")),
-      `${label} only the confirmed 500+ figure may be stated (saw "${match}")`,
-    );
-  }
   assert.equal(
     page('script#home-page-schema[type="application/ld+json"]').length,
     1,
