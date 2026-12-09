@@ -239,15 +239,15 @@ for (const [label, page, title, prefix] of [
    * không mockup thiết bị, không ảnh stock đóng vai nhà máy của khách.
    */
   const tradeImage = page(
-    '#trade img[src="/home/export/veximtrade-marketplace.webp"]',
+    '#trade img[src="/home/buyer-meeting-800.webp"]',
   );
   assert.equal(tradeImage.length, 1);
   assert.ok(tradeImage.attr("alt"));
-  assert.equal(tradeImage.attr("width"), "760");
-  assert.equal(tradeImage.attr("height"), "312");
+  assert.equal(tradeImage.attr("width"), "800");
+  assert.equal(tradeImage.attr("height"), "436");
   assert.ok(
     page('#trade a[href="https://www.veximtrade.com/"]').length,
-    "The genuine marketplace capture links to its source",
+    "Vexim Trade card links to the live platform",
   );
   assert.ok(
     readFileSync("public/home/export/veximtrade-marketplace.webp").length <

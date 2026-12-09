@@ -4,6 +4,8 @@ const nextConfig = {
   // streams dynamic metadata into <body> for ordinary browsers, so Lighthouse
   // (and some parsers) miss the description/canonical. Keep metadata in <head>.
   htmlLimitedBots: /.*/,
+  // Allow the sandbox preview hostname to request dev assets cross-origin.
+  allowedDevOrigins: ["*.e2b.app"],
   typescript: {
     ignoreBuildErrors: true,
   },

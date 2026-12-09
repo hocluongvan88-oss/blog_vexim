@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { BarChart3, Check, ChevronDown, Headphones, ShieldCheck, Users } from "lucide-react"
 import {
   HOME_CASE,
   HOME_CLIENT_LOGOS,
@@ -35,6 +36,8 @@ const copy = {
       ["Về chúng tôi", "/gioi-thieu"],
     ],
     contact: "Liên hệ tư vấn",
+    heroEyebrow: "Giải pháp xuất khẩu toàn diện",
+    serviceEyebrow: "Dịch vụ của Vexim Global",
     heroTitle: "Đưa sản phẩm Việt vượt qua rào cản thị trường quốc tế",
     heroDescription:
       "Đồng hành cùng doanh nghiệp trong tuân thủ pháp lý, xây dựng hiện diện quốc tế và kết nối nhà mua toàn cầu.",
@@ -43,23 +46,23 @@ const copy = {
     heroAlt: "Tàu container và hoạt động giao thương tại cảng biển quốc tế",
     strengths: [
       "Chuyên gia và mạng lưới đối tác quốc tế",
-      "Quy trình làm việc rõ ràng",
-      "Giải pháp phù hợp với từng doanh nghiệp",
-      "Đồng hành dài hạn",
+      "Quy trình rõ ràng, minh bạch từng bước",
+      "Giải pháp thực tiễn phù hợp từng doanh nghiệp",
+      "Đồng hành dài hạn trên hành trình xuất khẩu",
     ],
     serviceTitle: "Ba giải pháp, một mục tiêu",
     serviceIntro:
-      "Từ hồ sơ tuân thủ đến hiện diện số và kết nối giao thương, mỗi giải pháp được xây dựng quanh kế hoạch xuất khẩu của doanh nghiệp.",
+      "Từ hồ sơ tuân thủ đến hiện diện số và kết nối giao thương, mỗi giải pháp đồng hành cùng doanh nghiệp trên hành trình xuất khẩu.",
     serviceCards: [
       {
         id: "compliance",
         name: "Dịch vụ tuân thủ quốc tế",
         description:
-          "Chuẩn bị và rà soát hồ sơ theo yêu cầu của thị trường nhập khẩu, với phạm vi công việc rõ ràng ngay từ đầu.",
-        image: "/home/export-documentation-800.webp",
-        alt: "Hồ sơ xuất khẩu được rà soát cùng thông tin thị trường quốc tế",
+          "Hỗ trợ doanh nghiệp đáp ứng yêu cầu pháp lý khi xuất khẩu thực phẩm và mỹ phẩm vào các thị trường mục tiêu.",
+        image: "/home/factory-floor-800.webp",
+        alt: "Nhân viên đang kiểm tra sản phẩm tại cơ sở chế biến thực phẩm",
         items: ["Đăng ký FDA, GACC", "US Agent & Responsible Person", "FSVP, MoCRA và tư vấn tuân thủ"],
-        link: "Tìm hiểu dịch vụ tuân thủ",
+        link: "Tìm hiểu chi tiết",
         href: "/services/fda",
         featured: true,
       },
@@ -67,11 +70,11 @@ const copy = {
         id: "website",
         name: "Thiết kế website & SEO xuất khẩu",
         description:
-          "Xây dựng thông tin doanh nghiệp rõ ràng, dễ kiểm chứng và phù hợp với cách nhà mua tìm kiếm nhà cung cấp.",
-        image: "/home/buyer-meeting-800.webp",
-        alt: "Cuộc trao đổi giữa nhà cung cấp và nhà mua quốc tế",
-        items: ["Website dành cho doanh nghiệp xuất khẩu", "SEO theo thị trường mục tiêu", "Tối ưu nội dung và khả năng tiếp cận nhà mua"],
-        link: "Trao đổi về website & SEO",
+          "Xây dựng hiện diện chuyên nghiệp và tăng khả năng tiếp cận nhà mua quốc tế.",
+        image: "/home/export/veximtrade-marketplace.webp",
+        alt: "Giao diện nền tảng giao thương quốc tế Vexim Trade",
+        items: ["Website chuẩn thương mại quốc tế", "SEO theo thị trường mục tiêu", "Nội dung sản phẩm và hình ảnh chuyên nghiệp"],
+        link: "Xem giải pháp",
         href: "#contact",
         featured: false,
       },
@@ -79,24 +82,25 @@ const copy = {
         id: "trade",
         name: "Vexim Trade",
         description:
-          "Giới thiệu sản phẩm Việt đến nhà mua quốc tế và hỗ trợ doanh nghiệp quản lý đầu mối giao thương.",
-        image: "/home/export/veximtrade-marketplace.webp",
-        alt: "Giao diện website Vexim Trade dành cho nhà mua và nhà cung cấp",
+          "Nền tảng kết nối nhà cung cấp Việt Nam với nhà mua quốc tế.",
+        image: "/home/buyer-meeting-800.webp",
+        alt: "Nhà cung cấp Việt Nam gặp gỡ nhà mua quốc tế tại một không gian trưng bày sản phẩm",
         items: ["Giới thiệu sản phẩm đến nhà mua quốc tế", "Tiếp nhận và quản lý RFQ", "Hỗ trợ kết nối giao thương"],
-        link: "Tìm hiểu Vexim Trade",
+        link: "Khám phá ngay",
         href: "/services/export-sales",
         featured: false,
       },
     ],
     expertiseTitle: "Hiểu thị trường quốc tế, đồng hành từ thực tiễn",
     expertiseLead:
-      "Mỗi thị trường có bộ yêu cầu riêng. Vexim cùng doanh nghiệp làm rõ sản phẩm, rà soát hồ sơ hiện có và xác định từng đầu việc trước khi triển khai.",
+      "Am hiểu yêu cầu của từng thị trường và thực tế vận hành của doanh nghiệp Việt Nam, Vexim cùng khách hàng làm rõ sản phẩm, rà soát hồ sơ và thống nhất từng đầu việc trước khi triển khai.",
     expertiseSteps: [
       ["Xác định thị trường và sản phẩm", "Làm rõ đích đến, mặt hàng và kế hoạch xuất hàng để xác định yêu cầu phù hợp."],
       ["Rà soát hiện trạng hồ sơ", "Đối chiếu thông tin doanh nghiệp, cơ sở sản xuất và nhãn với yêu cầu liên quan."],
       ["Chuẩn bị và theo dõi", "Thống nhất phần việc của mỗi bên, theo dõi bổ sung và bàn giao thông tin cần thiết."],
     ],
-    expertiseImage: "Đội ngũ tại cơ sở sản xuất đang kiểm tra sản phẩm trong quy trình chế biến",
+    expertiseImage: "Ảnh minh họa cành cà phê chín, đại diện cho nông sản Việt Nam hướng tới thị trường quốc tế",
+    expertiseBenefits: ["Am hiểu yêu cầu theo thị trường", "Rõ phạm vi và quy trình", "Giải pháp theo đặc thù sản phẩm", "Theo sát đến bước bàn giao"],
     clientsTitle: "Khách hàng và dự án thực tế",
     clientsIntro: "Tư liệu khách hàng và hồ sơ dự án đã được công bố trên các trang dịch vụ của Vexim.",
     caseTitle: "Một trường hợp đã hoàn tất: Libra Việt Nam",
@@ -121,6 +125,8 @@ const copy = {
       ["About us", "/gioi-thieu"],
     ],
     contact: "Talk to an adviser",
+    heroEyebrow: "A complete export solution",
+    serviceEyebrow: "Vexim Global services",
     heroTitle: "Helping Vietnamese products enter international markets",
     heroDescription:
       "We work alongside businesses on regulatory compliance, international visibility and connections with global buyers.",
@@ -128,24 +134,24 @@ const copy = {
     services: "Explore services",
     heroAlt: "Container vessel and international trade activity at a seaport",
     strengths: [
-      "Specialists and international partner network",
-      "A clear working process",
-      "Solutions shaped around each business",
-      "Long-term support",
+      "International experts and partner network",
+      "A clear, transparent process",
+      "Practical solutions for each business",
+      "Long-term support for the export journey",
     ],
     serviceTitle: "Three solutions, one goal",
     serviceIntro:
-      "From compliance documentation to digital presence and trade connections, each solution supports the business's export plan.",
+      "From compliance documentation to digital presence and trade connections, each solution supports businesses throughout their export journey.",
     serviceCards: [
       {
         id: "compliance",
         name: "International compliance",
         description:
-          "Prepare and review documentation against importing-market requirements, with a clear scope of work from the start.",
-        image: "/home/export-documentation-800.webp",
-        alt: "Export documents reviewed alongside international market information",
+          "Support for businesses navigating the legal requirements for exporting food and cosmetics to target markets.",
+        image: "/home/factory-floor-800.webp",
+        alt: "A team member checking products at a food processing facility",
         items: ["FDA and GACC registration", "US Agent & Responsible Person", "FSVP, MoCRA and compliance advice"],
-        link: "Explore compliance services",
+        link: "Learn more",
         href: "/services/fda",
         featured: true,
       },
@@ -153,11 +159,11 @@ const copy = {
         id: "website",
         name: "Export website & SEO",
         description:
-          "Present clear, verifiable business information aligned with how international buyers search for suppliers.",
-        image: "/home/buyer-meeting-800.webp",
-        alt: "A discussion between an international buyer and supplier",
-        items: ["Websites for exporters", "SEO for target markets", "Content and buyer reach optimisation"],
-        link: "Discuss website & SEO",
+          "Build a professional presence and improve visibility with international buyers.",
+        image: "/home/export/veximtrade-marketplace.webp",
+        alt: "Vexim Trade international trade platform interface",
+        items: ["Export-ready websites", "SEO for target markets", "Product content and professional imagery"],
+        link: "Explore solutions",
         href: "#contact",
         featured: false,
       },
@@ -165,24 +171,25 @@ const copy = {
         id: "trade",
         name: "Vexim Trade",
         description:
-          "Introduce Vietnamese products to international buyers and help businesses manage trade enquiries.",
-        image: "/home/export/veximtrade-marketplace.webp",
-        alt: "Vexim Trade website for buyers and suppliers",
+          "A platform connecting Vietnamese suppliers with international buyers.",
+        image: "/home/buyer-meeting-800.webp",
+        alt: "A Vietnamese supplier meeting an international buyer in a product showroom",
         items: ["Introduce products to international buyers", "Receive and manage RFQs", "Support trade connections"],
-        link: "Explore Vexim Trade",
+        link: "Discover Vexim Trade",
         href: "/services/export-sales",
         featured: false,
       },
     ],
     expertiseTitle: "International market insight, grounded in practice",
     expertiseLead:
-      "Every market has its own requirements. We clarify the product, review existing documents and map the work with each business before implementation.",
+      "With an understanding of market requirements and how Vietnamese businesses operate, we clarify the product, review documentation and agree on each step before work begins.",
     expertiseSteps: [
       ["Define the market and product", "Clarify the destination, product and export plan to identify the relevant requirements."],
       ["Review current documentation", "Check business and facility information and labelling against relevant requirements."],
       ["Prepare and follow through", "Agree each party's responsibilities, monitor follow-up and hand over the necessary details."],
     ],
-    expertiseImage: "A production team checking products during a processing operation",
+    expertiseImage: "Illustrative image of ripe coffee cherries, representing Vietnamese agricultural products for export",
+    expertiseBenefits: ["Market-specific requirements", "A clear scope and process", "Solutions tailored to the product", "Support through handover"],
     clientsTitle: "Clients and project work",
     clientsIntro: "Client materials and project records already published on Vexim service pages.",
     caseTitle: "A completed case: Libra Vietnam",
@@ -223,19 +230,41 @@ export function EditorialHome({ locale, articles }: { locale: HomeLocale; articl
       <header className="editorial-header">
         <div className="editorial-header-inner">
           <Link className="editorial-logo" href={base || "/"} aria-label="Vexim Global">
-            <img src="/brand/logo-320.webp" alt="Vexim Global" width="320" height="205" />
+            <img src="/icon-512.png" alt="" width="40" height="40" />
+            <span><strong>Vexim</strong><small>Global</small></span>
           </Link>
           <nav className="editorial-nav" aria-label={locale === "vi" ? "Điều hướng chính" : "Main navigation"}>
-            {t.nav.map(([label, href], index) => (
-              <a className={index === 1 ? "is-priority" : undefined} href={href} key={label}>{label}</a>
+            {t.nav.map(([label, href], index) => index === 1 ? (
+              <details className="editorial-compliance-menu" key={label}>
+                <summary className="is-priority">{label}<ChevronDown aria-hidden="true" size={14} /></summary>
+                <div className="editorial-compliance-links">
+                  {(locale === "vi" ? [
+                    ["Đăng ký FDA & US Agent", "/services/fda"],
+                    ["Mã GACC Trung Quốc", "/services/gacc"],
+                    ["FSVP", "/services/fsvp"],
+                    ["MoCRA cho mỹ phẩm", "/services/cosmetics/mocra-registration"],
+                  ] : [
+                    ["FDA registration & US Agent", "/services/fda"],
+                    ["GACC registration — China", "/services/gacc"],
+                    ["FSVP", "/services/fsvp"],
+                    ["MoCRA for cosmetics", "/services/cosmetics/mocra-registration"],
+                  ]).map(([item, itemHref]) => <a href={itemHref} key={itemHref}>{item}</a>)}
+                </div>
+              </details>
+            ) : (
+              <a href={href} key={label}>{label}</a>
             ))}
           </nav>
           <div className="editorial-header-actions">
-            <nav className="editorial-language" data-language-switcher aria-label={locale === "vi" ? "Ngôn ngữ" : "Language"}>
-              <a href="/" lang="vi" aria-current={locale === "vi" ? "page" : undefined}>VI</a>
-              <span aria-hidden="true">/</span>
-              <a href="/en" lang="en" aria-current={locale === "en" ? "page" : undefined}>EN</a>
-            </nav>
+            <details className="editorial-language" data-language-switcher>
+              <summary aria-label={locale === "vi" ? "Chọn ngôn ngữ" : "Choose language"}>
+                <span>{locale.toUpperCase()}</span><ChevronDown aria-hidden="true" size={13} />
+              </summary>
+              <div>
+                <a href="/" lang="vi" aria-current={locale === "vi" ? "page" : undefined}>Tiếng Việt</a>
+                <a href="/en" lang="en" aria-current={locale === "en" ? "page" : undefined}>English</a>
+              </div>
+            </details>
             <a className="editorial-header-cta" href="#contact">{t.contact}</a>
           </div>
           <details className="editorial-mobile-menu">
@@ -253,6 +282,7 @@ export function EditorialHome({ locale, articles }: { locale: HomeLocale; articl
         <section className="editorial-hero">
           <div className="editorial-container editorial-hero-grid">
             <div className="editorial-hero-copy">
+              <p className="editorial-eyebrow">{t.heroEyebrow}</p>
               <h1>{t.heroTitle}</h1>
               <p>{t.heroDescription}</p>
               <div className="editorial-actions">
@@ -262,11 +292,10 @@ export function EditorialHome({ locale, articles }: { locale: HomeLocale; articl
             </div>
             <figure className="editorial-hero-image">
               <img
-                src="/home/port-logistics-800.webp"
-                srcSet="/home/port-logistics-480.webp 480w, /home/port-logistics-800.webp 800w, /home/port-logistics.webp 1200w"
+                src="/home/hero-seaport-clean.jpg"
                 sizes="(max-width: 760px) 100vw, 58vw"
-                width="1200"
-                height="655"
+                width="1264"
+                height="848"
                 alt={t.heroAlt}
                 fetchPriority="high"
                 decoding="async"
@@ -277,7 +306,10 @@ export function EditorialHome({ locale, articles }: { locale: HomeLocale; articl
 
         <section className="editorial-strengths" aria-label={locale === "vi" ? "Năng lực Vexim" : "How we work"}>
           <div className="editorial-container editorial-strength-list">
-            {t.strengths.map((item) => <p key={item}>{item}</p>)}
+            {t.strengths.map((item, index) => {
+              const Icon = [Users, ShieldCheck, BarChart3, Headphones][index]
+              return <p key={item}><Icon aria-hidden="true" strokeWidth={1.8} /><span>{item}</span></p>
+            })}
           </div>
         </section>
 
@@ -286,7 +318,7 @@ export function EditorialHome({ locale, articles }: { locale: HomeLocale; articl
           <span id="the-gap" />
           <div className="editorial-container">
             <div className="editorial-section-heading">
-              <h2>{t.serviceTitle}</h2>
+              <div className="editorial-section-title"><p className="editorial-eyebrow">{t.serviceEyebrow}</p><h2>{t.serviceTitle}</h2><span aria-hidden="true" /></div>
               <p>{t.serviceIntro}</p>
             </div>
             <div className="editorial-service-grid">
@@ -302,15 +334,15 @@ export function EditorialHome({ locale, articles }: { locale: HomeLocale; articl
                     <img
                       src={service.image}
                       alt={service.alt}
-                      width={service.id === "trade" ? 760 : 800}
-                      height={service.id === "trade" ? 312 : 500}
+                      width={service.image.includes("veximtrade") ? 760 : 800}
+                      height={service.image.includes("veximtrade") ? 312 : 436}
                       loading="lazy"
                       decoding="async"
                     />
                   </a>
                   <h3><a href={service.href}>{service.name}</a></h3>
                   <p className="editorial-service-description">{service.description}</p>
-                  <ul>{service.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                  <ul>{service.items.map((item) => <li key={item}><Check aria-hidden="true" strokeWidth={3} /><span>{item}</span></li>)}</ul>
                   {service.id === "website" ? (
                     <ConsultationLink className="editorial-text-link" service="website">{service.link}<span aria-hidden="true"> →</span></ConsultationLink>
                   ) : (
@@ -330,9 +362,10 @@ export function EditorialHome({ locale, articles }: { locale: HomeLocale; articl
         <section className="editorial-expertise">
           <div className="editorial-container editorial-expertise-grid">
             <figure>
-              <img src="/home/factory-floor-800.webp" alt={t.expertiseImage} loading="lazy" decoding="async" />
+              <img src="/home/export-coffee-harvest.jpg" alt={t.expertiseImage} width="1376" height="768" loading="lazy" decoding="async" />
             </figure>
             <div className="editorial-expertise-copy">
+              <p className="editorial-eyebrow">{locale === "vi" ? "Vì sao chọn Vexim Global" : "Why Vexim Global"}</p>
               <h2>{t.expertiseTitle}</h2>
               <p className="editorial-expertise-lead">{t.expertiseLead}</p>
               <ol>
@@ -341,6 +374,12 @@ export function EditorialHome({ locale, articles }: { locale: HomeLocale; articl
                 ))}
               </ol>
             </div>
+          </div>
+          <div className="editorial-container editorial-expertise-benefits">
+            {t.expertiseBenefits.map((item, index) => {
+              const Icon = [ShieldCheck, Users, BarChart3, Headphones][index]
+              return <p key={item}><Icon aria-hidden="true" strokeWidth={1.8} /><span>{item}</span></p>
+            })}
           </div>
         </section>
 
