@@ -1,10 +1,11 @@
 .vexim-consulo-home {
-  --vc-ink: #1c2539;
-  --vc-dark: #20282d;
-  --vc-copy: #5d666f;
-  --vc-blue: #273d6d;
-  --vc-soft: #f2f2f2;
-  --vc-line: rgb(28 37 57 / 18%);
+  --vc-ink: #1b2b43;
+  --vc-dark: #22354d;
+  --vc-copy: #626d79;
+  --vc-blue: #375575;
+  --vc-accent: #896a3e;
+  --vc-soft: #f5f2eb;
+  --vc-line: rgb(27 43 67 / 15%);
   --vc-max: 1280px;
   color: var(--vc-copy);
   background: #fff;
@@ -51,7 +52,7 @@
 .vc-logo-set img { width: auto; max-width: 125px; height: 42px; object-fit: contain; }
 @keyframes vc-logo-scroll { to { transform: translateX(-50%); } }
 
-.vc-eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--vc-blue); font-size: 12px; font-weight: 650; line-height: 1.45; letter-spacing: .08em; text-transform: uppercase; }
+.vc-eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--vc-accent); font-size: 12px; font-weight: 650; line-height: 1.45; letter-spacing: .08em; text-transform: uppercase; }
 .vc-eyebrow::before { content: ""; width: 25px; height: 1px; background: currentColor; }
 .vc-eyebrow-light { color: #d8e1ed; }
 .vexim-consulo-home h1,.vexim-consulo-home h2 { color: var(--vc-ink); font-weight: 650; letter-spacing: -.045em; text-wrap: balance; }
@@ -59,10 +60,10 @@
 .vexim-consulo-home h2 { font-size: clamp(35px,4vw,53px); line-height: 1.13; }
 
 /* Full-width image hero, following the reference's photographic opening. */
-.vc-hero { position: relative; isolation: isolate; display: grid; min-height: clamp(600px,calc(100svh - 110px),820px); place-items: center; overflow: hidden; padding-block: clamp(72px,10vh,124px); color: #fff; background: #17212c; }
+.vc-hero { position: relative; isolation: isolate; display: grid; min-height: clamp(600px,calc(100svh - 110px),820px); place-items: center; overflow: hidden; padding-block: clamp(72px,10vh,124px); color: #fff; background: #35475a; }
 .vc-hero-image,.vc-hero-shade { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; }
 .vc-hero-image { object-fit: cover; object-position: center 54%; }
-.vc-hero-shade { background: linear-gradient(90deg,rgb(12 20 31 / 52%),rgb(12 20 31 / 63%) 45%,rgb(12 20 31 / 42%)),linear-gradient(0deg,rgb(12 20 31 / 42%),transparent 40%,rgb(12 20 31 / 12%)); }
+.vc-hero-shade { background: linear-gradient(90deg,rgb(20 35 52 / 34%),rgb(20 35 52 / 43%) 45%,rgb(20 35 52 / 28%)),linear-gradient(0deg,rgb(20 35 52 / 28%),transparent 40%,rgb(20 35 52 / 8%)); }
 .vc-hero-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .vc-hero h1 { width: 100%; margin-top: 27px; color: #fff; font-size: clamp(48px,6.2vw,82px); line-height: 1.04; text-shadow: 0 3px 24px rgb(0 0 0 / 20%); }
 .vc-hero .vc-lead { max-width: 68ch; margin-top: 24px !important; color: rgb(255 255 255 / 92%); font-size: clamp(15px,1.5vw,19px); line-height: 1.65; }
@@ -110,38 +111,38 @@
 .vc-service-dots button.is-active { width: 38px; background: var(--vc-blue); }
 
 /* Vexim Trade feature band in the reference's recurring-revenue position */
-.vc-trade { color: #fff; background: var(--vc-ink); }
+.vc-trade { color: var(--vc-ink); background: #f8f6f1; }
 .vc-trade-grid { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: center; gap: clamp(50px,8vw,104px); }
-.vc-trade h2 { width: 100%; margin-top: 17px; color: #fff; }
-.vc-trade-copy { max-width: 56ch; margin-top: 18px !important; color: rgb(255 255 255 / 76%); font-size: 14px; line-height: 1.75; }
+.vc-trade h2 { width: 100%; margin-top: 17px; color: var(--vc-ink); }
+.vc-trade-copy { max-width: 56ch; margin-top: 18px !important; color: var(--vc-copy); font-size: 14px; line-height: 1.75; }
 .vc-trade-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; margin-top: 27px; }
-.vc-button-light { color: var(--vc-ink) !important; background: #fff; }
-.vc-button-light > span { color: #fff; background: var(--vc-blue); }
-.vc-button-light:hover { background: #e9edf3; transform: translateY(-2px); }
-.vc-trade-secondary { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-size: 12px; font-weight: 600; text-decoration: none; }
+.vc-trade .vc-button-light { color: #fff !important; background: var(--vc-ink); }
+.vc-trade .vc-button-light > span { color: #fff; background: var(--vc-accent); }
+.vc-trade .vc-button-light:hover { background: var(--vc-blue); transform: translateY(-2px); }
+.vc-trade-secondary { display: inline-flex; align-items: center; gap: 8px; color: var(--vc-ink); font-size: 12px; font-weight: 600; text-decoration: none; }
 .vc-trade-visual { min-width: 0; margin: 0; padding: 0; }
 .vc-trade-flow { display: grid; grid-template-columns: minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr); align-items: start; gap: 8px; }
 .vc-trade-flow-part { display: contents; }
 .vc-trade-node { position: relative; display: grid; min-width: 0; grid-template-rows: 52px auto auto; align-content: start; padding: 0; }
 .vc-trade-node-visual { position: relative; display: flex; align-items: center; }
-.vc-trade-node-number { position: absolute; top: -14px; left: 0; color: rgb(255 255 255 / 48%); font-size: 10px; font-weight: 700; letter-spacing: .1em; }
-.vc-trade-node-icon { display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid rgb(255 255 255 / 28%); border-radius: 50%; color: #dce8fa; background: var(--vc-ink); }
+.vc-trade-node-number { position: absolute; top: -14px; left: 0; color: #798494; font-size: 10px; font-weight: 700; letter-spacing: .1em; }
+.vc-trade-node-icon { display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid rgb(27 43 67 / 22%); border-radius: 50%; color: var(--vc-blue); background: #fff; }
 .vc-trade-node-icon svg { width: 22px; height: 22px; }
-.vc-trade-node-featured .vc-trade-node-icon { border-color: #8ba8d4; color: #fff; background: #30456a; box-shadow: 0 0 0 5px rgb(137 166 210 / 10%); }
-.vc-trade-node h3 { margin-top: 13px; color: #fff; font-size: 13px; font-weight: 650; line-height: 1.35; }
-.vc-trade-node p { margin-top: 7px !important; color: rgb(255 255 255 / 70%); font-size: 10px; line-height: 1.55; }
-.vc-trade-flow-link { position: relative; display: flex; height: 48px; align-items: center; justify-content: flex-end; margin-top: 2px; color: #a9bdd9; }
-.vc-trade-flow-link > span { position: absolute; right: 5px; left: 0; height: 1px; background: linear-gradient(90deg,rgb(169 189 217 / 20%),rgb(169 189 217 / 75%)); }
-.vc-trade-flow-arrow { z-index: 1; width: 17px; height: 17px; padding-left: 3px; background: var(--vc-ink); }
-.vc-trade-flow-caption { margin-top: 23px; padding-top: 11px; border-top: 1px solid rgb(255 255 255 / 15%); color: rgb(255 255 255 / 62%); font-size: 11px; line-height: 1.5; }
+.vc-trade-node-featured .vc-trade-node-icon { border-color: var(--vc-accent); color: #fff; background: var(--vc-blue); box-shadow: 0 0 0 5px rgb(137 106 62 / 10%); }
+.vc-trade-node h3 { margin-top: 13px; color: var(--vc-ink); font-size: 13px; font-weight: 650; line-height: 1.35; }
+.vc-trade-node p { margin-top: 7px !important; color: var(--vc-copy); font-size: 10px; line-height: 1.55; }
+.vc-trade-flow-link { position: relative; display: flex; height: 48px; align-items: center; justify-content: flex-end; margin-top: 2px; color: var(--vc-accent); }
+.vc-trade-flow-link > span { position: absolute; right: 5px; left: 0; height: 1px; background: linear-gradient(90deg,rgb(137 106 62 / 18%),rgb(137 106 62 / 72%)); }
+.vc-trade-flow-arrow { z-index: 1; width: 17px; height: 17px; padding-left: 3px; background: #f8f6f1; }
+.vc-trade-flow-caption { margin-top: 23px; padding-top: 11px; border-top: 1px solid var(--vc-line); color: #737e8b; font-size: 11px; line-height: 1.5; }
 
 /* Verified proof and process occupy the reference testimonial spread without invented quotes. */
 .vc-proof { background: var(--vc-soft); }
 .vc-proof-grid { display: grid; grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); align-items: center; gap: clamp(45px,7vw,90px); }
-.vc-proof-stat { overflow: hidden; border-radius: 8px; color: #fff; background: var(--vc-ink); }
-.vc-proof-stat > .vc-eyebrow { padding: 26px 28px 0; }
-.vc-proof-stat > strong { display: block; padding: 9px 28px 0; color: #fff; font-size: clamp(62px,7vw,88px); font-weight: 650; line-height: 1; letter-spacing: -.06em; }
-.vc-proof-stat > p:not(.vc-eyebrow) { max-width: 30ch; padding: 10px 28px 22px; color: #e4ebf4; font-size: 13px; line-height: 1.55; }
+.vc-proof-stat { overflow: hidden; border: 1px solid rgb(27 43 67 / 8%); border-radius: 8px; color: var(--vc-ink); background: linear-gradient(145deg,#f3f0e9,#e9eef2); }
+.vc-proof-stat > .vc-eyebrow { padding: 26px 28px 0; color: var(--vc-accent); }
+.vc-proof-stat > strong { display: block; padding: 9px 28px 0; color: var(--vc-ink); font-size: clamp(62px,7vw,88px); font-weight: 650; line-height: 1; letter-spacing: -.06em; }
+.vc-proof-stat > p:not(.vc-eyebrow) { max-width: 30ch; padding: 10px 28px 22px; color: #5f6c78; font-size: 13px; line-height: 1.55; }
 .vc-proof-stat > img { width: 100%; height: 235px; object-fit: cover; }
 .vc-approach-heading { display: flex; flex-direction: column; align-items: flex-start; gap: 13px; margin-bottom: clamp(30px,4vw,48px); }
 .vc-approach-heading h2 { max-width: none; width: 100%; margin-top: 0; font-size: clamp(36px,4vw,53px); text-wrap: initial; }
@@ -178,17 +179,19 @@
 .vc-blog-summary { margin-top: 7px !important; color: var(--vc-copy); font-size: 12px; line-height: 1.6; }
 .vc-blog-card > .vc-text-link { margin-top: 12px; font-size: 11px; }
 
-/* Dark contact band with the existing Vexim form and contact details. */
-.vc-contact { color: #fff; background: var(--vc-dark); }
+/* Quiet ivory contact band, with a crisp white form surface. */
+.vc-contact { color: var(--vc-ink); background: var(--vc-soft); }
 .vc-contact-heading { display: flex; flex-direction: column; align-items: flex-start; gap: 13px; margin-bottom: clamp(30px,4vw,48px); }
-.vc-contact-heading h2 { width: 100%; margin-top: 0; color: #fff; font-size: clamp(38px,4vw,52px); line-height: 1.12; }
-.vc-contact-lead { max-width: 80ch; margin-top: 0 !important; color: rgb(255 255 255 / 70%); font-size: 14px; line-height: 1.7; }
+.vc-contact-heading .vc-eyebrow-light { color: var(--vc-accent); }
+.vc-contact-heading h2 { width: 100%; margin-top: 0; color: var(--vc-ink); font-size: clamp(38px,4vw,52px); line-height: 1.12; }
+.vc-contact-lead { max-width: 80ch; margin-top: 0 !important; color: var(--vc-copy); font-size: 14px; line-height: 1.7; }
 .vc-contact-grid { display: grid; grid-template-columns: minmax(0,.9fr) minmax(0,1.1fr); align-items: center; gap: clamp(45px,7vw,88px); }
-.vc-contact dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 22px; margin-top: 25px; padding-top: 20px; border-top: 1px solid rgb(255 255 255 / 22%); }
-.vc-contact dl dt { margin-bottom: 4px; color: rgb(255 255 255 / 62%); font-size: 10px; }
-.vc-contact dl dd,.vc-contact dl dd a { color: #fff; font-size: 12px; line-height: 1.55; text-decoration: none; }
+.vc-contact dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px 22px; margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--vc-line); }
+.vc-contact dl dt { margin-bottom: 4px; color: #717c88; font-size: 10px; }
+.vc-contact dl dd,.vc-contact dl dd a { color: var(--vc-ink); font-size: 12px; line-height: 1.55; text-decoration: none; }
+.vc-contact dl dd a:hover { color: var(--vc-accent); }
 .vc-contact dl dd span { display: block; }
-.vc-contact-form { padding: clamp(22px,3vw,34px); border-radius: 8px; color: var(--vc-ink); background: #fff; }
+.vc-contact-form { padding: clamp(22px,3vw,34px); border: 1px solid rgb(27 43 67 / 8%); border-radius: 8px; color: var(--vc-ink); background: #fff; box-shadow: 0 16px 38px rgb(27 43 67 / 7%); }
 .vc-contact-form h3 { color: var(--vc-ink); font-size: 22px; font-weight: 650; line-height: 1.25; }
 .vc-contact-form form { margin-top: 17px; padding: 0 !important; border: 0 !important; }
 .vc-contact-form form fieldset { display: grid; gap: 12px !important; }
@@ -229,7 +232,7 @@
   .vc-logo-set img { max-width: 100px; height: 34px; }
   .vc-hero { min-height: 650px; padding-block: 66px; }
   .vc-hero-image { object-position: 20% center; }
-  .vc-hero-shade { background: linear-gradient(90deg,rgb(12 20 31 / 62%),rgb(12 20 31 / 68%) 52%,rgb(12 20 31 / 56%)),linear-gradient(0deg,rgb(12 20 31 / 50%),transparent 42%,rgb(12 20 31 / 24%)); }
+  .vc-hero-shade { background: linear-gradient(90deg,rgb(20 35 52 / 44%),rgb(20 35 52 / 50%) 52%,rgb(20 35 52 / 38%)),linear-gradient(0deg,rgb(20 35 52 / 40%),transparent 42%,rgb(20 35 52 / 18%)); }
   .vc-hero h1 { width: 100%; margin-top: 21px; font-size: clamp(39px,10vw,56px); }
   .vc-hero .vc-lead { margin-top: 17px !important; font-size: 14px; }
   .vc-hero .vc-pillars { flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 18px !important; text-align: left; }
@@ -265,7 +268,7 @@
   .vc-trade-node h3 { margin-top: 2px; }
   .vc-trade-node p { margin-top: 5px !important; }
   .vc-trade-flow-link { width: 48px; height: 28px; justify-content: center; margin: 3px 0 3px; }
-  .vc-trade-flow-link > span { top: 0; bottom: 0; left: 23px; width: 1px; height: auto; background: linear-gradient(180deg,rgb(169 189 217 / 20%),rgb(169 189 217 / 75%)); }
+  .vc-trade-flow-link > span { top: 0; bottom: 0; left: 23px; width: 1px; height: auto; background: linear-gradient(180deg,rgb(137 106 62 / 18%),rgb(137 106 62 / 72%)); }
   .vc-trade-flow-arrow { align-self: flex-end; transform: rotate(90deg); }
   .vc-project-grid { display: flex; gap: 14px; overflow-x: auto; margin-inline: -20px; padding-inline: 20px; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .vc-project-grid::-webkit-scrollbar { display: none; }
