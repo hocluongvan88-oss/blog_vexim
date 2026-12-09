@@ -126,8 +126,9 @@ assert.match(css, /\.vc-approach-heading h2 \{ max-width: none; width: 100%;.*te
 assert.match(css, /\.vc-trade-visual \{ min-width: 0; margin: 0; padding: 0; \}/);
 assert.match(css, /\.vc-trade-node-featured \.vc-trade-node-icon/);
 assert.doesNotMatch(css, /\.vc-trade-node \{[^}]*border:/);
-assert.match(css, /--vc-accent: #896a3e;/);
-assert.match(css, /\.vc-trade \{ color: var\(--vc-ink\); background: #f8f6f1; \}/);
+assert.match(css, /--vc-accent: #55718d;/);
+assert.match(css, /--vc-soft: #ffffff;/);
+assert.match(css, /\.vc-trade \{ color: var\(--vc-ink\); background: #fff; \}/);
 assert.match(css, /\.vc-contact \{ color: var\(--vc-ink\); background: var\(--vc-soft\); \}/);
 assert.match(css, /\.vc-trade-grid \{ display: grid; grid-template-columns: minmax\(0,\.9fr\) minmax\(0,1\.1fr\);/);
 assert.match(css, /\.vc-trade h2 \{ width: 100%;/);
