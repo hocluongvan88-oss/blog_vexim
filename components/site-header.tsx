@@ -46,6 +46,8 @@ export function SiteHeader({
   const text = HOME_CLIENT_MESSAGES[locale ?? "vi"];
   const base = homePath(locale ?? "vi");
   const groups = SERVICE_GROUPS[locale ?? "vi"];
+  const featureHref = page === "home" ? `${base}#approach` : `${base}#projects`;
+  const featureLabel = page === "home" ? (locale === "en" ? "How we work" : "Cách làm việc") : text.nav.projects;
 
   useEffect(() => {
     if (!expanded) return;
@@ -92,7 +94,7 @@ export function SiteHeader({
       </a>
 
       {/* Dải tiện ích: một đường kẻ mảnh, không nền màu. */}
-      <div className="border-b border-rule bg-white">
+      <div data-home-utility={locale ? "" : undefined} className="border-b border-rule bg-white">
         <div className="ds-container flex h-9 items-center justify-between gap-4 text-[13px] text-ink-faint">
           <span className="hidden truncate md:block">{text.top}</span>
           <div className="flex items-center gap-4">
@@ -136,7 +138,7 @@ export function SiteHeader({
         </div>
       </div>
 
-      <header ref={header} className="border-b border-rule bg-white">
+      <header ref={header} data-home-header={locale ? "" : undefined} className="border-b border-rule bg-white">
         <div className="ds-container flex h-16 items-center justify-between gap-6 md:h-[76px]">
           <a className="flex shrink-0 items-center" href={base} aria-label="Vexim Global">
             {/* Tệp gốc public/logo.png, chỉ cắt khoảng trong suốt thừa. */}
@@ -150,6 +152,7 @@ export function SiteHeader({
           </a>
 
           <nav
+            data-home-main-nav={locale ? "" : undefined}
             className="hidden items-center gap-6 lg:flex"
             aria-label={text.nav.main}
           >
@@ -226,9 +229,9 @@ export function SiteHeader({
             </details>
             <a
               className="text-[15px] text-ink hover:text-brand"
-              href={`${base}#projects`}
+              href={featureHref}
             >
-              {text.nav.projects}
+              {featureLabel}
             </a>
             <a className="text-[15px] text-ink hover:text-brand" href="/blog">
               {text.nav.news}
@@ -342,10 +345,10 @@ export function SiteHeader({
               <li>
                 <a
                   className="block py-3 text-base text-ink"
-                  href={`${base}#projects`}
+                  href={featureHref}
                   onClick={() => setExpanded(false)}
                 >
-                  {text.nav.projects}
+                  {featureLabel}
                 </a>
               </li>
               <li>
