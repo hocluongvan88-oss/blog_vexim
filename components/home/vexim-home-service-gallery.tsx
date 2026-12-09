@@ -62,7 +62,7 @@ export function VeximHomeServiceGallery({
         {cards.map((service) => (
           <article className="vc-service-card" data-vc-slide key={service.name}>
             <img src={service.image} alt={service.alt} loading="lazy" decoding="async" />
-            <a className="vc-service-overlay" href={service.href} aria-label={`${service.name} — ${locale === "en" ? "view service" : "xem dịch vụ"}`}>
+            <a className="vc-service-overlay" href={service.href} aria-label={`${service.name}: ${locale === "en" ? "view service" : "xem dịch vụ"}`}>
               <div className="vc-service-panel">
                 <p className="vc-service-pillar">{service.pillar}</p>
                 <h3>{service.name}</h3>

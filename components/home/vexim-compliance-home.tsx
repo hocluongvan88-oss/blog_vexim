@@ -19,18 +19,18 @@ import { DEFAULT_HOME_CONTENT, type EditableHomeContent } from "@/lib/homepage-c
 
 const serviceCards = {
   vi: [
-    { pillar:"Tuân thủ quốc tế", name:"Hoa Kỳ — FDA", summary:"Đăng ký cơ sở thực phẩm và các thủ tục liên quan cho doanh nghiệp xuất khẩu sang Hoa Kỳ.", image:"/fda-food-safety-inspection-laboratory-professional.jpg", alt:"Kiểm tra an toàn thực phẩm", href:"/services/fda" },
-    { pillar:"Tuân thủ quốc tế", name:"Trung Quốc — GACC", summary:"Hỗ trợ đăng ký mã doanh nghiệp xuất khẩu theo yêu cầu của Hải quan Trung Quốc.", image:"/china-customs-port-container-shipping-trade.jpg", alt:"Cảng container trong hoạt động thương mại quốc tế", href:"/services/gacc" },
-    { pillar:"Tuân thủ quốc tế", name:"Hàn Quốc — MFDS", summary:"Tư vấn hồ sơ theo nhóm sản phẩm và yêu cầu chứng nhận tại Hàn Quốc.", image:"/korean-cosmetics-health-products-laboratory-qualit.jpg", alt:"Rà soát chất lượng sản phẩm", href:"/services/mfds" },
-    { pillar:"Tuân thủ quốc tế", name:"Mỹ phẩm — MoCRA", summary:"Đăng ký cơ sở, liệt kê sản phẩm và các đầu việc tuân thủ mỹ phẩm vào Hoa Kỳ.", image:"/mocra-cosmetics-fda-registration.jpg", alt:"Rà soát sản phẩm mỹ phẩm", href:"/services/cosmetics/mocra-registration" },
+    { pillar:"Tuân thủ quốc tế", name:"Hoa Kỳ: FDA", summary:"Đăng ký cơ sở thực phẩm và các thủ tục liên quan cho doanh nghiệp xuất khẩu sang Hoa Kỳ.", image:"/fda-food-safety-inspection-laboratory-professional.jpg", alt:"Kiểm tra an toàn thực phẩm", href:"/services/fda" },
+    { pillar:"Tuân thủ quốc tế", name:"Trung Quốc: GACC", summary:"Hỗ trợ đăng ký mã doanh nghiệp xuất khẩu theo yêu cầu của Hải quan Trung Quốc.", image:"/china-customs-port-container-shipping-trade.jpg", alt:"Cảng container trong hoạt động thương mại quốc tế", href:"/services/gacc" },
+    { pillar:"Tuân thủ quốc tế", name:"Hàn Quốc: MFDS", summary:"Tư vấn hồ sơ theo nhóm sản phẩm và yêu cầu chứng nhận tại Hàn Quốc.", image:"/korean-cosmetics-health-products-laboratory-qualit.jpg", alt:"Rà soát chất lượng sản phẩm", href:"/services/mfds" },
+    { pillar:"Tuân thủ quốc tế", name:"Mỹ phẩm: MoCRA", summary:"Đăng ký cơ sở, liệt kê sản phẩm và các đầu việc tuân thủ mỹ phẩm vào Hoa Kỳ.", image:"/mocra-cosmetics-fda-registration.jpg", alt:"Rà soát sản phẩm mỹ phẩm", href:"/services/cosmetics/mocra-registration" },
     { pillar:"Giải pháp số", name:"Website & SEO quốc tế", summary:"Website xuất khẩu và hiện diện tìm kiếm hướng tới nhà mua hàng quốc tế.", image:"/home/catalog-device-800.webp", alt:"Giao diện website doanh nghiệp trên thiết bị số", href:"/#website" },
     { pillar:"Kết nối giao thương", name:"Vexim Trade", summary:"Danh bạ nhà cung cấp nông sản Việt Nam cho người mua nước ngoài.", image:"/home/export/veximtrade-marketplace.webp", alt:"Giao diện sàn Vexim Trade", href:"/services/export-sales" },
   ],
   en: [
-    { pillar:"International compliance", name:"United States — FDA", summary:"Food facility registration and related filing work for businesses exporting to the United States.", image:"/fda-food-safety-inspection-laboratory-professional.jpg", alt:"Food safety inspection", href:"/services/fda" },
-    { pillar:"International compliance", name:"China — GACC", summary:"Support with exporter registration codes under China Customs requirements.", image:"/china-customs-port-container-shipping-trade.jpg", alt:"Container port in international trade", href:"/services/gacc" },
-    { pillar:"International compliance", name:"South Korea — MFDS", summary:"Guidance on documentation by product group and certification requirements in South Korea.", image:"/korean-cosmetics-health-products-laboratory-qualit.jpg", alt:"Product quality review", href:"/services/mfds" },
-    { pillar:"International compliance", name:"Cosmetics — MoCRA", summary:"Facility registration, product listing and related compliance tasks for cosmetics entering the United States.", image:"/mocra-cosmetics-fda-registration.jpg", alt:"Cosmetics product review", href:"/services/cosmetics/mocra-registration" },
+    { pillar:"International compliance", name:"United States: FDA", summary:"Food facility registration and related filing work for businesses exporting to the United States.", image:"/fda-food-safety-inspection-laboratory-professional.jpg", alt:"Food safety inspection", href:"/services/fda" },
+    { pillar:"International compliance", name:"China: GACC", summary:"Support with exporter registration codes under China Customs requirements.", image:"/china-customs-port-container-shipping-trade.jpg", alt:"Container port in international trade", href:"/services/gacc" },
+    { pillar:"International compliance", name:"South Korea: MFDS", summary:"Guidance on documentation by product group and certification requirements in South Korea.", image:"/korean-cosmetics-health-products-laboratory-qualit.jpg", alt:"Product quality review", href:"/services/mfds" },
+    { pillar:"International compliance", name:"Cosmetics: MoCRA", summary:"Facility registration, product listing and related compliance tasks for cosmetics entering the United States.", image:"/mocra-cosmetics-fda-registration.jpg", alt:"Cosmetics product review", href:"/services/cosmetics/mocra-registration" },
     { pillar:"Digital solutions", name:"Export website & international SEO", summary:"An export website and search presence built for international buyers.", image:"/home/catalog-device-800.webp", alt:"A company's website shown on digital devices", href:"/en#website" },
     { pillar:"Trade connections", name:"Vexim Trade", summary:"A directory of Vietnamese agricultural suppliers for overseas buyers.", image:"/home/export/veximtrade-marketplace.webp", alt:"The Vexim Trade marketplace", href:"/services/export-sales" },
   ],
@@ -44,12 +44,12 @@ const insightImages = [
 
 const display = {
   vi: {
-    skip:"Bỏ qua đến nội dung chính", logoLabel:"Doanh nghiệp đã làm việc cùng Vexim Global",
+    skip:"Bỏ qua đến nội dung chính",
     companyEyebrow:"Về Vexim Global", companyPillars:["Tuân thủ theo thị trường nhập khẩu","Phạm vi hồ sơ được thống nhất trước","Hỗ trợ bằng tiếng Việt và tiếng Anh"], companyCta:"Tìm hiểu dịch vụ",
     serviceEyebrow:"Dịch vụ", serviceTitle:"Giải pháp theo thị trường và nhu cầu xuất khẩu", serviceIntro:"Bắt đầu từ thị trường bạn dự định tiếp cận. Mỗi dịch vụ có trang riêng mô tả phạm vi, hồ sơ cần chuẩn bị và quy trình thực hiện.", serviceCta:"Xem thêm dịch vụ", recurringEyebrow:"Kết nối giao thương", more:"Tìm hiểu thêm", capabilityEyebrow:"Cách chúng tôi làm việc", capabilityTitle:"Từng bước từ yêu cầu đến bàn giao", scopeTitle:"Phạm vi công việc", knowledgeEyebrow:"Kiến thức xuất khẩu", allArticles:"Xem blog", contactEyebrow:"Liên hệ tư vấn", contactCta:"Trao đổi với Vexim", phone:"Hotline / Zalo", email:"Email", address:"Địa chỉ", hours:"Giờ làm việc",
   },
   en: {
-    skip:"Skip to main content", logoLabel:"Businesses that have worked with Vexim Global",
+    skip:"Skip to main content",
     companyEyebrow:"About Vexim Global", companyPillars:["Compliance based on the destination market","Agree the filing scope before work starts","Support in Vietnamese and English"], companyCta:"Explore services",
     serviceEyebrow:"Services", serviceTitle:"Support by destination market and export need", serviceIntro:"Start with the market you plan to enter. Each service page explains its scope, required documents and process.", serviceCta:"More services", recurringEyebrow:"Trade connections", more:"Learn more", capabilityEyebrow:"How we work", capabilityTitle:"From requirements to handover, step by step", scopeTitle:"Scope of work", knowledgeEyebrow:"Export knowledge", allArticles:"Read the blog", contactEyebrow:"Contact", contactCta:"Talk with Vexim", phone:"Phone / Zalo", email:"Email", address:"Address", hours:"Office hours",
   },
@@ -70,15 +70,20 @@ export function VeximComplianceHome({ locale, content = DEFAULT_HOME_CONTENT[loc
       <SiteHeader locale={locale} page="home" />
       <ConsultationProvider>
         <main id="main-content" lang={locale}>
-          <section className="vc-client-strip" id="clients" aria-label={t.logoLabel}>
-            <div className="vc-container vc-client-row"><p>{t.logoLabel}</p><div className="vc-logo-marquee"><div className="vc-logo-track">{[false,true].map((duplicate)=><ul key={String(duplicate)} className="vc-logo-set" aria-hidden={duplicate || undefined}>{HOME_CLIENT_LOGOS.map((logo)=><li key={logo.name}><img src={logo.src} alt={duplicate ? "" : logo.name} width={logo.width} height={logo.height} loading="lazy" decoding="async"/></li>)}</ul>)}</div></div></div>
+          <section className="vc-company vc-hero" id="company">
+            <img className="vc-hero-image" src={hero.image.src} alt="" width={hero.image.width} height={hero.image.height} fetchPriority="high" decoding="async" aria-hidden="true" />
+            <div className="vc-hero-shade" aria-hidden="true" />
+            <div className="vc-container vc-hero-content">
+              <p className="vc-eyebrow vc-hero-eyebrow">{t.companyEyebrow}</p>
+              <h1>{content.heroTitle}</h1>
+              <p className="vc-lead">{content.heroLead}</p>
+              <ul className="vc-pillars">{t.companyPillars.map((line)=><li key={line}><span aria-hidden="true">✓</span>{line}</li>)}</ul>
+              <div className="vc-company-actions"><a className="vc-button vc-button-light" href={`${localePrefix}#services`}>{t.companyCta}<span aria-hidden="true">↗</span></a><ConsultationLink className="vc-hero-link" service="">{HOME_CLIENT_MESSAGES[locale].nav.consult}<span aria-hidden="true">→</span></ConsultationLink></div>
+            </div>
           </section>
 
-          <section className="vc-company vc-section" id="company">
-            <div className="vc-container vc-company-grid">
-              <figure className="vc-company-image"><img src={hero.image.src} alt={hero.image.alt} width={hero.image.width} height={hero.image.height} fetchPriority="high" decoding="async"/></figure>
-              <div className="vc-company-copy"><p className="vc-eyebrow">{t.companyEyebrow}</p><h1>{content.heroTitle}</h1><p className="vc-lead">{content.heroLead}</p><ul className="vc-pillars">{t.companyPillars.map((line)=><li key={line}><span aria-hidden="true">✓</span>{line}</li>)}</ul><div className="vc-company-actions"><a className="vc-button vc-button-dark" href={`${localePrefix}#services`}>{t.companyCta}<span aria-hidden="true">↗</span></a><ConsultationLink className="vc-text-link" service="">{HOME_CLIENT_MESSAGES[locale].nav.consult}<span aria-hidden="true">→</span></ConsultationLink></div></div>
-            </div>
+          <section className="vc-client-strip" id="clients" aria-label={locale === "en" ? "Business logos" : "Logo các doanh nghiệp"}>
+            <div className="vc-container vc-client-row"><div className="vc-logo-marquee"><div className="vc-logo-track">{[false,true].map((duplicate)=><ul key={String(duplicate)} className="vc-logo-set" aria-hidden={duplicate || undefined}>{HOME_CLIENT_LOGOS.map((logo)=><li key={logo.name}><img src={logo.src} alt={duplicate ? "" : logo.name} width={logo.width} height={logo.height} loading="lazy" decoding="async"/></li>)}</ul>)}</div></div></div>
           </section>
 
           <section className="vc-services vc-section" id="services">
