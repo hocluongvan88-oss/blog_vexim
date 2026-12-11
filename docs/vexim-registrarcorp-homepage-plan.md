@@ -1,3 +1,5 @@
+> **Document status: `HISTORICAL` + `REFERENCE` — earlier implementation plan, not an approved design artifact for future work.** Its content may describe a different homepage state. See `docs/design/archive/README.md`; only an artifact marked `APPROVED` under `docs/design/` authorizes implementation.
+
 # Informational Vexim homepage — Consulo index-3 layout
 
 Date: 2026-12-09

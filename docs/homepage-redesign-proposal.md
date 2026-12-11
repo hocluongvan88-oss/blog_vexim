@@ -1,3 +1,5 @@
+> **Phân loại tài liệu: `HISTORICAL` + `REFERENCE` — không phải thiết kế được duyệt và không cấp quyền triển khai.** Proposal cũ, đã được lập chỉ mục tại `docs/design/archive/README.md`. Nội dung token, bố cục và asset dưới đây không còn là chỉ dẫn hiện hành; chỉ tài liệu `APPROVED` trong `docs/design/` mới có hiệu lực theo quy tắc design-first.
+
 # Đề xuất thiết kế lại website Vexim Global
 
 Trạng thái: **bản đề xuất để duyệt — chưa có dòng code nào được sửa.**

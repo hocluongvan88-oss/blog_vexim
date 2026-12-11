@@ -1,3 +1,5 @@
+> **Phân loại tài liệu: `HISTORICAL` + `REFERENCE` — báo cáo ở nhánh/commit cũ, không phải phê duyệt cho nhánh hiện tại hoặc thiết kế tương lai.** Nội dung có thể không khớp mã nguồn hiện tại; xem `docs/design/archive/README.md`. Chỉ artifact `APPROVED` trong `docs/design/` cấp quyền triển khai.
+
 # Báo cáo triển khai: thiết kế lại website Vexim Global
 
 Nhánh: `arena/be3a7b03-blog-vexim` · gốc: `main` @ `1ab20b2`

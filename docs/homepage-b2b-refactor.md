@@ -1,3 +1,5 @@
+> **Phân loại tài liệu: `HISTORICAL` + `REFERENCE` — technical/provenance notes only, not an approved visual specification.** Read image-rights caveats as recorded but verify again before use. See `docs/design/archive/README.md`; only artifact `APPROVED` under `docs/design/` authorizes new implementation.
+
 # Trang chủ Vexim Global — xúc tiến xuất khẩu thực phẩm
 
 `/` (tiếng Việt) và `/en` dùng chung bố cục trong `components/home/`. Giữ nguyên URL của dịch vụ, blog, quản trị, hai trang privacy và cơ chế chọn ngôn ngữ. Các liên kết cũ đến `#solutions`, `#the-gap`, `#services`, `#contact` vẫn có đích. Biểu đồ là minh họa, không phải báo cáo của khách hàng. Không đưa tên mặt hàng vào bảng, ví dụ tìm kiếm, hình minh họa website, biểu mẫu hay dải chuyển động.
