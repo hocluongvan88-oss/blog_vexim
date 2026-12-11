@@ -4,6 +4,13 @@ const nextConfig = {
   // streams dynamic metadata into <body> for ordinary browsers, so Lighthouse
   // (and some parsers) miss the description/canonical. Keep metadata in <head>.
   htmlLimitedBots: /.*/,
+  // Origin của Arena preview proxy (dev). Next 15.5 chặn im lặng (403) request
+  // cross-origin tới /_next/* khi khai config này nhưng giá trị SAI — entry
+  // phải là HOSTNAME thuần (không có scheme), so khớp với header Origin.
+  allowedDevOrigins: [
+    "3000-inlpltz7us8v3n7comc69.e2b.app",
+    "*.e2b.app",
+  ],
   typescript: {
     ignoreBuildErrors: true,
   },
