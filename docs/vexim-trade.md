@@ -1,3 +1,5 @@
+> **Phân loại tài liệu: `REFERENCE` về phạm vi và nguồn ảnh; `OUT OF SCOPE` cho redesign homepage.** Các ghi chú về ảnh AI/provenance hữu ích nhưng không phải phê duyệt asset cho homepage hoặc giấy phép sử dụng. Xem `docs/design/archive/README.md` và `docs/design/brand/README.md`.
+
 # Vexim Trade — bản landing dành cho nhà cung cấp
 
 ## Phạm vi đã xác nhận
