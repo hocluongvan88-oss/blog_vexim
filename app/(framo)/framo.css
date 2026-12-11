@@ -1773,11 +1773,100 @@
   border-top: 1px solid rgb(255 255 255 / 0.08);
 }
 
+/* ------------------------------------------- 3 nhóm dịch vụ chính (Vexim) */
+.frm-groups {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.frm-group {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 30px 28px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.frm-group:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+  border-color: transparent;
+}
+.frm-group__icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+.frm-group__icon svg {
+  width: 22px;
+  height: 22px;
+}
+.frm-group h3 {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.frm-group__desc {
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.frm-group__markets {
+  display: grid;
+  gap: 15px;
+  flex: 1;
+  padding-top: 4px;
+}
+.frm-group__market b {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.frm-group__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.frm-group__links a {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  background: var(--bg);
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  padding: 5px 13px;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.frm-group__links a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.frm-group .frm-link {
+  margin-top: auto;
+  padding-top: 8px;
+}
+
 /* ------------------------------------------------------------ responsive */
 @media (max-width: 1120px) {
   .frm-qs__grid,
   .frm-ind__grid,
   .frm-onb__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .frm-groups {
     grid-template-columns: repeat(2, 1fr);
   }
   .frm-tabs {
@@ -1868,7 +1957,8 @@
   .frm-ind__grid,
   .frm-onb__grid,
   .frm-cmp__stats,
-  .frm-price__grid {
+  .frm-price__grid,
+  .frm-groups {
     grid-template-columns: 1fr;
   }
   .frm-price__grid .frm-price__card--hot {

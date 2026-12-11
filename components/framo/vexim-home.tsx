@@ -4,10 +4,8 @@ import {
   FramoHero,
   FramoImg,
   RevealInit,
-  ServiceTabs,
   VeximNav,
   type HeroSlide,
-  type TabItem,
 } from "./framo-ui";
 import {
   ConsultationForm,
@@ -16,7 +14,6 @@ import {
 import {
   CONSULTATION_OPTIONS,
   HOME_CAPABILITY,
-  HOME_CASE,
   HOME_CLIENT_LOGOS,
 } from "@/lib/home-page-content";
 import { HOME_CLIENT_MESSAGES } from "@/lib/home-client-i18n";
@@ -50,20 +47,15 @@ const copy = {
       "Phạm vi đầu việc thống nhất trước khi làm",
       "Hỗ trợ bằng tiếng Việt và tiếng Anh",
     ],
-    qsEyebrow: "Thị trường nhập khẩu",
+    qsEyebrow: "Giải pháp xuất khẩu",
     qsTitle: "Bắt đầu từ thị trường bạn muốn vào",
-    qsCta: "Xem dịch vụ",
+    groupCta: "Nhận tư vấn",
     aboutEyebrow: "Về Vexim Global",
     aboutTitle: "Một đầu mối cho toàn bộ kế hoạch xuất khẩu.",
     aboutText:
       "Vexim Global đồng hành cùng doanh nghiệp sản xuất Việt Nam: chuẩn bị hồ sơ tuân thủ cho thị trường đích, rồi xây dựng website và hiện diện tìm kiếm để nhà mua hàng quốc tế tìm thấy doanh nghiệp. Làm việc bằng tiếng Việt và tiếng Anh, từ khảo sát đến bàn giao.",
     aboutLogos: "doanh nghiệp Việt Nam đã làm việc cùng Vexim Global",
     aboutCta: "Tìm hiểu dịch vụ",
-    tabsEyebrow: "Giải pháp",
-    tabsTitle: "Dịch vụ theo thị trường và nhu cầu xuất khẩu",
-    tabsSub:
-      "Bắt đầu từ thị trường bạn dự định tiếp cận. Mỗi dịch vụ có trang riêng mô tả phạm vi, hồ sơ cần chuẩn bị và quy trình thực hiện.",
-    tabsExplore: "Xem chi tiết dịch vụ",
     cmpEyebrow: "Vì sao chọn Vexim",
     cmpTitle: "Mỗi thị trường một đầu mối. Hoặc một đối tác.",
     cmpLeftTag: "Tự lo từng thủ tục",
@@ -94,15 +86,6 @@ const copy = {
     onbNoteLead: "Cần tư vấn thêm?",
     onbNoteTail: "Gọi hotline/Zalo để trao đổi trực tiếp với chuyên viên.",
     onbCta: "Nhận tư vấn",
-    caseEyebrow: "Case study · Libra Việt Nam",
-    caseCta: "Xem hồ sơ dự án",
-    caseDisclaimer: "Lưu ý phạm vi:",
-    bandTitleA: "Tuân thủ xuất khẩu,",
-    bandTitleB: "phát triển thị trường",
-    bandTitleC: "— cùng một đối tác.",
-    bandText:
-      "Đăng ký FDA, GACC, MFDS, MoCRA — rồi website, SEO và gian hàng Vexim Trade. Một đầu mối cho toàn bộ kế hoạch.",
-    bandCta: "Nhận tư vấn miễn phí",
     whyEyebrow: "Lý do lựa chọn",
     whyTitle: "Lý do doanh nghiệp lựa chọn Vexim Global",
     blogEyebrow: "Tin tức & kiến thức",
@@ -123,7 +106,6 @@ const copy = {
     footerPrivacy: "Chính sách bảo mật",
     footerAll: "Giải pháp",
     footerProcess: "Quy trình",
-    footerCase: "Dự án tiêu biểu",
     footerBlog: "Kiến thức xuất khẩu",
     rights: "Bảo lưu mọi quyền.",
   },
@@ -137,20 +119,15 @@ const copy = {
       "Agree the filing scope before work starts",
       "Support in Vietnamese and English",
     ],
-    qsEyebrow: "Destination markets",
+    qsEyebrow: "Export solutions",
     qsTitle: "Start with the market you plan to enter",
-    qsCta: "View services",
+    groupCta: "Get advice",
     aboutEyebrow: "About Vexim Global",
     aboutTitle: "One partner for the whole export plan.",
     aboutText:
       "Vexim Global works with Vietnamese manufacturers: prepare compliance documents for the destination market, then build the website and search presence international buyers use to check suppliers. Working in Vietnamese and English, from the first review to the handover.",
     aboutLogos: "Vietnamese businesses have worked with Vexim Global",
     aboutCta: "Explore services",
-    tabsEyebrow: "Solutions",
-    tabsTitle: "Support by destination market and export need",
-    tabsSub:
-      "Start with the market you plan to enter. Each service page explains its scope, required documents and process.",
-    tabsExplore: "View service details",
     cmpEyebrow: "Why Vexim",
     cmpTitle: "One contact per market. Or one partner.",
     cmpLeftTag: "Handling it yourself",
@@ -181,15 +158,6 @@ const copy = {
     onbNoteLead: "Need more help?",
     onbNoteTail: "Call or message us on Zalo to speak with an adviser.",
     onbCta: "Get advice",
-    caseEyebrow: "Case study · Libra Vietnam",
-    caseCta: "View the case file",
-    caseDisclaimer: "Scope note:",
-    bandTitleA: "Export compliance,",
-    bandTitleB: "market development",
-    bandTitleC: "— one partner.",
-    bandText:
-      "FDA, GACC, MFDS, MoCRA registration — then website, SEO and a Vexim Trade storefront. One point of contact for the whole plan.",
-    bandCta: "Free consultation",
     whyEyebrow: "Why Vexim",
     whyTitle: "Why exporters choose Vexim Global",
     blogEyebrow: "Insights",
@@ -210,82 +178,198 @@ const copy = {
     footerPrivacy: "Privacy & data requests",
     footerAll: "Solutions",
     footerProcess: "Process",
-    footerCase: "Case study",
     footerBlog: "Export insights",
     rights: "All rights reserved.",
   },
 } as const;
 
-const QUICK = {
+type ServiceGroupLink = { name: string; href: string; external?: boolean };
+type ServiceGroupCard = {
+  icon: React.ReactNode;
+  name: string;
+  desc: string;
+  markets: { label: string; links: ServiceGroupLink[] }[];
+};
+
+/**
+ * 3 mảng dịch vụ chính của landing page:
+ *   1) Tuân thủ xuất khẩu (gom FDA/GACC/MFDS/MoCRA… vào một nhóm)
+ *   2) Website & SEO
+ *   3) Sàn B2B Vexim Trade
+ * Link lấy từ SERVICE_GROUPS — mọi dịch vụ có trang riêng đều trỏ đúng URL.
+ */
+const SERVICE_GROUP_CARDS: Record<Locale, ServiceGroupCard[]> = {
   vi: [
     {
-      name: "Hoa Kỳ: FDA",
-      summary:
-        "Đăng ký cơ sở thực phẩm và các thủ tục liên quan cho doanh nghiệp xuất khẩu sang Hoa Kỳ.",
-      image: "/fda-food-safety-inspection-laboratory-professional.jpg",
-      alt: "Kiểm tra an toàn thực phẩm",
-      href: "/services/fda",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      ),
+      name: "Tuân thủ xuất khẩu",
+      desc: "Hồ sơ, đăng ký và đại diện theo yêu cầu của cơ quan quản lý tại Hoa Kỳ, Trung Quốc, Hàn Quốc và mỹ phẩm vào Hoa Kỳ.",
+      markets: [
+        {
+          label: "Hoa Kỳ · FDA",
+          links: [
+            { name: "Đăng ký cơ sở thực phẩm", href: "/services/fda" },
+            { name: "Gia hạn đăng ký", href: "/services/food/fda-renewal" },
+            { name: "US Agent", href: "/services/us-agent" },
+            { name: "FSVP", href: "/services/fsvp" },
+            { name: "LLC & EIN", href: "/services/llc-ein" },
+            { name: "Nhãn FDA", href: "/services/fda-label-check" },
+          ],
+        },
+        {
+          label: "Trung Quốc · GACC",
+          links: [{ name: "Đăng ký mã GACC", href: "/services/gacc" }],
+        },
+        {
+          label: "Hàn Quốc · MFDS",
+          links: [{ name: "Chứng nhận MFDS", href: "/services/mfds" }],
+        },
+        {
+          label: "Mỹ phẩm · MoCRA",
+          links: [
+            { name: "Đăng ký & liệt kê sản phẩm", href: "/services/cosmetics/mocra-registration" },
+          ],
+        },
+      ],
     },
     {
-      name: "Trung Quốc: GACC",
-      summary:
-        "Hỗ trợ đăng ký mã doanh nghiệp xuất khẩu theo yêu cầu của Hải quan Trung Quốc.",
-      image: "/china-customs-port-container-shipping-trade.jpg",
-      alt: "Cảng container trong hoạt động thương mại quốc tế",
-      href: "/services/gacc",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2" />
+          <path d="M8 21h8" />
+          <path d="M12 17v4" />
+        </svg>
+      ),
+      name: "Website & SEO",
+      desc: "Website xuất khẩu đa ngôn ngữ và hiện diện tìm kiếm ở thị trường mục tiêu, để nhà mua tra cứu và gửi yêu cầu báo giá.",
+      markets: [
+        {
+          label: "Website xuất khẩu",
+          links: [{ name: "Tư vấn thiết kế website", href: "#contact" }],
+        },
+        {
+          label: "SEO & GEO quốc tế",
+          links: [{ name: "Tư vấn SEO & GEO", href: "#contact" }],
+        },
+        {
+          label: "Xuất khẩu trọn gói",
+          links: [{ name: "Dịch vụ xuất khẩu trọn gói", href: "/services/export-delegation" }],
+        },
+      ],
     },
     {
-      name: "Hàn Quốc: MFDS",
-      summary:
-        "Tư vấn hồ sơ theo nhóm sản phẩm và yêu cầu chứng nhận tại Hàn Quốc.",
-      image: "/korean-cosmetics-health-products-laboratory-qualit.jpg",
-      alt: "Rà soát chất lượng sản phẩm",
-      href: "/services/mfds",
-    },
-    {
-      name: "Mỹ phẩm: MoCRA",
-      summary:
-        "Đăng ký cơ sở, liệt kê sản phẩm và các đầu việc tuân thủ mỹ phẩm vào Hoa Kỳ.",
-      image: "/mocra-cosmetics-fda-registration.jpg",
-      alt: "Rà soát sản phẩm mỹ phẩm",
-      href: "/services/cosmetics/mocra-registration",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+          <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" />
+          <path d="M2 7h20" />
+        </svg>
+      ),
+      name: "Sàn B2B · Vexim Trade",
+      desc: "Gian hàng nhà cung cấp nông sản Việt Nam: hồ sơ theo quy cách ngành, xác minh từng bước, yêu cầu báo giá gửi thẳng đến doanh nghiệp.",
+      markets: [
+        {
+          label: "Gian hàng nhà cung cấp",
+          links: [
+            { name: "Giới thiệu Vexim Trade", href: "/services/export-sales" },
+            { name: "Đăng ký nhà cung cấp", href: "https://veximtrade.com/supplier/register", external: true },
+          ],
+        },
+      ],
     },
   ],
   en: [
     {
-      name: "United States: FDA",
-      summary:
-        "Food facility registration and related filing work for businesses exporting to the United States.",
-      image: "/fda-food-safety-inspection-laboratory-professional.jpg",
-      alt: "Food safety inspection",
-      href: "/services/fda",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z" />
+          <path d="m9 12 2 2 4-4" />
+        </svg>
+      ),
+      name: "Export compliance",
+      desc: "Documents, registrations and representation required by regulators in the United States, China, South Korea, and cosmetics into the US.",
+      markets: [
+        {
+          label: "United States · FDA",
+          links: [
+            { name: "Food facility registration", href: "/services/fda" },
+            { name: "Registration renewal", href: "/services/food/fda-renewal" },
+            { name: "US Agent", href: "/services/us-agent" },
+            { name: "FSVP", href: "/services/fsvp" },
+            { name: "LLC & EIN", href: "/services/llc-ein" },
+            { name: "FDA labels", href: "/services/fda-label-check" },
+          ],
+        },
+        {
+          label: "China · GACC",
+          links: [{ name: "GACC registration code", href: "/services/gacc" }],
+        },
+        {
+          label: "South Korea · MFDS",
+          links: [{ name: "MFDS certification", href: "/services/mfds" }],
+        },
+        {
+          label: "Cosmetics · MoCRA",
+          links: [
+            { name: "Facility registration & listing", href: "/services/cosmetics/mocra-registration" },
+          ],
+        },
+      ],
     },
     {
-      name: "China: GACC",
-      summary:
-        "Support with exporter registration codes under China Customs requirements.",
-      image: "/china-customs-port-container-shipping-trade.jpg",
-      alt: "Container port in international trade",
-      href: "/services/gacc",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="2" y="3" width="20" height="14" rx="2" />
+          <path d="M8 21h8" />
+          <path d="M12 17v4" />
+        </svg>
+      ),
+      name: "Website & SEO",
+      desc: "A multilingual export website and search presence in your target markets, so buyers can check your company and send enquiries.",
+      markets: [
+        {
+          label: "Export website",
+          links: [{ name: "Discuss website design", href: "#contact" }],
+        },
+        {
+          label: "International SEO & GEO",
+          links: [{ name: "Discuss SEO & GEO", href: "#contact" }],
+        },
+        {
+          label: "Full export service",
+          links: [{ name: "Export delegation service", href: "/services/export-delegation" }],
+        },
+      ],
     },
     {
-      name: "South Korea: MFDS",
-      summary:
-        "Guidance on documentation by product group and certification requirements in South Korea.",
-      image: "/korean-cosmetics-health-products-laboratory-qualit.jpg",
-      alt: "Product quality review",
-      href: "/services/mfds",
-    },
-    {
-      name: "Cosmetics: MoCRA",
-      summary:
-        "Facility registration, product listing and related compliance tasks for cosmetics entering the United States.",
-      image: "/mocra-cosmetics-fda-registration.jpg",
-      alt: "Cosmetics product review",
-      href: "/services/cosmetics/mocra-registration",
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
+          <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+          <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" />
+          <path d="M2 7h20" />
+        </svg>
+      ),
+      name: "B2B marketplace · Vexim Trade",
+      desc: "A storefront for Vietnamese agricultural suppliers: profiles in the industry's format, step-by-step verification, quote requests delivered straight to your business.",
+      markets: [
+        {
+          label: "Supplier storefront",
+          links: [
+            { name: "About Vexim Trade", href: "/services/export-sales" },
+            { name: "Supplier registration", href: "https://veximtrade.com/supplier/register", external: true },
+          ],
+        },
+      ],
     },
   ],
-} as const;
+};
 
 const AUDIENCES: Record<Locale, Array<{ tag: string; name: string; desc: string; img: string; alt: string }>> = {
   vi: [
@@ -454,185 +538,6 @@ function buildHeroSlides(locale: Locale): HeroSlide[] {
       ];
 }
 
-function buildTabs(locale: Locale): TabItem[] {
-  if (locale === "vi") {
-    return [
-      {
-        num: "01",
-        name: "Hoa Kỳ · FDA",
-        short: "Đăng ký cơ sở, US Agent, FSVP",
-        desc: "Đăng ký cơ sở thực phẩm FDA và gia hạn định kỳ, US Agent cho cơ sở không có địa chỉ tại Mỹ, FSVP cho nhà nhập khẩu và các hồ sơ liên quan khác.",
-        points: [
-          "Đăng ký và gia hạn cơ sở thực phẩm",
-          "US Agent cho cơ sở tại Việt Nam",
-          "FSVP Importer & FSVP Plan",
-          "LLC & EIN, nhãn FDA, Prior Notice",
-        ],
-        statNum: "2 năm",
-        statText: "chu kỳ gia hạn đăng ký cơ sở thực phẩm (năm chẵn)",
-        img: "/fda-food-safety-inspection-laboratory-professional.jpg",
-        alt: "Kiểm tra an toàn thực phẩm cho hàng xuất khẩu sang Hoa Kỳ",
-        href: "/services/fda",
-      },
-      {
-        num: "02",
-        name: "Trung Quốc · GACC",
-        short: "Mã doanh nghiệp xuất khẩu",
-        desc: "Hỗ trợ đăng ký mã doanh nghiệp xuất khẩu theo yêu cầu của Hải quan Trung Quốc cho hàng nông, thủy sản và thực phẩm.",
-        points: [
-          "Đăng ký mã doanh nghiệp xuất khẩu",
-          "Hướng dẫn hồ sơ theo nhóm hàng",
-          "Cập nhật thông tin khi thay đổi",
-          "Hỗ trợ bằng tiếng Việt",
-        ],
-        statNum: "1 mã",
-        statText: "cho nhóm hàng đăng ký xuất khẩu sang Trung Quốc",
-        img: "/china-customs-port-container-shipping-trade.jpg",
-        alt: "Cảng container cho hàng xuất khẩu sang Trung Quốc",
-        href: "/services/gacc",
-      },
-      {
-        num: "03",
-        name: "Hàn Quốc · MFDS",
-        short: "Chứng nhận theo nhóm sản phẩm",
-        desc: "Tư vấn hồ sơ theo nhóm sản phẩm và các yêu cầu chứng nhận tại Hàn Quốc theo quy định của Cơ quan quản lý dược phẩm và thực phẩm (MFDS).",
-        points: [
-          "Tư vấn theo nhóm sản phẩm",
-          "Chuẩn bị hồ sơ chứng nhận",
-          "Đối chiếu yêu cầu của thị trường Hàn Quốc",
-          "Hỗ trợ tiếng Việt và tiếng Anh",
-        ],
-        statNum: "Theo nhóm hàng",
-        statText: "hồ sơ chứng nhận phân theo loại sản phẩm",
-        img: "/korean-cosmetics-health-products-laboratory-qualit.jpg",
-        alt: "Rà soát chất lượng sản phẩm xuất khẩu sang Hàn Quốc",
-        href: "/services/mfds",
-      },
-      {
-        num: "04",
-        name: "Mỹ phẩm · MoCRA",
-        short: "Cơ sở & liệt kê sản phẩm",
-        desc: "Đăng ký cơ sở sản xuất mỹ phẩm và liệt kê sản phẩm lên FDA theo Đạo luật MoCRA 2022, kèm Responsible Person, rà soát thành phần và nhãn.",
-        points: [
-          "Đăng ký cơ sở mỹ phẩm",
-          "Liệt kê sản phẩm (Product Listing)",
-          "Responsible Person tại Mỹ",
-          "Rà soát thành phần và nhãn",
-        ],
-        statNum: "2022",
-        statText: "MoCRA có hiệu lực — cơ sở và liệt kê sản phẩm",
-        img: "/mocra-cosmetics-fda-registration.jpg",
-        alt: "Rà soát sản phẩm mỹ phẩm theo quy định MoCRA",
-        href: "/services/cosmetics/mocra-registration",
-      },
-      {
-        num: "05",
-        name: "Kết nối · Vexim Trade & Số hóa",
-        short: "Gian hàng, website, SEO",
-        desc: "Sau khi hồ sơ hoàn tất: gian hàng nhà cung cấp trên Vexim Trade, website xuất khẩu và hiện diện tìm kiếm để nhà mua tìm thấy doanh nghiệp.",
-        points: [
-          "Gian hàng trên Vexim Trade",
-          "Website xuất khẩu đa ngôn ngữ",
-          "SEO & GEO quốc tế",
-          "Yêu cầu báo giá gửi thẳng đến doanh nghiệp",
-        ],
-        statNum: "3 bước",
-        statText: "đăng ký, hoàn thiện gian hàng, nhận yêu cầu báo giá",
-        img: "/home/export/veximtrade-marketplace.webp",
-        alt: "Giao diện sàn Vexim Trade",
-        href: "/services/export-sales",
-      },
-    ];
-  }
-  return [
-    {
-      num: "01",
-      name: "United States · FDA",
-      short: "Registration, US Agent, FSVP",
-      desc: "FDA food facility registration and periodic renewal, a US Agent for facilities without a US address, FSVP for importers and related filings.",
-      points: [
-        "Food facility registration and renewal",
-        "US Agent for facilities in Vietnam",
-        "FSVP Importer & FSVP Plan",
-        "LLC & EIN, FDA labels, Prior Notice",
-      ],
-      statNum: "2 years",
-      statText: "renewal cycle for food facility registration (even years)",
-      img: "/fda-food-safety-inspection-laboratory-professional.jpg",
-      alt: "Food safety inspection for exports to the United States",
-      href: "/services/fda",
-    },
-    {
-      num: "02",
-      name: "China · GACC",
-      short: "Exporter registration code",
-      desc: "Support with exporter registration codes under China Customs requirements for agricultural, aquatic and food products.",
-      points: [
-        "Exporter registration code",
-        "Guidance by product group",
-        "Updates when details change",
-        "Support in Vietnamese",
-      ],
-      statNum: "1 code",
-      statText: "for the registered export product groups",
-      img: "/china-customs-port-container-shipping-trade.jpg",
-      alt: "Container port for exports to China",
-      href: "/services/gacc",
-    },
-    {
-      num: "03",
-      name: "South Korea · MFDS",
-      short: "Certification by product group",
-      desc: "Guidance on documentation and certification requirements in South Korea under the Ministry of Food and Drug Safety (MFDS).",
-      points: [
-        "Guidance by product group",
-        "Preparing certification records",
-        "Checking against Korean requirements",
-        "Vietnamese and English support",
-      ],
-      statNum: "By product group",
-      statText: "documentation structured per product type",
-      img: "/korean-cosmetics-health-products-laboratory-qualit.jpg",
-      alt: "Product quality review for exports to South Korea",
-      href: "/services/mfds",
-    },
-    {
-      num: "04",
-      name: "Cosmetics · MoCRA",
-      short: "Facility & product listing",
-      desc: "Cosmetic facility registration and product listing with the FDA under MoCRA 2022, plus Responsible Person, ingredient and label reviews.",
-      points: [
-        "Cosmetic facility registration",
-        "Product listing",
-        "Responsible Person in the US",
-        "Ingredient and label review",
-      ],
-      statNum: "2022",
-      statText: "MoCRA in force — facilities and product listing",
-      img: "/mocra-cosmetics-fda-registration.jpg",
-      alt: "Cosmetics product review under MoCRA",
-      href: "/services/cosmetics/mocra-registration",
-    },
-    {
-      num: "05",
-      name: "Connect · Vexim Trade & Digital",
-      short: "Storefront, website, SEO",
-      desc: "Once the filings are done: a supplier storefront on Vexim Trade, an export website and a search presence so buyers can find you.",
-      points: [
-        "Storefront on Vexim Trade",
-        "Multilingual export website",
-        "International SEO & GEO",
-        "Quote requests sent to your team",
-      ],
-      statNum: "3 steps",
-      statText: "register, build the storefront, receive quote requests",
-      img: "/home/export/veximtrade-marketplace.webp",
-      alt: "The Vexim Trade marketplace interface",
-      href: "/services/export-sales",
-    },
-  ];
-}
-
 function Ticker({ text }: { text: string }) {
   const half = (
     <>
@@ -668,7 +573,6 @@ export function VeximFramoHome({
   const msg = HOME_MESSAGES[locale];
   const form = HOME_CLIENT_MESSAGES[locale].form;
   const capability = HOME_CAPABILITY[locale];
-  const caseStudy = HOME_CASE[locale];
   const isVi = locale === "vi";
 
   const cmpStats: Array<[string, string]> = [
@@ -725,31 +629,50 @@ export function VeximFramoHome({
             </ul>
           </section>
 
-          {/* ------------------------------------------------ quick services */}
-          <section className="frm-qs frm-wrap" id="services" aria-label={t.qsEyebrow}>
-            <div className="frm-head" data-reveal>
-              <div>
-                <span className="frm-eyebrow">{t.qsEyebrow}</span>
-                <h2 className="frm-h2">{t.qsTitle}</h2>
+          {/* ------------------------------------------------ services: 3 groups */}
+          <section className="frm-section" id="services">
+            <div className="frm-wrap">
+              <div className="frm-head" data-reveal>
+                <div>
+                  <span className="frm-eyebrow">{t.qsEyebrow}</span>
+                  <h2 className="frm-h2">{content.serviceTitle}</h2>
+                  <p className="frm-sub">{content.serviceIntro}</p>
+                </div>
               </div>
-            </div>
-            <div className="frm-qs__grid">
-              {QUICK[locale].map((s) => (
-                <a key={s.name} className="frm-qs__card" href={s.href} data-reveal>
-                  <span className="frm-qs__icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M4 22h16" />
-                      <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Z" />
-                      <circle cx="12" cy="9" r="2.5" />
-                    </svg>
-                  </span>
-                  <h3>{s.name}</h3>
-                  <p>{s.summary}</p>
-                  <span className="frm-link">
-                    {t.qsCta} <ArrowRight />
-                  </span>
-                </a>
-              ))}
+              <div className="frm-groups">
+                {SERVICE_GROUP_CARDS[locale].map((group) => (
+                  <article key={group.name} className="frm-group" data-reveal>
+                    <span className="frm-group__icon" aria-hidden="true">
+                      {group.icon}
+                    </span>
+                    <h3>{group.name}</h3>
+                    <p className="frm-group__desc">{group.desc}</p>
+                    <div className="frm-group__markets">
+                      {group.markets.map((m) => (
+                        <div key={m.label} className="frm-group__market">
+                          <b>{m.label}</b>
+                          <span className="frm-group__links">
+                            {m.links.map((link) => (
+                              <a
+                                key={link.name}
+                                href={link.href}
+                                {...(link.external
+                                  ? { target: "_blank", rel: "noopener noreferrer" }
+                                  : {})}
+                              >
+                                {link.name}
+                              </a>
+                            ))}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                    <a className="frm-link" href="#contact">
+                      {t.groupCta} <ArrowRight />
+                    </a>
+                  </article>
+                ))}
+              </div>
             </div>
           </section>
 
@@ -815,22 +738,6 @@ export function VeximFramoHome({
                     {t.aboutCta}
                   </a>
                 </div>
-              </div>
-            </div>
-          </section>
-
-          {/* ------------------------------------------------------------ tabs */}
-          <section className="frm-section">
-            <div className="frm-wrap">
-              <div className="frm-head" data-reveal>
-                <div>
-                  <span className="frm-eyebrow">{t.tabsEyebrow}</span>
-                  <h2 className="frm-h2">{content.serviceTitle}</h2>
-                  <p className="frm-sub">{content.serviceIntro}</p>
-                </div>
-              </div>
-              <div data-reveal>
-                <ServiceTabs items={buildTabs(locale)} />
               </div>
             </div>
           </section>
@@ -938,63 +845,6 @@ export function VeximFramoHome({
                   {t.onbCta}
                 </a>
               </div>
-            </div>
-          </section>
-
-          {/* ------------------------------------------------------------ case */}
-          <section className="frm-section" id="case">
-            <div className="frm-wrap">
-              <div className="frm-head" data-reveal>
-                <div>
-                  <span className="frm-eyebrow">{t.caseEyebrow}</span>
-                  <h2 className="frm-h2">{caseStudy.title}</h2>
-                  <p className="frm-sub">{caseStudy.lead}</p>
-                </div>
-                <a className="frm-btn frm-btn--ghost" href={caseStudy.link.href}>
-                  {t.caseCta}
-                </a>
-              </div>
-              <div className="frm-blog__grid">
-                {caseStudy.steps.map((step, i) => (
-                  <article key={step.title} className="frm-blog__card" data-reveal>
-                    <div className="frm-blog__media">
-                      <FramoImg src={step.image} alt={step.alt} />
-                    </div>
-                    <div className="frm-blog__body">
-                      <span className="frm-blog__meta">
-                        {isVi ? `Giai đoạn 0${i + 1}` : `Stage 0${i + 1}`}
-                      </span>
-                      <h3>{step.title}</h3>
-                      <p className="frm-blog__summary">{step.text}</p>
-                    </div>
-                  </article>
-                ))}
-              </div>
-              <ul className="frm-case__notes" data-reveal>
-                {caseStudy.disclaimers.map((d) => (
-                  <li key={d}>
-                    <strong>{t.caseDisclaimer}</strong> {d}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-
-          {/* ------------------------------------------------------------ band */}
-          <section className="frm-band" id="quote">
-            <FramoImg
-              className="frm-band__img"
-              src="/home/hanoi-harbor.webp"
-              alt=""
-            />
-            <div className="frm-wrap frm-band__inner" data-reveal>
-              <h2>
-                {t.bandTitleA} <em>{t.bandTitleB}</em> {t.bandTitleC}
-              </h2>
-              <p>{t.bandText}</p>
-              <a className="frm-btn frm-btn--light" href="#contact">
-                {t.bandCta}
-              </a>
             </div>
           </section>
 
@@ -1182,7 +1032,6 @@ export function VeximFramoHome({
               <ul>
                 <li><a href="#services">{t.footerAll}</a></li>
                 <li><a href="#onboarding">{t.footerProcess}</a></li>
-                <li><a href="#case">{t.footerCase}</a></li>
                 <li><Link href="/blog">{t.footerBlog}</Link></li>
                 <li><Link href="/privacy">{t.footerPrivacy}</Link></li>
               </ul>

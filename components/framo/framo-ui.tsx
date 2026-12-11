@@ -155,15 +155,15 @@ export function VeximNav({ locale }: { locale: "vi" | "en" }) {
     locale === "vi"
       ? [
           ["Giải pháp", "#services"],
+          ["Đối tượng", "#audiences"],
           ["Quy trình", "#onboarding"],
-          ["Dự án", "#case"],
           ["Kiến thức", "#blog"],
           ["Liên hệ", "#contact"],
         ]
       : [
           ["Solutions", "#services"],
+          ["Who it's for", "#audiences"],
           ["Process", "#onboarding"],
-          ["Case study", "#case"],
           ["Insights", "#blog"],
           ["Contact", "#contact"],
         ];
