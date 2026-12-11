@@ -1578,6 +1578,201 @@
   }
 }
 
+/* ------------------------------------------------- Vexim home additions */
+
+/* skip link */
+.frm-skip {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  background: var(--ink);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 0 0 12px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: top 0.15s ease;
+}
+.frm-skip:focus {
+  top: 0;
+}
+
+/* logo ảnh trong nav + footer */
+.frm-nav__logo-img {
+  height: 38px;
+  width: auto;
+  display: block;
+}
+.frm-footer__logo {
+  height: 44px;
+  filter: brightness(0) invert(1);
+}
+.frm-footer .frm-logo {
+  gap: 0;
+}
+
+/* chuyển ngôn ngữ trong nav */
+.frm-nav__lang {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  border: 1.5px solid var(--line-2);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ink-2);
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.frm-nav__lang:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* dải 3 cam kết dưới intro */
+.frm-intro__pillars {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 34px;
+}
+.frm-intro__pillars li {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.frm-intro__pillars li span {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+/* logo khách hàng trong About */
+.frm-logos {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+}
+.frm-logos img {
+  height: 34px;
+  width: auto;
+  object-fit: contain;
+  filter: grayscale(1);
+  opacity: 0.75;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+.frm-logos img:hover {
+  filter: none;
+  opacity: 1;
+}
+
+/* đoạn tóm tắt trong card blog/case */
+.frm-blog__summary {
+  margin-top: 10px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  flex: 1;
+}
+
+/* ghi chú phạm vi case study */
+.frm-case__notes {
+  margin-top: 30px;
+  display: grid;
+  gap: 8px;
+}
+.frm-case__notes li {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  padding-left: 18px;
+  position: relative;
+}
+.frm-case__notes li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+.frm-case__notes strong {
+  color: var(--ink-2);
+}
+
+/* section liên hệ (nền tối) */
+.frm-contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: start;
+}
+.frm-contact .frm-h2 {
+  color: #fff;
+}
+.frm-contact .frm-sub {
+  color: #aab2bd;
+}
+.frm-contact__dl {
+  margin-top: 36px;
+  display: grid;
+  gap: 22px;
+}
+.frm-contact__dl div {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+}
+.frm-contact__dl dt {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8fa2ff;
+}
+.frm-contact__dl dd {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: #fff;
+  display: grid;
+  gap: 3px;
+}
+.frm-contact__dl a:hover {
+  color: #ffd97a;
+}
+.frm-contact__form {
+  background: var(--dark-2);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  border-radius: var(--radius);
+  padding: 34px 34px 36px;
+}
+.frm-contact__form h3 {
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+  margin-bottom: 20px;
+}
+.frm-footer {
+  border-top: 1px solid rgb(255 255 255 / 0.08);
+}
+
 /* ------------------------------------------------------------ responsive */
 @media (max-width: 1120px) {
   .frm-qs__grid,
@@ -1611,6 +1806,10 @@
 @media (max-width: 900px) {
   .frm-section {
     padding: 76px 0;
+  }
+  .frm-contact {
+    grid-template-columns: 1fr;
+    gap: 42px;
   }
   .frm-nav__links,
   .frm-nav__actions .frm-btn {

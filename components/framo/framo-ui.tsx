@@ -148,7 +148,95 @@ export function FramoNav() {
   );
 }
 
-const HERO_SLIDES = [
+/** Nav cho bản trang chủ Vexim (giao diện Framo, nội dung Vexim). */
+export function VeximNav({ locale }: { locale: "vi" | "en" }) {
+  const [open, setOpen] = useState(false);
+  const links: Array<[string, string]> =
+    locale === "vi"
+      ? [
+          ["Giải pháp", "#services"],
+          ["Quy trình", "#onboarding"],
+          ["Dự án", "#case"],
+          ["Kiến thức", "#blog"],
+          ["Liên hệ", "#contact"],
+        ]
+      : [
+          ["Solutions", "#services"],
+          ["Process", "#onboarding"],
+          ["Case study", "#case"],
+          ["Insights", "#blog"],
+          ["Contact", "#contact"],
+        ];
+  const cta = locale === "vi" ? "Nhận tư vấn" : "Get a consultation";
+  const langHref = locale === "vi" ? "/en" : "/";
+  const langLabel = locale === "vi" ? "EN" : "VI";
+  return (
+    <header className={`frm-nav${open ? " is-open" : ""}`}>
+      <div className="frm-wrap frm-nav__inner">
+        <a className="frm-logo" href="#top" aria-label="Vexim Global">
+          <img
+            className="frm-nav__logo-img"
+            src="/brand/logo-320.webp"
+            alt="Vexim Global"
+            width={320}
+            height={205}
+            decoding="async"
+          />
+        </a>
+        <nav className="frm-nav__links" aria-label="Main">
+          {links.map(([label, href]) => (
+            <a key={href} href={href}>
+              {label}
+            </a>
+          ))}
+        </nav>
+        <div className="frm-nav__actions">
+          <a
+            className="frm-nav__lang"
+            href={langHref}
+            hrefLang={locale === "vi" ? "en" : "vi"}
+          >
+            {langLabel}
+          </a>
+          <a className="frm-btn frm-btn--accent" href="#contact">
+            {cta}
+          </a>
+          <button
+            type="button"
+            className="frm-nav__burger"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
+      </div>
+      <div className="frm-nav__mobile">
+        {links.map(([label, href]) => (
+          <a key={href} href={href} onClick={() => setOpen(false)}>
+            {label}
+          </a>
+        ))}
+        <a className="frm-btn frm-btn--accent" href="#contact" onClick={() => setOpen(false)}>
+          {cta}
+        </a>
+      </div>
+    </header>
+  );
+}
+
+export type HeroSlide = {
+  num: string;
+  label: string;
+  caseText: string;
+  img: string;
+  alt: string;
+};
+
+const HERO_SLIDES: HeroSlide[] = [
   {
     num: "01",
     label: "IT & Security",
@@ -173,18 +261,18 @@ const HERO_SLIDES = [
   },
 ];
 
-export function FramoHero() {
+export function FramoHero({ slides = HERO_SLIDES }: { slides?: HeroSlide[] }) {
   const [active, setActive] = useState(0);
   useEffect(() => {
     const id = window.setInterval(() => {
-      setActive((i) => (i + 1) % HERO_SLIDES.length);
+      setActive((i) => (i + 1) % slides.length);
     }, 5500);
     return () => window.clearInterval(id);
-  }, []);
+  }, [slides.length]);
 
   return (
     <section className="frm-hero" aria-label="Client results">
-      {HERO_SLIDES.map((slide, i) => (
+      {slides.map((slide, i) => (
         <div
           key={slide.num}
           className={`frm-hero__slide${i === active ? " is-active" : ""}`}
@@ -208,7 +296,7 @@ export function FramoHero() {
         </div>
       ))}
       <div className="frm-hero__dots" role="tablist" aria-label="Slides">
-        {HERO_SLIDES.map((slide, i) => (
+        {slides.map((slide, i) => (
           <button
             key={slide.num}
             type="button"
