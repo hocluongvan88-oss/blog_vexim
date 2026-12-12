@@ -1,0 +1,1101 @@
+/*
+ * Bố cục trang dịch vụ /services/fda — dùng chung hệ nhận diện
+ * (app/design-system.css): ink/navy/blue, radius 2px, đường kẻ thay card,
+ * không shadow, không gradient trang trí, không pill.
+ *
+ * Scope: mọi lớp dưới `.fda-page` (main). Header sticky cao 100px (mobile)
+ * / 112px (md+: tiện ích 36px + chính 76px); jump bar dính ngay dưới nó.
+ */
+
+.fda-page {
+  --fda-header-h: 102px;
+}
+
+@media (min-width: 768px) {
+  .fda-page {
+    --fda-header-h: 114px;
+  }
+}
+
+/* Anchor không bị che bởi header (+ jump bar trên desktop). */
+.fda-page [id] {
+  scroll-margin-top: calc(var(--fda-header-h) + 16px);
+}
+
+@media (min-width: 1024px) {
+  .fda-page [id] {
+    scroll-margin-top: calc(var(--fda-header-h) + 72px);
+  }
+}
+
+.fda-section {
+  padding-block: 48px;
+}
+
+@media (min-width: 768px) {
+  .fda-section {
+    padding-block: var(--ds-section);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Heading section: h2 trái + lead phải (canh dưới), không eyebrow.    */
+/* ------------------------------------------------------------------ */
+
+.fda-head {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.fda-head h2 {
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--ds-ink);
+  text-wrap: balance;
+}
+
+.fda-lead {
+  color: var(--ds-ink-muted);
+  font-size: 16.5px;
+  line-height: 1.65;
+  max-width: 58ch;
+}
+
+@media (min-width: 1024px) {
+  .fda-head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: end;
+    margin-bottom: 48px;
+  }
+
+  .fda-head .fda-lead {
+    justify-self: end;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero: ảnh full-bleed + scrim, không card nổi.                       */
+/* ------------------------------------------------------------------ */
+
+.fda-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  color: #fff;
+  padding-block: 56px 64px;
+  min-height: 540px;
+}
+
+@media (min-width: 1024px) {
+  .fda-hero {
+    min-height: 640px;
+    padding-block: 80px 88px;
+  }
+}
+
+.fda-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.fda-hero__media img {
+  object-fit: cover;
+  object-position: center;
+}
+
+.fda-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(8, 18, 38, 0.68) 0%, rgba(8, 18, 38, 0.34) 45%, rgba(8, 18, 38, 0.8) 100%),
+    linear-gradient(90deg, rgba(8, 18, 38, 0.86) 0%, rgba(8, 18, 38, 0.5) 58%, rgba(8, 18, 38, 0.22) 100%);
+}
+
+.fda-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.fda-crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.fda-crumbs a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fda-hero h1 {
+  font-size: clamp(32px, 4.4vw, 56px);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.015em;
+  max-width: 880px;
+}
+
+.fda-hero__accent {
+  display: block;
+  margin-top: 8px;
+  color: var(--ds-blue-300);
+}
+
+.fda-hero__lead {
+  margin-top: 20px;
+  max-width: 560px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.fda-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.fda-hero__facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 720px;
+  margin-top: 44px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 639px) {
+  .fda-hero__facts {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+.fda-hero__fact strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.fda-hero__fact span {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+/* ------------------------------------------------------------------ */
+/* Jump bar dính dưới header (desktop).                                */
+/* ------------------------------------------------------------------ */
+
+.fda-jump {
+  display: none;
+  position: sticky;
+  top: var(--fda-header-h);
+  z-index: 40;
+  background: #fff;
+  border-bottom: 1px solid var(--ds-line);
+}
+
+@media (min-width: 1024px) {
+  .fda-jump {
+    display: block;
+  }
+}
+
+.fda-jump__inner {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 56px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.fda-jump__inner::-webkit-scrollbar {
+  display: none;
+}
+
+.fda-jump__link {
+  flex: none;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: var(--ds-ink-muted);
+  text-decoration: none;
+  border-radius: 2px;
+}
+
+.fda-jump__link:hover {
+  color: var(--ds-navy-900);
+  background: var(--ds-paper-soft);
+}
+
+.fda-jump .ds-btn {
+  flex: none;
+  margin-left: auto;
+  min-height: 38px;
+  padding: 8px 18px;
+  font-size: 14px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tóm tắt thủ tục (dl hairline).                                      */
+/* ------------------------------------------------------------------ */
+
+.fda-facts-list {
+  margin: 0;
+  border-bottom: 1px solid var(--ds-line);
+}
+
+.fda-facts-list__row {
+  display: grid;
+  gap: 6px;
+  padding-block: 18px;
+  border-top: 1px solid var(--ds-line);
+}
+
+@media (min-width: 768px) {
+  .fda-facts-list__row {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 32px;
+    align-items: baseline;
+  }
+}
+
+.fda-facts-list dt {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ds-ink);
+}
+
+.fda-facts-list dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ds-ink-muted);
+}
+
+.fda-related {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 20px;
+  margin-top: 28px;
+  font-size: 14.5px;
+}
+
+.fda-related > span {
+  color: var(--ds-ink-faint);
+}
+
+.fda-related a {
+  color: var(--ds-blue-600);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.fda-related a:hover {
+  color: var(--ds-navy-900);
+}
+
+/* ------------------------------------------------------------------ */
+/* Khởi tạo nhanh: các bước + panel form.                             */
+/* ------------------------------------------------------------------ */
+
+.fda-intake {
+  display: grid;
+  gap: 40px;
+}
+
+@media (min-width: 1024px) {
+  .fda-intake {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+.fda-intake__step {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 16px;
+  padding-block: 18px;
+  border-top: 1px solid var(--ds-line);
+}
+
+.fda-intake__step:last-child {
+  border-bottom: 1px solid var(--ds-line);
+}
+
+.fda-intake__num {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ds-blue-600);
+  padding-top: 2px;
+}
+
+.fda-intake__step h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ds-ink);
+}
+
+.fda-intake__step p {
+  margin-top: 4px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ds-ink-muted);
+}
+
+.fda-panel {
+  background: #fff;
+  border: 1px solid var(--ds-line);
+  border-radius: 2px;
+  padding: 24px;
+}
+
+@media (min-width: 768px) {
+  .fda-panel {
+    padding: 28px;
+  }
+}
+
+.fda-panel__head {
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid var(--ds-line);
+}
+
+.fda-panel__head h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ds-ink);
+}
+
+.fda-panel__head p {
+  margin-top: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ds-ink-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Đối tượng cần đăng ký: hàng list, không card.                      */
+/* ------------------------------------------------------------------ */
+
+.fda-who {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ds-line);
+}
+
+.fda-who__row {
+  display: grid;
+  gap: 8px;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--ds-line);
+}
+
+@media (min-width: 900px) {
+  .fda-who__row {
+    grid-template-columns: 44px minmax(0, 5fr) minmax(0, 8fr);
+    gap: 32px;
+    align-items: baseline;
+  }
+}
+
+.fda-who__num {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ds-blue-600);
+}
+
+.fda-who__row h3 {
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ds-ink);
+}
+
+.fda-who__row p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ds-ink-muted);
+}
+
+/* ------------------------------------------------------------------ */
+/* Bảng tiêu chí.                                                      */
+/* ------------------------------------------------------------------ */
+
+.fda-table-wrap {
+  overflow-x: auto;
+  background: #fff;
+  border-top: 1px solid var(--ds-line);
+  border-bottom: 1px solid var(--ds-line);
+}
+
+.fda-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.fda-table th,
+.fda-table td {
+  padding: 16px 20px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.fda-table thead th {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ds-ink-muted);
+  background: var(--ds-paper-soft);
+}
+
+.fda-table thead .fda-table__hl {
+  background: var(--ds-navy-900);
+  color: #fff;
+  font-size: 14.5px;
+}
+
+.fda-table tbody th {
+  font-weight: 600;
+  color: var(--ds-ink);
+  width: 26%;
+}
+
+.fda-table tbody td {
+  line-height: 1.6;
+  color: var(--ds-ink-muted);
+}
+
+.fda-table tbody .fda-table__hl {
+  background: #f2f5fa;
+  color: var(--ds-ink);
+}
+
+.fda-table tbody tr + tr > * {
+  border-top: 1px solid var(--ds-line);
+}
+
+.fda-table__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.fda-table__hint {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--ds-ink-faint);
+}
+
+/* ------------------------------------------------------------------ */
+/* Quy trình: timeline ngang (desktop) / hàng xếp dọc (mobile).        */
+/* ------------------------------------------------------------------ */
+
+.fda-flow {
+  display: grid;
+  border-top: 1px solid var(--ds-line-strong);
+}
+
+@media (min-width: 1024px) {
+  .fda-flow {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.fda-flow__step {
+  padding-block: 22px;
+  border-bottom: 1px solid var(--ds-line);
+}
+
+@media (min-width: 1024px) {
+  .fda-flow__step {
+    padding: 24px;
+    border-bottom: 0;
+    border-right: 1px solid var(--ds-line);
+  }
+
+  .fda-flow__step:first-child {
+    padding-left: 0;
+  }
+
+  .fda-flow__step:last-child {
+    border-right: 0;
+    padding-right: 0;
+  }
+}
+
+.fda-flow__num {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ds-blue-600);
+}
+
+.fda-flow__step h3 {
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ds-ink);
+}
+
+.fda-flow__step p {
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--ds-ink-muted);
+}
+
+.fda-flow__note {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--ds-ink-faint);
+}
+
+.fda-flow__foot {
+  margin-top: 28px;
+  max-width: 760px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ds-ink-faint);
+}
+
+/* ------------------------------------------------------------------ */
+/* Hồ sơ thực tế.                                                      */
+/* ------------------------------------------------------------------ */
+
+.fda-docs {
+  display: grid;
+  gap: 32px;
+}
+
+@media (min-width: 900px) {
+  .fda-docs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+}
+
+.fda-doc {
+  padding-top: 24px;
+  border-top: 1px solid var(--ds-line);
+}
+
+.fda-doc h3 {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ds-ink);
+}
+
+.fda-doc__sub {
+  margin-top: 4px;
+  font-size: 14.5px;
+  color: var(--ds-ink-muted);
+}
+
+.fda-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  margin-top: 18px;
+  background: #fff;
+  border: 1px solid var(--ds-line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.fda-frame__link {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.fda-frame__link img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.fda-frame__fallback {
+  max-width: 300px;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.fda-frame__fallback strong {
+  display: block;
+  font-size: 15.5px;
+  color: var(--ds-ink);
+}
+
+.fda-frame__fallback span {
+  display: block;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ds-ink-muted);
+}
+
+.fda-doc__note {
+  margin-top: 16px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ds-ink-muted);
+}
+
+.fda-doc__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 4px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ds-blue-600);
+  text-decoration: none;
+}
+
+.fda-doc__link:hover {
+  color: var(--ds-navy-900);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Case Libra: hàng hairline, ảnh một bên.                              */
+/* ------------------------------------------------------------------ */
+
+.fda-case {
+  border-top: 1px solid var(--ds-line);
+}
+
+.fda-case__row {
+  display: grid;
+  border-bottom: 1px solid var(--ds-line);
+}
+
+@media (min-width: 900px) {
+  .fda-case__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.fda-case__media {
+  position: relative;
+  min-height: 260px;
+  background: var(--ds-paper-soft);
+}
+
+.fda-case__media img {
+  object-fit: cover;
+}
+
+@media (min-width: 900px) {
+  .fda-case__media {
+    min-height: 340px;
+  }
+}
+
+.fda-case__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px 0;
+}
+
+@media (min-width: 900px) {
+  .fda-case__text {
+    padding: 40px;
+  }
+
+  .fda-case__row--flip .fda-case__media {
+    order: 2;
+  }
+
+  .fda-case__row--flip .fda-case__text {
+    order: 1;
+    padding-left: 0;
+  }
+
+  .fda-case__row:not(.fda-case__row--flip) .fda-case__text {
+    padding-right: 0;
+  }
+}
+
+.fda-case__num {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--ds-blue-600);
+}
+
+.fda-case__text h3 {
+  margin-top: 10px;
+  font-size: clamp(20px, 2vw, 24px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ds-ink);
+}
+
+.fda-case__sub {
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ds-ink-muted);
+}
+
+.fda-case__desc {
+  margin-top: 14px;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--ds-ink-muted);
+}
+
+.fda-case__note {
+  margin-top: 24px;
+  max-width: 760px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--ds-ink-faint);
+}
+
+.fda-case__cta {
+  margin-top: 32px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Đối tác: dải logo kiểu trang chủ, không khung.                      */
+/* ------------------------------------------------------------------ */
+
+.fda-partners {
+  padding-block: 40px;
+  border-top: 1px solid var(--ds-line);
+  border-bottom: 1px solid var(--ds-line);
+}
+
+.fda-partners__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 48px;
+}
+
+.fda-partners__label {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ds-ink-faint);
+  max-width: 240px;
+}
+
+.fda-partners__logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px 44px;
+}
+
+.fda-partners__logos img {
+  height: 34px;
+  width: auto;
+  filter: grayscale(1);
+  opacity: 0.7;
+  transition: filter 0.25s ease, opacity 0.25s ease;
+}
+
+.fda-partners__logos a:hover img,
+.fda-partners__logos img:hover {
+  filter: grayscale(0);
+  opacity: 1;
+}
+
+@media (max-width: 767px) {
+  .fda-partners__logos {
+    gap: 20px 28px;
+  }
+
+  .fda-partners__logos img {
+    height: 28px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Liên hệ: khối navy + panel form trắng.                              */
+/* ------------------------------------------------------------------ */
+
+.fda-contact {
+  background: var(--ds-navy-900);
+  color: #fff;
+}
+
+.fda-contact .fda-head h2 {
+  color: #fff;
+}
+
+.fda-contact .fda-lead {
+  color: var(--ds-on-navy-muted);
+}
+
+.fda-contact__grid {
+  display: grid;
+  gap: 44px;
+}
+
+@media (min-width: 1024px) {
+  .fda-contact__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
+    gap: 64px;
+    align-items: start;
+  }
+}
+
+.fda-contact__dl {
+  margin: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.fda-contact__row {
+  display: grid;
+  gap: 4px;
+  padding-block: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+@media (min-width: 768px) {
+  .fda-contact__row {
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 24px;
+    align-items: baseline;
+  }
+}
+
+.fda-contact__row dt {
+  font-size: 13px;
+  color: var(--ds-on-navy-muted);
+}
+
+.fda-contact__row dd {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #fff;
+}
+
+.fda-contact__row dd small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--ds-on-navy-muted);
+}
+
+.fda-contact__row a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.fda-contact__row a:hover {
+  color: var(--ds-blue-300);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fda-contact__panel {
+  background: #fff;
+  border-radius: 2px;
+  padding: 24px;
+  color: var(--ds-ink);
+}
+
+@media (min-width: 768px) {
+  .fda-contact__panel {
+    padding: 28px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* FAQ: hairline + dấu +/- thuần CSS.                                  */
+/* ------------------------------------------------------------------ */
+
+.fda-faq {
+  border-top: 1px solid var(--ds-line);
+}
+
+.fda-faq details {
+  border-bottom: 1px solid var(--ds-line);
+}
+
+.fda-faq summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-block: 20px;
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ds-ink);
+  cursor: pointer;
+  list-style: none;
+}
+
+.fda-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.fda-faq summary::after {
+  content: "+";
+  flex: none;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--ds-blue-600);
+}
+
+.fda-faq details[open] summary::after {
+  content: "\2013";
+}
+
+.fda-faq summary:hover {
+  color: var(--ds-navy-900);
+}
+
+.fda-faq summary:focus-visible {
+  outline: 2px solid var(--ds-blue-600);
+  outline-offset: 2px;
+}
+
+.fda-faq details p {
+  padding-bottom: 20px;
+  max-width: 78ch;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--ds-ink-muted);
+}
+
+.fda-faq__foot {
+  margin-top: 28px;
+  font-size: 15px;
+  color: var(--ds-ink-muted);
+}
+
+.fda-faq__foot a {
+  color: var(--ds-blue-600);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.fda-faq__foot a:hover {
+  color: var(--ds-navy-900);
+}
+
+.fda-sources {
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--ds-line);
+}
+
+.fda-sources h3 {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ds-ink);
+}
+
+.fda-sources ul {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .fda-sources ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 32px;
+  }
+}
+
+.fda-sources a {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ds-ink-muted);
+  text-decoration: none;
+}
+
+.fda-sources a:hover {
+  color: var(--ds-blue-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ------------------------------------------------------------------ */
+/* CTA cố định đáy cho mobile (tiện lợi, không cần JS).               */
+/* ------------------------------------------------------------------ */
+
+.fda-mobile-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 45;
+  display: none;
+  gap: 10px;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: #fff;
+  border-top: 1px solid var(--ds-line);
+}
+
+@media (max-width: 1023px) {
+  .fda-mobile-cta {
+    display: flex;
+  }
+
+  body:has(.fda-mobile-cta) {
+    padding-bottom: 72px;
+  }
+}
+
+.fda-mobile-cta .ds-btn {
+  flex: 1;
+  min-height: 44px;
+}
+
+.fda-mobile-cta .ds-btn--secondary {
+  flex: none;
+  padding-inline: 16px;
+}
