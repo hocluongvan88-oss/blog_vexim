@@ -706,11 +706,11 @@ export const HOME_MESSAGES = {
 } as const;
 
 export const VI_HOME_META = {
-  title: "Tuân thủ xuất khẩu & phát triển thị trường quốc tế | Vexim Global",
+  title: "Đưa sản phẩm Việt ra thị trường quốc tế | Vexim Global",
   description:
-    "Đăng ký cơ sở thực phẩm FDA, US Agent, FSVP, LLC & EIN, mã GACC cho hàng vào Trung Quốc, MFDS cho Hàn Quốc và MoCRA cho mỹ phẩm. Sau đó là website xuất khẩu và hiện diện tìm kiếm ở thị trường mục tiêu.",
+    "Vexim đồng hành cùng doanh nghiệp Việt về tuân thủ xuất khẩu, hiện diện số và kết nối giao thương quốc tế — bắt đầu từ nhu cầu thực tế của doanh nghiệp.",
   ogAlt:
-    "Vexim Global — tuân thủ xuất khẩu và phát triển thị trường quốc tế",
+    "Vexim Global — đồng hành cùng doanh nghiệp Việt trên hành trình xuất khẩu",
 } as const;
 
 export const VI_PRIVACY_META = {

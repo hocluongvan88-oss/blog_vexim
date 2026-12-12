@@ -228,7 +228,7 @@ export const ORGANIZATION_DESCRIPTION =
 export const PHONE_DISPLAY = VEXIM_PHONE_DISPLAY
 
 /** Homepage title and description; service pages keep their own localized metadata. */
-export const SITE_TITLE = "Export Compliance & International Market Development | Vexim Global"
+export const SITE_TITLE = "Take Vietnamese Products to Global Markets | Vexim Global"
 export const SITE_DESCRIPTION =
-  "FDA food facility registration, US Agent, FSVP, LLC & EIN, GACC codes for China, MFDS for Korea and MoCRA for cosmetics. Then an export website and search presence overseas."
+  "Vexim supports Vietnamese businesses with export compliance, digital presence and international trade connections — one clear step at a time."
 export const OG_IMAGE_ALT = "Vexim Global — export compliance and international market development"

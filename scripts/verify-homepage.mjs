@@ -41,70 +41,67 @@ assert.equal(fda("html").attr("lang"), "vi");
 assert.equal(fda('head meta[name="description"]').length, 1);
 
 for (const [locale, page, heading] of [
-  ["vi", vi, "Tuân thủ xuất khẩu và phát triển thị trường quốc tế"],
-  ["en", en, "Export compliance and international market development"],
+  ["vi", vi, "Đưa sản phẩm Việt đến đúng thị trường, đúng cách."],
+  ["en", en, "Take Vietnamese products to the right markets, the right way."],
 ]) {
-  assert.equal(page(".rv-home").length, 1, `${locale}: new homepage root`);
+  assert.equal(page(".vx-home").length, 1, `${locale}: redesigned homepage root`);
   assert.equal(page("main#main-content").length, 1);
   assert.equal(page("main h1").length, 1);
   assert.equal(page("main h1").text(), heading);
-  assert.equal(page("header.rv-header").length, 1);
-  assert.equal(page(".rv-nav a").length, 6, "header contains only the six approved navigation destinations");
-  assert.equal(page(".rv-mobile-menu").length, 1, "mobile navigation remains available");
-  assert.equal(page(".rv-locale a").length, 2, "header exposes VI and EN routes");
-  assert.equal(page("#services .rv-pillar").length, 3, "three commercial pillars are peers");
-  assert.equal(page("#services .rv-pillar").eq(0).find("h3").text(), locale === "en" ? "Export compliance" : "Tuân thủ xuất khẩu");
-  assert.equal(page("#services .rv-pillar").eq(1).find("h3").text(), locale === "en" ? "B2B trade marketplace" : "Sàn giao thương B2B");
-  assert.equal(page("#services .rv-pillar").eq(2).find("h3").text(), locale === "en" ? "Business websites" : "Website doanh nghiệp");
-  assert.equal(page("#services .rv-pillar").eq(0).find(".rv-pillar-links li").length, 7, "regulatory service links stay nested under the export compliance pillar");
-  assert.equal(page("#services .rv-pillar").eq(2).find(".rv-pillar-features li").length, 5, "website solutions stay nested under the website pillar");
-  assert.equal(page("#clients .rv-client-logos img").length, 5, "client logo list comes from the existing repository assets");
-  assert.equal(page("#expertise .rv-expertise-copy li").length, 3);
-  assert.equal(page("#process .rv-process-list li").length, 4);
-  assert.equal(page("#projects").length, 0, "unpopulated projects section is hidden");
-  assert.equal(page("#testimonials").length, 0, "unpopulated testimonials section is hidden");
+  assert.equal(page("header.vx-header").length, 1);
+  assert.equal(page(".vx-nav a").length, 4, "header navigation uses clear section destinations");
+  assert.equal(page(".vx-mobile-nav").length, 1, "mobile navigation remains available");
+  assert.equal(page(".vx-locale a").length, 2, "header exposes VI and EN routes");
+  assert.equal(page("#services .vx-service-card").length, 3, "three business pathways remain distinct");
+  assert.equal(page("#services .vx-service-links li").length, 7, "regulatory links stay grouped under compliance");
+  assert.equal(page("#journey .vx-journey-steps li").length, 3, "the first-contact journey has three clear steps");
   assert.equal(page("#contact form").length, 1, "existing consultation intake remains present");
   assert.ok(page('#contact input[name="company"][required]').length);
   assert.ok(page('#contact input[name="email"][type="email"][required]').length);
   assert.ok(page('#contact select[name="scope"]').length);
   assert.ok(page('#contact textarea[name="markets"][required]').length);
-  assert.ok(page("footer.rv-footer").length, "homepage footer is rendered");
-  assert.ok(page(".rv-footer a[href='/privacy'], .rv-footer a[href='/en/privacy']").length);
-  assert.doesNotMatch(page(".rv-home").text(), /Rovix|Consulo|Business Consulting|Recurring Earnings|Marvin Kinney|Jonathan William|95%|100%|Google Rating/i);
-  assert.doesNotMatch(page(".rv-home").text(), /[—–✨⭐]/, "homepage does not contain long-dash or decorative emoji copy");
-  for (const href of ["#contact", "#services", "#website-pillar"]) assert.ok(page(`a[href="${href}"]`).length > 0, `${locale}: ${href} anchor has a target`);
-  for (const image of page(".rv-home img").toArray()) {
+  assert.ok(page("footer.vx-footer").length, "homepage footer is rendered");
+  assert.ok(page(".vx-footer a[href='/privacy'], .vx-footer a[href='/en/privacy']").length);
+  assert.doesNotMatch(page(".vx-home").text(), /Rovix|Consulo|Business Consulting|Recurring Earnings|Marvin Kinney|Jonathan William|95%|100%|Google Rating/i);
+  assert.doesNotMatch(page(".vx-home").text(), /[✨⭐]/, "homepage does not contain decorative emoji copy");
+  for (const href of ["#contact", "#services", "#journey"]) assert.ok(page(`a[href="${href}"]`).length > 0, `${locale}: ${href} anchor has a target`);
+  for (const image of page(".vx-home img").toArray()) {
     const src = page(image).attr("src") || "";
     assert.ok(src.startsWith("/") || src.startsWith("https://"), `${locale}: image URL is safe and explicit (${src})`);
     assert.ok(page(image).attr("alt") !== undefined, `${locale}: image includes an alt attribute (${src})`);
   }
 }
 
-const css = readFileSync("components/home/vexim-compliance-home.css", "utf8");
-assert.match(css, /@media \(max-width: 1120px\)/);
-assert.match(css, /@media \(max-width: 920px\)/);
-assert.match(css, /@media \(max-width: 680px\)/);
-assert.match(css, /@media \(max-width: 380px\)/);
+const css = readFileSync("components/home/vexim-home-redesign.css", "utf8");
+assert.match(css, /@media \(max-width: 1080px\)/);
+assert.match(css, /@media \(max-width: 850px\)/);
+assert.match(css, /@media \(max-width: 620px\)/);
 assert.match(css, /prefers-reduced-motion/);
-assert.doesNotMatch(css, /backdrop-filter:\s*blur/);
+assert.match(css, /:focus-visible/);
+assert.doesNotMatch(css, /@import\s+url\(['"]https?:/);
 
 const cmsDefaults = readFileSync("lib/homepage-content-defaults.ts", "utf8");
 const cmsApi = readFileSync("app/api/admin/homepage-content/route.ts", "utf8");
 const admin = readFileSync("app/(site)/admin/(dashboard)/homepage/page.tsx", "utf8");
-const homepageComponent = readFileSync("components/home/vexim-compliance-home.tsx", "utf8");
+const cmsLoader = readFileSync("lib/homepage-content-cms.ts", "utf8");
+const homepageComponent = readFileSync("components/home/vexim-home-redesign.tsx", "utf8");
 assert.match(cmsDefaults, /HOME_CONTENT_FIELDS:[\s\S]*?heroTitle[\s\S]*?knowledgeLead/);
 assert.match(cmsDefaults, /normalizeHomepageContent/);
 assert.match(cmsApi, /sections:\s*\{\s*\.\.\.oldSections,\s*\.\.\.submittedSections\s*\}/);
 assert.match(cmsApi, /revalidatePath\("\/", "page"\)/);
 assert.match(cmsApi, /revalidatePath\("\/en", "page"\)/);
+assert.match(cmsLoader, /stored\.homepageVersion !== 2/);
+assert.match(cmsApi, /stored\.homepageVersion === 2/);
 assert.match(admin, /Hiển thị section/);
 assert.match(admin, /Đường dẫn hình ảnh/);
 assert.match(admin, /Thêm dự án thực tế/);
 assert.match(admin, /Thêm phản hồi được phép sử dụng/);
 assert.match(admin, /Liên kết dịch vụ con/);
 assert.match(admin, /Thêm liên kết dịch vụ/);
-assert.match(homepageComponent, /ConsultationDialog defaultService/);
-assert.match(homepageComponent, /rv-pillar-links/);
+assert.match(homepageComponent, /ConsultationForm locale/);
+assert.match(homepageComponent, /vx-service-links/);
+assert.match(cmsDefaults, /homepageVersion:\s*2/);
+assert.match(cmsApi, /homepageVersion:\s*2/);
 assert.match(admin, /SEO title/);
 
-console.log("Homepage verification passed: bilingual Vexim homepage structure, three pillars, real-only optional data, preserved SEO/routes/form and CMS controls.");
+console.log("Homepage verification passed: fresh bilingual Vexim design, service paths, preserved SEO/routes/form and non-destructive CMS draft isolation.");

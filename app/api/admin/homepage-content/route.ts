@@ -17,10 +17,19 @@ export async function GET() {
     console.error("[homepage-cms] Read failed:", error)
     return NextResponse.json({ error: "Không đọc được nội dung. Hãy kiểm tra cấu hình CMS homepage." }, { status: 503 })
   }
-  const rows = (data ?? []).map((row) => ({
-    ...row,
-    content: normalizeHomepageContent(row.content, row.locale === "en" ? "en" : "vi"),
-  }))
+  const rows = (data ?? []).map((row) => {
+    const locale = row.locale === "en" ? "en" : "vi"
+    const stored = row.content && typeof row.content === "object" && !Array.isArray(row.content)
+      ? row.content as Record<string, unknown>
+      : {}
+    return {
+      ...row,
+      // Show the new authored baseline for legacy draft rows; do not delete or mutate stored data on read.
+      content: stored.homepageVersion === 2
+        ? normalizeHomepageContent(stored, locale)
+        : normalizeHomepageContent(null, locale),
+    }
+  })
   return NextResponse.json({ rows })
 }
 
@@ -79,6 +88,7 @@ export async function PUT(request: Request) {
     const normalized = normalizeHomepageContent(merged, locale)
     const content: EditableHomeContent & Record<string, unknown> = {
       ...oldContent,
+      homepageVersion: 2,
       ...normalized,
       heroTitle: normalized.sections.hero.title,
       heroLead: normalized.sections.hero.description,

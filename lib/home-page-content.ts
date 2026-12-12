@@ -277,10 +277,10 @@ export const CONSULTATION_OPTIONS: Record<
 
 export const HOME_HERO = {
   vi: {
-    h1: "Tuân thủ xuất khẩu và phát triển thị trường quốc tế",
-    lead: "Vexim Global hỗ trợ doanh nghiệp thực phẩm Việt Nam đáp ứng các yêu cầu pháp lý tại thị trường nhập khẩu, xây dựng website và tiếp cận khách hàng quốc tế.",
-    primaryCta: "Tìm hiểu dịch vụ",
-    secondaryCta: "Liên hệ tư vấn",
+    h1: "Đưa sản phẩm Việt đến đúng thị trường, đúng cách.",
+    lead: "Mỗi thị trường có yêu cầu riêng. Vexim giúp doanh nghiệp nhìn rõ việc cần chuẩn bị — từ tuân thủ xuất khẩu đến hiện diện trực tuyến và kết nối người mua quốc tế.",
+    primaryCta: "Tìm hướng đi phù hợp",
+    secondaryCta: "Bắt đầu cuộc trao đổi",
     image: {
       src: "/home/vexim-home-hero.jpg",
       width: 1536,
@@ -289,10 +289,10 @@ export const HOME_HERO = {
     },
   },
   en: {
-    h1: "Export compliance and international market development",
-    lead: "Vexim Global helps Vietnamese food businesses meet the legal requirements of their importing markets, build an export website and reach international buyers.",
-    primaryCta: "See our services",
-    secondaryCta: "Talk to us",
+    h1: "Take Vietnamese products to the right markets, the right way.",
+    lead: "Every market has its own requirements. Vexim helps you see what needs to happen next — from export compliance to online presence and buyer connections.",
+    primaryCta: "Find your next step",
+    secondaryCta: "Start a conversation",
     image: {
       src: "/home/vexim-home-hero.jpg",
       width: 1536,

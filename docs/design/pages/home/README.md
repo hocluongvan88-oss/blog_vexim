@@ -6,32 +6,27 @@
 
 Homepage routes `/` (Vietnamese) and `/en` (English). The redesign replaces the old homepage composition without changing the application architecture, service/blog URLs, client portal, Admin authentication, standalone Vexim Trade, or enquiry API contract.
 
-The visual direction follows the accessible Rovix Home 3 page-content reference and the owner's written adaptation, with additional Apple-inspired restraint: a sharp typographic hierarchy using Vexim's Be Vietnam Pro, generous whitespace, concise labels, large relevant photography, quiet neutral surfaces, direct navigation and minimal interaction chrome. A follow-up polish adds a warmer near-white canvas, subtle blue atmospheric highlights, softly rounded imagery and service cards, translucent navigation, and restrained elevation—welcoming and composed while retaining Vexim's professional tone. This borrows general UX principles, not Apple's logo, copy, assets, or exact page composition. Browser screenshots/computed CSS have not been captured in this environment; measurements are implementation approximations, not pixel-exact visual QA. See [`rovix-analysis.md`](rovix-analysis.md).
+The homepage has been re-conceived as a fresh bilingual editorial experience rather than another polish pass: warm paper tones, deep coastal teal, restrained terracotta accents, local Vietnamese typography, human-scale photography and asymmetrical image frames. The narrative moves from a clear export promise to three practical pathways, a listening-first approach, an understandable first-contact journey and the existing consultation form. No customer proof, demo metrics or placeholder testimonials are shown. The visual direction borrows broad modern-product UX principles without copying another brand. Screenshot-based visual QA is still pending. See [`rovix-analysis.md`](rovix-analysis.md).
 
 ## Implemented page structure
 
 `components/home/vexim-compliance-home.tsx` renders the new homepage components:
 
-1. Vexim header with the six approved navigation links, VI/EN, mobile disclosure and the existing Consultation Dialog.
-2. Hero with the approved positioning, local export/logistics photo and editable primary/secondary CTA.
-3. Three capability statements without demo metrics.
-4. Vexim introduction with editable image/copy/CTA.
-5. Three peer business pillars in order: export compliance, Vexim Trade B2B and business websites.
-6. Existing Vexim customer-logo assets, editable as a repeatable list.
-7. Expertise statements and relevant imagery without decorative skill percentages.
-8. Projects, only when real content is entered; default hidden.
-9. Four-step work process.
-10. Testimonials, only when real content is entered; default hidden.
-11. Consultation CTA and the existing digital-audit enquiry form/API.
-12. Latest published blog cards with real cover images; hidden when no eligible articles exist.
-13. Reorganized Vexim footer using existing official profile/contact sources and editable footer values.
+1. A fine brand sign-off and compact sticky navigation with responsive mobile disclosure and VI/EN routes.
+2. A new hero with a clear export-market promise, actual Vexim asset, direct next steps and factual market/service cues.
+3. A short promise strip that frames three customer needs without inflated claims or performance numbers.
+4. Three distinct pathways: export compliance, Vexim Trade and digital presence; regulatory links remain nested under compliance.
+5. A listening-first company story and a practical three-step first-contact journey.
+6. A bilingual consultation section wired to the existing digital-audit form/API, plus official contact details.
+7. A quieter, reorganized footer using the verified company profile. No draft client logos, testimonials, sample projects or article cards are shown.
 
-React components are in `components/home/vexim-compliance-home.tsx`; the scoped responsive stylesheet is `components/home/vexim-compliance-home.css`. Header and footer are homepage-scoped; shared service/blog/portal/admin layout is not refactored.
+The new UI lives in `components/home/vexim-home-redesign.tsx` and `components/home/vexim-home-redesign.css`. Existing service, blog, privacy, portal and Admin routes remain untouched.
 
 ## CRM and metadata
 
 - Existing table: `homepage_content`, keyed by `vi` and `en`, existing JSONB column. No new CMS/table or migration was introduced.
-- Original ten text keys are retained, adapted for older rows, and synchronized on save.
+- The fresh homepage uses content revision 2. Legacy draft rows without that marker are ignored by public rendering and Admin GET returns the new authored defaults; those stored rows are not deleted or mutated by a read. An authenticated Admin save marks the row as revision 2.
+- Original ten text keys are retained and synchronized on save for compatibility.
 - Typed section content adds text, localized media URL/alt, CTA/link, visibility, repeatable ordered items, logos, projects, testimonials, process, footer contacts and SEO fields. Admin form: `/admin/homepage`.
 - Existing authenticated API stays at `/api/admin/homepage-content`. It merges current JSON keys, saves through service role only after Admin authorization and revalidates `/` and `/en`.
 - Blog cards continue to query published rows in the existing `posts` table. No mock articles are generated.
