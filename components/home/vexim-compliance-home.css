@@ -1,7 +1,7 @@
 /* Homepage implementation following the editorial image-and-type rhythm of Rovix Home 3.
    Vexim palette and Be Vietnam Pro come from the existing repository brand resources. */
 .rv-home {
-  --rv-ink: var(--ds-navy-900, #0f254e);
+  --rv-ink: var(--ds-ink, #17202b);
   --rv-blue: var(--ds-blue-600, #2f5a96);
   --rv-copy: var(--ds-ink-muted, #3b4450);
   --rv-muted: var(--ds-ink-faint, #5a6472);
@@ -11,7 +11,7 @@
   --rv-on-dark: #fff;
   color: var(--rv-ink);
   background: var(--rv-paper);
-  font-family: var(--font-be-vietnam-pro, "Be Vietnam Pro", sans-serif);
+  font-family: var(--font-vexim-home-vi, var(--font-be-vietnam-pro, "Be Vietnam Pro", sans-serif));
   font-size: 16px;
   line-height: 1.6;
   overflow: clip;
@@ -20,13 +20,15 @@
 .rv-home h1, .rv-home h2, .rv-home h3, .rv-home p, .rv-home figure { margin: 0; }
 .rv-home img { display: block; max-width: 100%; }
 .rv-home a { color: inherit; }
+.rv-home :focus-visible { outline: 2px solid var(--rv-blue); outline-offset: 4px; }
+.rv-home [id] { scroll-margin-top: 102px; }
 .rv-container { width: min(1240px, calc(100% - 80px)); margin-inline: auto; }
 .rv-skip { position: absolute; left: -10000px; top: 8px; z-index: 100; padding: 10px 14px; background: white; color: var(--rv-ink); }
 .rv-skip:focus { left: 12px; }
 
 /* Header */
 .rv-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--rv-line); background: rgb(255 255 255 / 97%); }
-.rv-header-inner { position: relative; display: flex; min-height: 88px; align-items: center; justify-content: space-between; gap: 28px; }
+.rv-header-inner { position: relative; display: flex; min-height: 84px; align-items: center; justify-content: space-between; gap: 28px; }
 .rv-logo { display: flex; width: 120px; flex: 0 0 120px; align-items: center; }
 .rv-logo img { width: 100%; height: auto; }
 .rv-nav { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 2vw, 31px); }
@@ -43,11 +45,11 @@
 .rv-mobile-menu { display: none; }
 
 /* Hero */
-.rv-hero { padding-block: clamp(52px, 6.3vw, 92px) clamp(56px, 7vw, 100px); background: var(--rv-soft); }
+.rv-hero { padding-block: clamp(68px, 8vw, 112px) clamp(68px, 8vw, 112px); background: var(--rv-paper); }
 .rv-hero-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: clamp(38px, 6.5vw, 96px); }
 .rv-hero-copy { max-width: 620px; padding-block: 15px; }
-.rv-eyebrow { color: var(--rv-blue); font-size: 11px; font-weight: 700; letter-spacing: .13em; line-height: 1.5; text-transform: uppercase; }
-.rv-home h1 { max-width: 12ch; margin-top: 22px; color: var(--rv-ink); font-size: clamp(44px, 5.3vw, 76px); font-weight: 600; letter-spacing: -.055em; line-height: 1.07; text-wrap: balance; }
+.rv-eyebrow { color: var(--rv-blue); font-size: 11px; font-weight: 700; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; }
+.rv-home h1 { max-width: 12ch; margin-top: 22px; color: var(--rv-ink); font-size: clamp(44px, 5vw, 70px); font-weight: 600; letter-spacing: -.06em; line-height: 1.04; text-wrap: balance; }
 .rv-hero-lead { max-width: 56ch; margin-top: 23px !important; color: var(--rv-copy); font-size: clamp(15px, 1.25vw, 18px); line-height: 1.75; }
 .rv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 26px; margin-top: 31px; }
 .rv-button { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 24px; padding: 0 17px; text-decoration: none; font-size: 13px; font-weight: 600; transition: background .2s ease, color .2s ease; }
@@ -60,7 +62,7 @@
 .rv-hero-image { width: 100%; height: clamp(430px, 43vw, 625px); object-fit: cover; object-position: center; }
 
 /* Value strip: three equally weighted columns, no decorative score or customer metric. */
-.rv-values { padding-block: clamp(46px, 5.4vw, 74px); border-bottom: 1px solid var(--rv-line); }
+.rv-values { padding-block: clamp(52px, 6vw, 82px); border-bottom: 1px solid var(--rv-line); background: var(--rv-soft); }
 .rv-values .rv-container { display: grid; grid-template-columns: minmax(210px, .78fr) minmax(0, 1.72fr); align-items: start; gap: clamp(38px, 7vw, 104px); }
 .rv-values-heading h2 { max-width: 18ch; margin-top: 12px; font-size: clamp(23px, 2.3vw, 32px); font-weight: 600; letter-spacing: -.035em; line-height: 1.28; }
 .rv-values-heading > p:not(.rv-eyebrow) { margin-top: 12px; color: var(--rv-copy); font-size: 14px; }
@@ -103,6 +105,16 @@
 .rv-pillar-features { display: flex; flex-wrap: wrap; gap: 8px 13px; margin: 14px 0 0; padding: 0; list-style: none; }
 .rv-pillar-features li { padding-left: 10px; border-left: 1px solid var(--rv-line); color: var(--rv-muted); font-size: 11px; line-height: 1.5; }
 .rv-pillar-features li:first-child { padding-left: 0; border-left: 0; }
+.rv-pillar-links { margin-top: 16px; border-top: 1px solid var(--rv-line); }
+.rv-pillar-links summary { display: flex; min-height: 42px; align-items: center; justify-content: space-between; gap: 12px; color: var(--rv-ink); cursor: pointer; font-size: 12px; font-weight: 600; list-style: none; }
+.rv-pillar-links summary::-webkit-details-marker { display: none; }
+.rv-pillar-links summary svg { transition: transform .2s ease; }
+.rv-pillar-links[open] summary svg { transform: rotate(180deg); }
+.rv-pillar-links ul { margin: 0; padding: 0 0 7px; list-style: none; }
+.rv-pillar-links li a { display: flex; min-height: 36px; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0; border-top: 1px solid var(--rv-line); color: var(--rv-copy); font-size: 12px; text-decoration: none; }
+.rv-pillar-links li a svg { color: var(--rv-blue); opacity: .72; transition: transform .2s ease, opacity .2s ease; }
+.rv-pillar-links li a:hover { color: var(--rv-blue); }
+.rv-pillar-links li a:hover svg { opacity: 1; transform: translate(2px, -2px); }
 .rv-pillar-copy > .rv-text-link { margin-top: 16px; font-size: 12px; }
 
 /* Client marks stay flat and unframed. */

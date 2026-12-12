@@ -56,7 +56,7 @@ for (const [locale, page, heading] of [
   assert.equal(page("#services .rv-pillar").eq(0).find("h3").text(), locale === "en" ? "Export compliance" : "Tuân thủ xuất khẩu");
   assert.equal(page("#services .rv-pillar").eq(1).find("h3").text(), locale === "en" ? "B2B trade marketplace" : "Sàn giao thương B2B");
   assert.equal(page("#services .rv-pillar").eq(2).find("h3").text(), locale === "en" ? "Business websites" : "Website doanh nghiệp");
-  assert.equal(page("#services .rv-pillar").eq(0).find(".rv-pillar-features li").length, 7, "regulatory services stay nested under the export compliance pillar");
+  assert.equal(page("#services .rv-pillar").eq(0).find(".rv-pillar-links li").length, 7, "regulatory service links stay nested under the export compliance pillar");
   assert.equal(page("#services .rv-pillar").eq(2).find(".rv-pillar-features li").length, 5, "website solutions stay nested under the website pillar");
   assert.equal(page("#clients .rv-client-logos img").length, 5, "client logo list comes from the existing repository assets");
   assert.equal(page("#expertise .rv-expertise-copy li").length, 3);
@@ -91,6 +91,7 @@ assert.doesNotMatch(css, /backdrop-filter:\s*blur/);
 const cmsDefaults = readFileSync("lib/homepage-content-defaults.ts", "utf8");
 const cmsApi = readFileSync("app/api/admin/homepage-content/route.ts", "utf8");
 const admin = readFileSync("app/(site)/admin/(dashboard)/homepage/page.tsx", "utf8");
+const homepageComponent = readFileSync("components/home/vexim-compliance-home.tsx", "utf8");
 assert.match(cmsDefaults, /HOME_CONTENT_FIELDS:[\s\S]*?heroTitle[\s\S]*?knowledgeLead/);
 assert.match(cmsDefaults, /normalizeHomepageContent/);
 assert.match(cmsApi, /sections:\s*\{\s*\.\.\.oldSections,\s*\.\.\.submittedSections\s*\}/);
@@ -100,6 +101,10 @@ assert.match(admin, /Hiển thị section/);
 assert.match(admin, /Đường dẫn hình ảnh/);
 assert.match(admin, /Thêm dự án thực tế/);
 assert.match(admin, /Thêm phản hồi được phép sử dụng/);
+assert.match(admin, /Liên kết dịch vụ con/);
+assert.match(admin, /Thêm liên kết dịch vụ/);
+assert.match(homepageComponent, /ConsultationDialog defaultService/);
+assert.match(homepageComponent, /rv-pillar-links/);
 assert.match(admin, /SEO title/);
 
 console.log("Homepage verification passed: bilingual Vexim homepage structure, three pillars, real-only optional data, preserved SEO/routes/form and CMS controls.");

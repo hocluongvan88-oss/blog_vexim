@@ -6,7 +6,7 @@
 
 Homepage routes `/` (Vietnamese) and `/en` (English). The redesign replaces the old homepage composition without changing the application architecture, service/blog URLs, client portal, Admin authentication, standalone Vexim Trade, or enquiry API contract.
 
-The visual direction follows the accessible Rovix Home 3 page-content reference and the owner's written adaptation: editorial typography, a large asymmetrical image-led hero, simple section backgrounds, aligned service imagery, clear ruled content groups, restrained interactions, and responsive stacking. Browser screenshots/computed CSS have not been captured in this environment; measurements are implementation approximations, not pixel-exact visual QA. See [`rovix-analysis.md`](rovix-analysis.md).
+The visual direction follows the accessible Rovix Home 3 page-content reference and the owner's written adaptation, with additional Apple-inspired restraint: a sharp typographic hierarchy using Vexim's Be Vietnam Pro, generous whitespace, concise labels, large relevant photography, quiet neutral surfaces, direct navigation and minimal interaction chrome. This borrows general UX principles, not Apple's logo, copy, assets, or exact page composition. Browser screenshots/computed CSS have not been captured in this environment; measurements are implementation approximations, not pixel-exact visual QA. See [`rovix-analysis.md`](rovix-analysis.md).
 
 ## Implemented page structure
 

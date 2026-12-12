@@ -2,6 +2,8 @@ import { HOME_CLIENT_LOGOS, type HomeLocale } from "@/lib/home-page-content"
 import { ADDRESS, PUBLIC_EMAIL } from "@/lib/business-profile"
 import { VEXIM_PHONE_DISPLAY } from "@/lib/contact-info"
 
+export type HomepageSubLink = { label: string; href: string }
+
 export type HomepageItem = {
   title: string
   description: string
@@ -11,6 +13,7 @@ export type HomepageItem = {
   ctaLabel: string
   category: string
   features: string[]
+  links: HomepageSubLink[]
 }
 
 export type HomepageSection = {
@@ -64,7 +67,7 @@ export const HOME_CONTENT_FIELDS: (keyof Omit<EditableHomeContent, "sections">)[
 
 const emptyItem = (locale: HomeLocale): HomepageItem => ({
   title: "", description: "", imageUrl: "", imageAlt: "", href: "", ctaLabel: "",
-  category: "", features: [],
+  category: "", features: [], links: [],
 })
 
 function section(
@@ -79,7 +82,7 @@ function section(
 
 const clientLogos = HOME_CLIENT_LOGOS.map((logo) => ({
   title: logo.name, description: "", imageUrl: logo.src, imageAlt: logo.name,
-  href: "", ctaLabel: "", category: "", features: [],
+  href: "", ctaLabel: "", category: "", features: [], links: [],
 }))
 
 export const DEFAULT_HOME_CONTENT: Record<HomeLocale, EditableHomeContent> = {
@@ -119,7 +122,7 @@ export const DEFAULT_HOME_CONTENT: Record<HomeLocale, EditableHomeContent> = {
       pillars: section({
         eyebrow: "LĨNH VỰC KINH DOANH", title: "Ba lĩnh vực kinh doanh chính",
         description: "", items: [
-          { ...emptyItem("vi"), title: "Tuân thủ xuất khẩu", description: "Hỗ trợ doanh nghiệp đáp ứng các yêu cầu pháp lý tại thị trường nhập khẩu.", imageUrl: "/fda-food-safety-inspection-laboratory-professional.jpg", imageAlt: "Kiểm tra tuân thủ và an toàn thực phẩm", href: "/services/fda", ctaLabel: "Tìm hiểu dịch vụ", features: ["FDA Hoa Kỳ", "GACC Trung Quốc", "MFDS Hàn Quốc", "FSVP", "US Agent", "MoCRA", "Tuân thủ nhãn sản phẩm"] },
+          { ...emptyItem("vi"), title: "Tuân thủ xuất khẩu", description: "Hỗ trợ doanh nghiệp đáp ứng các yêu cầu pháp lý tại thị trường nhập khẩu.", imageUrl: "/fda-food-safety-inspection-laboratory-professional.jpg", imageAlt: "Kiểm tra tuân thủ và an toàn thực phẩm", href: "/services/fda", ctaLabel: "Tìm hiểu dịch vụ", links: [{ label: "FDA Hoa Kỳ", href: "/services/fda" }, { label: "GACC Trung Quốc", href: "/services/gacc" }, { label: "MFDS Hàn Quốc", href: "/services/mfds" }, { label: "FSVP", href: "/services/fsvp" }, { label: "US Agent", href: "/services/us-agent" }, { label: "MoCRA", href: "/services/cosmetics/mocra-registration" }, { label: "Tuân thủ nhãn", href: "/services/fda-label-check" }] },
           { ...emptyItem("vi"), title: "Sàn giao thương B2B", description: "Kết nối nhà sản xuất và doanh nghiệp xuất khẩu Việt Nam với nhà mua hàng quốc tế thông qua Vexim Trade.", imageUrl: "/home/export/veximtrade-marketplace.webp", imageAlt: "Nền tảng Vexim Trade", href: "/services/export-sales", ctaLabel: "Khám phá Vexim Trade", features: ["Vexim Trade kết nối nhà cung cấp Việt Nam với nhà mua hàng quốc tế"] },
           { ...emptyItem("vi"), title: "Website doanh nghiệp", description: "Xây dựng website đa ngôn ngữ, tối ưu SEO và phát triển hiện diện trực tuyến cho doanh nghiệp xuất khẩu.", imageUrl: "/home/catalog-device-800.webp", imageAlt: "Website doanh nghiệp trên thiết bị số", href: "#contact", ctaLabel: "Tìm hiểu giải pháp", features: ["Website doanh nghiệp xuất khẩu", "Website đa ngôn ngữ", "Website giới thiệu sản phẩm", "SEO quốc tế", "Quản trị và phát triển hiện diện trực tuyến"] },
         ],
@@ -205,7 +208,7 @@ export const DEFAULT_HOME_CONTENT: Record<HomeLocale, EditableHomeContent> = {
       }),
       pillars: section({
         eyebrow: "WHAT WE DO", title: "Three main business areas", description: "", items: [
-          { ...emptyItem("en"), title: "Export compliance", description: "Helping businesses meet legal requirements in destination markets.", imageUrl: "/fda-food-safety-inspection-laboratory-professional.jpg", imageAlt: "Food safety and compliance inspection", href: "/services/fda", ctaLabel: "Explore services", features: ["US FDA", "China GACC", "South Korea MFDS", "FSVP", "US Agent", "MoCRA", "Product labelling compliance"] },
+          { ...emptyItem("en"), title: "Export compliance", description: "Helping businesses meet legal requirements in destination markets.", imageUrl: "/fda-food-safety-inspection-laboratory-professional.jpg", imageAlt: "Food safety and compliance inspection", href: "/services/fda", ctaLabel: "Explore services", links: [{ label: "US FDA", href: "/services/fda" }, { label: "China GACC", href: "/services/gacc" }, { label: "South Korea MFDS", href: "/services/mfds" }, { label: "FSVP", href: "/services/fsvp" }, { label: "US Agent", href: "/services/us-agent" }, { label: "MoCRA", href: "/services/cosmetics/mocra-registration" }, { label: "Product labelling", href: "/services/fda-label-check" }] },
           { ...emptyItem("en"), title: "B2B trade marketplace", description: "Connecting Vietnamese manufacturers and exporters with international buyers through Vexim Trade.", imageUrl: "/home/export/veximtrade-marketplace.webp", imageAlt: "Vexim Trade platform", href: "/services/export-sales", ctaLabel: "Explore Vexim Trade", features: ["Vexim Trade connects Vietnamese suppliers with international buyers"] },
           { ...emptyItem("en"), title: "Business websites", description: "Building multilingual websites, international SEO and online presence for export businesses.", imageUrl: "/home/catalog-device-800.webp", imageAlt: "A business website on digital devices", href: "#contact", ctaLabel: "Explore the solution", features: ["Export business websites", "Multilingual websites", "Product showcase websites", "International SEO", "Online presence management and development"] },
         ],
@@ -280,6 +283,12 @@ function sanitizeItem(value: unknown, fallback: HomepageItem): HomepageItem {
     features: Array.isArray(input.features)
       ? input.features.slice(0, 30).map((feature) => cleanString(feature, "", 300)).filter(Boolean)
       : fallback.features,
+    links: Array.isArray(input.links)
+      ? input.links.slice(0, 30).map((link) => {
+          const entry = link && typeof link === "object" && !Array.isArray(link) ? link as Record<string, unknown> : {}
+          return { label: cleanString(entry.label, "", 200), href: safeLink(entry.href, "") }
+        }).filter((link) => link.label && link.href)
+      : fallback.links,
   }
 }
 

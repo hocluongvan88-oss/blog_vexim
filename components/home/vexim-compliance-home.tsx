@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { ArrowRight, ArrowUpRight, ChevronDown } from "lucide-react"
 import { ADDRESS, OPENING_HOURS_LABELS, PUBLIC_EMAIL, SOCIAL_PROFILES } from "@/lib/business-profile"
 import { VEXIM_PHONE_DISPLAY } from "@/lib/contact-info"
 import { CONSULTATION_OPTIONS, type HomeLocale } from "@/lib/home-page-content"
@@ -211,6 +211,10 @@ export function VeximComplianceHome({ locale, content = DEFAULT_HOME_CONTENT[loc
                     <h3><a href={item.href || "#contact"}>{item.title}</a></h3>
                     <p>{item.description}</p>
                     {item.features.length > 0 && <ul className="rv-pillar-features">{item.features.map((feature, featureIndex) => <li key={`${feature}-${featureIndex}`}>{feature}</li>)}</ul>}
+                    {item.links.length > 0 && <details className="rv-pillar-links">
+                      <summary>{locale === "en" ? "View related services" : "Xem dịch vụ liên quan"}<ChevronDown size={16} aria-hidden="true" /></summary>
+                      <ul>{item.links.map((link, linkIndex) => <li key={`${link.href}-${linkIndex}`}><a href={link.href}>{link.label}<ArrowUpRight size={14} aria-hidden="true" /></a></li>)}</ul>
+                    </details>}
                     {item.ctaLabel && <a className="rv-text-link" href={item.href || "#contact"}>{item.ctaLabel}<ArrowRight size={16} aria-hidden="true" /></a>}
                   </div>
                 </article>)}

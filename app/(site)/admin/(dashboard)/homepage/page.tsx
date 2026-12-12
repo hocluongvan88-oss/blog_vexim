@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect, useState } from "react"
-import { DEFAULT_HOME_CONTENT, type EditableHomeContent, type HomepageItem, type HomepageSection } from "@/lib/homepage-content-defaults"
+import { useEffect, useId, useState } from "react"
+import { DEFAULT_HOME_CONTENT, type EditableHomeContent, type HomepageItem, type HomepageSection, type HomepageSubLink } from "@/lib/homepage-content-defaults"
 import type { HomeLocale } from "@/lib/home-page-content"
 
 const SECTION_LABELS: Record<keyof EditableHomeContent["sections"], string> = {
@@ -39,7 +39,7 @@ function Field({
   multiline?: boolean
   hint?: string
 }) {
-  const id = `homepage-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`
+  const id = useId()
   const className = "mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-100"
   return (
     <label htmlFor={id} className="block text-sm font-medium text-slate-800">
@@ -124,6 +124,32 @@ export default function HomepageEditorPage() {
     updateSection(key, { items })
   }
 
+  const updateSubLink = (itemIndex: number, linkIndex: number, patch: Partial<HomepageSubLink>) => {
+    const item = content[locale].sections.pillars.items[itemIndex]
+    const links = [...item.links]
+    links[linkIndex] = { ...links[linkIndex], ...patch }
+    updateItem("pillars", itemIndex, { links })
+  }
+
+  const addSubLink = (itemIndex: number) => {
+    const item = content[locale].sections.pillars.items[itemIndex]
+    updateItem("pillars", itemIndex, { links: [...item.links, { label: "", href: "" }] })
+  }
+
+  const removeSubLink = (itemIndex: number, linkIndex: number) => {
+    const item = content[locale].sections.pillars.items[itemIndex]
+    updateItem("pillars", itemIndex, { links: item.links.filter((_, index) => index !== linkIndex) })
+  }
+
+  const moveSubLink = (itemIndex: number, linkIndex: number, direction: -1 | 1) => {
+    const item = content[locale].sections.pillars.items[itemIndex]
+    const links = [...item.links]
+    const target = linkIndex + direction
+    if (target < 0 || target >= links.length) return
+    ;[links[linkIndex], links[target]] = [links[target], links[linkIndex]]
+    updateItem("pillars", itemIndex, { links })
+  }
+
   const save = async () => {
     setSaving(true)
     setError("")
@@ -168,7 +194,16 @@ export default function HomepageEditorPage() {
         </div>
         <Field label={isFooter ? "Nhãn" : isTestimonial ? "Tên / tiêu đề" : isSeo ? "Từ khóa" : "Tiêu đề"} value={item.title} onChange={(value) => updateItem(key, index, { title: value })} />
         {!isSeo && <Field label={isFooter ? "Giá trị" : isTestimonial ? "Nội dung phản hồi" : isLogo ? "Ghi chú (không bắt buộc)" : "Mô tả"} value={item.description} multiline={!isLogo && !isFooter} onChange={(value) => updateItem(key, index, { description: value })} />}
-        {key === "pillars" && <Field label="Dịch vụ / nội dung trong nhóm (mỗi dòng một mục)" value={item.features.join("\n")} multiline onChange={(value) => updateItem(key, index, { features: value.split("\n").map((line) => line.trim()).filter(Boolean) })} />}
+        {key === "pillars" && <Field label="Nội dung trong nhóm (mỗi dòng một mục)" value={item.features.join("\n")} multiline onChange={(value) => updateItem(key, index, { features: value.split("\n").map((line) => line.trim()).filter(Boolean) })} />}
+        {key === "pillars" && <div className="space-y-3 border-t border-slate-200 pt-4 md:col-span-2">
+          <div><h5 className="text-sm font-semibold text-slate-800">Liên kết dịch vụ con</h5><p className="text-xs text-slate-500">Dùng cho dịch vụ nằm trong một lĩnh vực, không tạo thêm nhóm kinh doanh ngang cấp.</p></div>
+          {item.links.map((link, linkIndex) => <div key={`sub-link-${linkIndex}`} className="grid items-end gap-3 border-b border-slate-100 pb-3 md:grid-cols-[1fr_1.3fr_auto]">
+            <Field label="Tên liên kết" value={link.label} onChange={(value) => updateSubLink(index, linkIndex, { label: value })} />
+            <Field label="URL" value={link.href} onChange={(value) => updateSubLink(index, linkIndex, { href: value })} />
+            <div className="flex gap-3 pb-2"><button type="button" onClick={() => moveSubLink(index, linkIndex, -1)} disabled={linkIndex === 0} className="text-sm text-slate-700 underline disabled:opacity-40">Lên</button><button type="button" onClick={() => moveSubLink(index, linkIndex, 1)} disabled={linkIndex === item.links.length - 1} className="text-sm text-slate-700 underline disabled:opacity-40">Xuống</button><button type="button" onClick={() => removeSubLink(index, linkIndex)} className="text-sm text-red-700 underline">Xóa</button></div>
+          </div>)}
+          <button type="button" onClick={() => addSubLink(index)} className="border border-slate-300 px-3 py-2 text-xs text-slate-800">Thêm liên kết dịch vụ</button>
+        </div>}
         {!isFooter && !isSeo && <Field label={isLogo ? "Đường dẫn logo" : isTestimonial ? "Ảnh đại diện / ảnh" : "Đường dẫn hình ảnh"} value={item.imageUrl} onChange={(value) => updateItem(key, index, { imageUrl: value })} hint="Nhập đường dẫn ảnh trong thư viện media (ví dụ /home/...)." />}
         {!isFooter && !isSeo && <Field label="Alt text" value={item.imageAlt} onChange={(value) => updateItem(key, index, { imageAlt: value })} />}
         {!isLogo && !isFooter && !isSeo && <Field label={isTestimonial ? "Chức danh / ngữ cảnh" : "Danh mục"} value={item.category} onChange={(value) => updateItem(key, index, { category: value })} />}
