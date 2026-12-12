@@ -1,36 +1,41 @@
+import { cache } from "react"
 import { createStaticClient } from "@/lib/supabase/server"
 import type { HomeLocale } from "@/lib/home-page-content"
-import { DEFAULT_HOME_CONTENT, HOME_CONTENT_FIELDS, type EditableHomeContent } from "@/lib/homepage-content-defaults"
+import {
+  DEFAULT_HOME_CONTENT,
+  HOME_SECTION_ORDER,
+  HOME_STRING_FIELD_LIMITS,
+  sanitizeHomeContent,
+  type EditableHomeContent,
+  type HomeSectionId,
+} from "@/lib/homepage-content-defaults"
 
-export { DEFAULT_HOME_CONTENT, HOME_CONTENT_FIELDS }
-export type { EditableHomeContent }
+export { DEFAULT_HOME_CONTENT, HOME_SECTION_ORDER, HOME_STRING_FIELD_LIMITS, sanitizeHomeContent }
+export type { EditableHomeContent, HomeSectionId }
 
-function sanitizeContent(value: unknown, locale: HomeLocale): EditableHomeContent {
-  const defaults = DEFAULT_HOME_CONTENT[locale]
-  if (!value || typeof value !== "object" || Array.isArray(value)) return defaults
-  const input = value as Record<string, unknown>
-  return Object.fromEntries(HOME_CONTENT_FIELDS.map((field) => [
-    field,
-    typeof input[field] === "string" && input[field].trim()
-      ? input[field].trim().slice(0, field.endsWith("Lead") || field.endsWith("Intro") || field === "tradeText" ? 2000 : 300)
-      : defaults[field],
-  ])) as EditableHomeContent
-}
-
-export async function getHomepageContent(locale: HomeLocale): Promise<EditableHomeContent> {
-  const fallback = DEFAULT_HOME_CONTENT[locale]
-  const supabase = createStaticClient()
-  if (!supabase) return fallback
-  try {
-    const { data, error } = await supabase
-      .from("homepage_content")
-      .select("content")
-      .eq("locale", locale)
-      .maybeSingle()
-    if (error || !data) return fallback
-    return sanitizeContent(data.content, locale)
-  } catch {
-    // Fallback keeps public pages available before/without the optional CMS migration.
-    return fallback
-  }
-}
+/**
+ * Đọc nội dung trang chủ từ CRM (bảng `homepage_content`).
+ * Mọi đường đọc đều đi qua `sanitizeHomeContent` để dữ liệu cũ được ánh xạ sang
+ * mô hình mới và mọi trường thiếu nhận fallback tập trung.
+ * Bọc `cache` để metadata (generateMetadata) và body render dùng chung một
+ * truy vấn trong cùng một lần render.
+ */
+export const getHomepageContent = cache(
+  async (locale: HomeLocale): Promise<EditableHomeContent> => {
+    const fallback = DEFAULT_HOME_CONTENT[locale]
+    const supabase = createStaticClient()
+    if (!supabase) return fallback
+    try {
+      const { data, error } = await supabase
+        .from("homepage_content")
+        .select("content")
+        .eq("locale", locale)
+        .maybeSingle()
+      if (error || !data) return fallback
+      return sanitizeHomeContent(data.content, locale)
+    } catch {
+      // Fallback keeps public pages available before/without the optional CMS migration.
+      return fallback
+    }
+  },
+)

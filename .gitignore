@@ -10,3 +10,6 @@ node_modules
 .DS_Store
 # TS build info
 *.tsbuildinfo
+
+# Design QA review captures (không commit)
+artifacts/
