@@ -2,7 +2,7 @@ import { NextResponse } from "next/server"
 import { revalidatePath } from "next/cache"
 import { requireAdmin } from "@/lib/require-admin"
 import { createAdminClient } from "@/lib/supabase-admin"
-import { HOME_CONTENT_FIELDS, type EditableHomeContent } from "@/lib/homepage-content-defaults"
+import { HOME_CONTENT_FIELDS, normalizeHomepageContent, type EditableHomeContent } from "@/lib/homepage-content-defaults"
 
 export const dynamic = "force-dynamic"
 
@@ -15,9 +15,13 @@ export async function GET() {
     .select("locale, content, updated_at")
   if (error) {
     console.error("[homepage-cms] Read failed:", error)
-    return NextResponse.json({ error: "Không đọc được nội dung. Hãy chạy migration CMS homepage trước." }, { status: 503 })
+    return NextResponse.json({ error: "Không đọc được nội dung. Hãy kiểm tra cấu hình CMS homepage." }, { status: 503 })
   }
-  return NextResponse.json({ rows: data ?? [] })
+  const rows = (data ?? []).map((row) => ({
+    ...row,
+    content: normalizeHomepageContent(row.content, row.locale === "en" ? "en" : "vi"),
+  }))
+  return NextResponse.json({ rows })
 }
 
 export async function PUT(request: Request) {
@@ -37,32 +41,68 @@ export async function PUT(request: Request) {
     return NextResponse.json({ error: "Nội dung không hợp lệ." }, { status: 400 })
   }
 
-  const raw = body.content as Record<string, unknown>
-  const content: EditableHomeContent = {} as EditableHomeContent
+  const locale = body.locale
+  const submitted = body.content as Record<string, unknown>
   for (const field of HOME_CONTENT_FIELDS) {
-    const value = raw[field]
-    const maxLength = field.endsWith("Lead") || field.endsWith("Intro") || field === "tradeText" ? 2000 : 300
-    if (typeof value !== "string" || !value.trim() || value.trim().length > maxLength) {
-      return NextResponse.json({ error: `Trường ${field} cần có nội dung và tối đa ${maxLength} ký tự.` }, { status: 400 })
+    const value = submitted[field]
+    if (typeof value !== "string" || value.length > 5000) {
+      return NextResponse.json({ error: `Trường ${field} không hợp lệ hoặc vượt quá giới hạn.` }, { status: 400 })
     }
-    content[field] = value.trim()
   }
 
   try {
     const supabase = createAdminClient()
+    const { data: current, error: readError } = await supabase
+      .from("homepage_content")
+      .select("content")
+      .eq("locale", locale)
+      .maybeSingle()
+    if (readError) throw readError
+
+    const oldContent = current?.content && typeof current.content === "object" && !Array.isArray(current.content)
+      ? current.content as Record<string, unknown>
+      : {}
+    const oldSections = oldContent.sections && typeof oldContent.sections === "object" && !Array.isArray(oldContent.sections)
+      ? oldContent.sections as Record<string, unknown>
+      : {}
+    const submittedSections = submitted.sections && typeof submitted.sections === "object" && !Array.isArray(submitted.sections)
+      ? submitted.sections as Record<string, unknown>
+      : {}
+
+    // Merge by locale and section so unknown/legacy JSON keys are not discarded.
+    // The table already stores JSONB; no destructive schema migration is needed.
+    const merged = {
+      ...oldContent,
+      ...submitted,
+      sections: { ...oldSections, ...submittedSections },
+    }
+    const normalized = normalizeHomepageContent(merged, locale)
+    const content: EditableHomeContent & Record<string, unknown> = {
+      ...oldContent,
+      ...normalized,
+      heroTitle: normalized.sections.hero.title,
+      heroLead: normalized.sections.hero.description,
+      serviceTitle: normalized.sections.pillars.title,
+      serviceIntro: normalized.sections.pillars.description,
+      tradeTitle: normalized.sections.pillars.items[1]?.title || normalized.tradeTitle,
+      tradeText: normalized.sections.pillars.items[1]?.description || normalized.tradeText,
+      approachTitle: normalized.sections.about.title,
+      approachLead: normalized.sections.about.description,
+      knowledgeTitle: normalized.sections.knowledge.title,
+      knowledgeLead: normalized.sections.knowledge.description,
+      sections: { ...oldSections, ...normalized.sections },
+    }
+
     const { error } = await supabase.from("homepage_content").upsert({
-      locale: body.locale,
+      locale,
       content,
       updated_by: auth.email,
       updated_at: new Date().toISOString(),
     }, { onConflict: "locale" })
-    if (error) {
-      console.error("[homepage-cms] Save failed:", error)
-      return NextResponse.json({ error: "Không lưu được nội dung homepage." }, { status: 500 })
-    }
+    if (error) throw error
   } catch (error) {
-    console.error("[homepage-cms] Service client unavailable:", error)
-    return NextResponse.json({ error: "Thiếu cấu hình lưu trữ CMS trên máy chủ." }, { status: 503 })
+    console.error("[homepage-cms] Save failed:", error)
+    return NextResponse.json({ error: "Không lưu được nội dung homepage. Dữ liệu hiện tại chưa bị thay đổi." }, { status: 500 })
   }
 
   revalidatePath("/", "page")
