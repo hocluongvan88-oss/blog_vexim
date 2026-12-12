@@ -1,38 +1,63 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Save, RefreshCw, Languages, Info } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { Card } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-import { DEFAULT_HOME_CONTENT, type EditableHomeContent } from "@/lib/homepage-content-defaults"
+import { DEFAULT_HOME_CONTENT, type EditableHomeContent, type HomepageItem, type HomepageSection } from "@/lib/homepage-content-defaults"
 import type { HomeLocale } from "@/lib/home-page-content"
 
-const fieldDefinitions: { key: keyof EditableHomeContent; label: string; section: string; multiline?: boolean }[] = [
-  { key: "heroTitle", label: "Tiêu đề chính", section: "Giới thiệu" },
-  { key: "heroLead", label: "Mô tả chính", section: "Giới thiệu", multiline: true },
-  { key: "serviceTitle", label: "Tiêu đề khối dịch vụ", section: "Dịch vụ" },
-  { key: "serviceIntro", label: "Mô tả khối dịch vụ", section: "Dịch vụ", multiline: true },
-  { key: "tradeTitle", label: "Tiêu đề Vexim Trade", section: "Vexim Trade" },
-  { key: "tradeText", label: "Mô tả Vexim Trade", section: "Vexim Trade", multiline: true },
-  { key: "approachTitle", label: "Tiêu đề cách làm việc", section: "Cách làm việc" },
-  { key: "approachLead", label: "Mô tả cách làm việc", section: "Cách làm việc", multiline: true },
-  { key: "knowledgeTitle", label: "Tiêu đề kiến thức", section: "Kiến thức" },
-  { key: "knowledgeLead", label: "Mô tả kiến thức", section: "Kiến thức", multiline: true },
-]
+const SECTION_LABELS: Record<keyof EditableHomeContent["sections"], string> = {
+  hero: "02 · Hero banner",
+  values: "03 · Năng lực và giá trị",
+  about: "04 · Giới thiệu Vexim",
+  pillars: "05 · Ba lĩnh vực kinh doanh",
+  clients: "06 · Doanh nghiệp đã đồng hành",
+  expertise: "07 · Năng lực chuyên môn",
+  projects: "08 · Dự án thực tế",
+  process: "09 · Quy trình làm việc",
+  testimonials: "10 · Phản hồi khách hàng",
+  contact: "11 · CTA và tư vấn",
+  knowledge: "12 · Kiến thức và cập nhật",
+  footer: "13 · Footer và thông tin liên hệ",
+  seo: "SEO metadata",
+}
 
-const localeCopy: Record<HomeLocale, { title: string; description: string }> = {
-  vi: { title: "Tiếng Việt", description: "Chỉnh nội dung hiển thị tại trang chủ /" },
-  en: { title: "English", description: "Edit the content shown on the /en homepage" },
+const SECTION_HELP: Partial<Record<keyof EditableHomeContent["sections"], string>> = {
+  clients: "Chỉ giữ logo doanh nghiệp thật đã được xác nhận. URL ảnh có thể là đường dẫn trong thư viện media hiện tại.",
+  projects: "Để trống hoặc tắt mục nếu chưa có dự án thực tế được phép công bố.",
+  testimonials: "Để trống hoặc tắt mục nếu chưa có phản hồi thật và được phép sử dụng.",
+  seo: "Tiêu đề, mô tả và từ khóa dùng cho trang chủ của ngôn ngữ đang chọn.",
+}
+
+const languageLabel: Record<HomeLocale, string> = { vi: "Tiếng Việt", en: "English" }
+const clone = <T,>(value: T): T => JSON.parse(JSON.stringify(value)) as T
+
+function Field({
+  label, value, onChange, multiline = false, hint,
+}: {
+  label: string
+  value: string
+  onChange: (value: string) => void
+  multiline?: boolean
+  hint?: string
+}) {
+  const id = `homepage-${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`
+  const className = "mt-1 w-full rounded border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition focus:border-blue-700 focus:ring-2 focus:ring-blue-100"
+  return (
+    <label htmlFor={id} className="block text-sm font-medium text-slate-800">
+      {label}
+      {multiline ? (
+        <textarea id={id} rows={4} value={value} onChange={(event) => onChange(event.target.value)} className={className} />
+      ) : (
+        <input id={id} value={value} onChange={(event) => onChange(event.target.value)} className={className} />
+      )}
+      {hint && <span className="mt-1 block text-xs font-normal text-slate-500">{hint}</span>}
+    </label>
+  )
 }
 
 export default function HomepageEditorPage() {
   const [locale, setLocale] = useState<HomeLocale>("vi")
   const [content, setContent] = useState<Record<HomeLocale, EditableHomeContent>>({
-    vi: { ...DEFAULT_HOME_CONTENT.vi },
-    en: { ...DEFAULT_HOME_CONTENT.en },
+    vi: clone(DEFAULT_HOME_CONTENT.vi), en: clone(DEFAULT_HOME_CONTENT.en),
   })
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -43,14 +68,14 @@ export default function HomepageEditorPage() {
     let active = true
     fetch("/api/admin/homepage-content", { cache: "no-store" })
       .then(async (response) => {
-        const result: { rows?: { locale: string; content?: Partial<EditableHomeContent> }[]; error?: string } = await response.json()
+        const result: { rows?: { locale: string; content?: EditableHomeContent }[]; error?: string } = await response.json()
         if (!response.ok) throw new Error(result.error || "Không tải được nội dung.")
         if (!active) return
         setContent((current) => {
           const next = { ...current }
           for (const row of result.rows ?? []) {
             if ((row.locale === "vi" || row.locale === "en") && row.content) {
-              next[row.locale] = { ...next[row.locale], ...row.content }
+              next[row.locale] = clone(row.content)
             }
           }
           return next
@@ -60,6 +85,44 @@ export default function HomepageEditorPage() {
       .finally(() => { if (active) setLoading(false) })
     return () => { active = false }
   }, [])
+
+  const updateSection = (key: keyof EditableHomeContent["sections"], patch: Partial<HomepageSection>) => {
+    setContent((current) => ({
+      ...current,
+      [locale]: {
+        ...current[locale],
+        sections: {
+          ...current[locale].sections,
+          [key]: { ...current[locale].sections[key], ...patch },
+        },
+      },
+    }))
+  }
+
+  const updateItem = (key: keyof EditableHomeContent["sections"], index: number, patch: Partial<HomepageItem>) => {
+    const items = [...content[locale].sections[key].items]
+    items[index] = { ...items[index], ...patch }
+    updateSection(key, { items })
+  }
+
+  const addItem = (key: keyof EditableHomeContent["sections"]) => {
+    const items = [...content[locale].sections[key].items, {
+      title: "", description: "", imageUrl: "", imageAlt: "", href: "", ctaLabel: "", category: "", features: [],
+    }]
+    updateSection(key, { items })
+  }
+
+  const removeItem = (key: keyof EditableHomeContent["sections"], index: number) => {
+    updateSection(key, { items: content[locale].sections[key].items.filter((_, itemIndex) => itemIndex !== index) })
+  }
+
+  const moveItem = (key: keyof EditableHomeContent["sections"], index: number, direction: -1 | 1) => {
+    const items = [...content[locale].sections[key].items]
+    const target = index + direction
+    if (target < 0 || target >= items.length) return
+    ;[items[index], items[target]] = [items[target], items[index]]
+    updateSection(key, { items })
+  }
 
   const save = async () => {
     setSaving(true)
@@ -73,7 +136,7 @@ export default function HomepageEditorPage() {
       })
       const result = await response.json()
       if (!response.ok) throw new Error(result.error || "Không thể lưu nội dung.")
-      setSavedMessage("Đã lưu. Nội dung sẽ được cập nhật trên homepage.")
+      setSavedMessage("Đã lưu. Trang chủ sẽ nhận nội dung mới sau khi cache được làm mới.")
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Không thể lưu nội dung.")
     } finally {
@@ -81,54 +144,117 @@ export default function HomepageEditorPage() {
     }
   }
 
-  const reset = () => setContent((current) => ({ ...current, [locale]: { ...DEFAULT_HOME_CONTENT[locale] } }))
-  const sections = [...new Set(fieldDefinitions.map((field) => field.section))]
+  const reset = () => {
+    setContent((current) => ({ ...current, [locale]: clone(DEFAULT_HOME_CONTENT[locale]) }))
+    setSavedMessage("")
+  }
+
+  const sectionKeys = Object.keys(SECTION_LABELS) as (keyof EditableHomeContent["sections"])[]
+  const renderItem = (key: keyof EditableHomeContent["sections"], item: HomepageItem, index: number) => {
+    const isLogo = key === "clients"
+    const isProcess = key === "process" || key === "values" || key === "expertise"
+    const isTestimonial = key === "testimonials"
+    const isFooter = key === "footer"
+    const isSeo = key === "seo"
+    return (
+      <div key={`${key}-${index}`} className="grid gap-3 border-t border-slate-200 py-5 md:grid-cols-2">
+        <div className="flex items-center justify-between md:col-span-2">
+          <h4 className="text-sm font-semibold text-slate-800">{isLogo ? `Logo ${index + 1}` : isFooter ? `Thông tin ${index + 1}` : isSeo ? `Từ khóa ${index + 1}` : `${isTestimonial ? "Phản hồi" : isProcess ? "Nội dung" : "Mục"} ${index + 1}`}</h4>
+          <div className="flex items-center gap-3">
+            <button type="button" onClick={() => moveItem(key, index, -1)} disabled={index === 0} className="text-sm text-slate-700 underline underline-offset-2 disabled:opacity-40">Lên</button>
+            <button type="button" onClick={() => moveItem(key, index, 1)} disabled={index === content[locale].sections[key].items.length - 1} className="text-sm text-slate-700 underline underline-offset-2 disabled:opacity-40">Xuống</button>
+            <button type="button" onClick={() => removeItem(key, index)} className="text-sm text-red-700 underline underline-offset-2">Xóa mục</button>
+          </div>
+        </div>
+        <Field label={isFooter ? "Nhãn" : isTestimonial ? "Tên / tiêu đề" : isSeo ? "Từ khóa" : "Tiêu đề"} value={item.title} onChange={(value) => updateItem(key, index, { title: value })} />
+        {!isSeo && <Field label={isFooter ? "Giá trị" : isTestimonial ? "Nội dung phản hồi" : isLogo ? "Ghi chú (không bắt buộc)" : "Mô tả"} value={item.description} multiline={!isLogo && !isFooter} onChange={(value) => updateItem(key, index, { description: value })} />}
+        {key === "pillars" && <Field label="Dịch vụ / nội dung trong nhóm (mỗi dòng một mục)" value={item.features.join("\n")} multiline onChange={(value) => updateItem(key, index, { features: value.split("\n").map((line) => line.trim()).filter(Boolean) })} />}
+        {!isFooter && !isSeo && <Field label={isLogo ? "Đường dẫn logo" : isTestimonial ? "Ảnh đại diện / ảnh" : "Đường dẫn hình ảnh"} value={item.imageUrl} onChange={(value) => updateItem(key, index, { imageUrl: value })} hint="Nhập đường dẫn ảnh trong thư viện media (ví dụ /home/...)." />}
+        {!isFooter && !isSeo && <Field label="Alt text" value={item.imageAlt} onChange={(value) => updateItem(key, index, { imageAlt: value })} />}
+        {!isLogo && !isFooter && !isSeo && <Field label={isTestimonial ? "Chức danh / ngữ cảnh" : "Danh mục"} value={item.category} onChange={(value) => updateItem(key, index, { category: value })} />}
+        {!isProcess && !isLogo && !isFooter && !isSeo && <Field label="Nhãn CTA" value={item.ctaLabel} onChange={(value) => updateItem(key, index, { ctaLabel: value })} />}
+        {!isProcess && !isLogo && !isFooter && !isSeo && <Field label="Liên kết" value={item.href} onChange={(value) => updateItem(key, index, { href: value })} />}
+      </div>
+    )
+  }
 
   return (
-    <div className="mx-auto max-w-5xl p-4 sm:p-8">
-      <header className="mb-7">
-        <p className="mb-2 text-sm font-medium text-primary">Quản trị nội dung</p>
-        <h1 className="text-3xl font-bold text-primary">Chỉnh sửa homepage</h1>
-        <p className="mt-2 text-muted-foreground">Thay đổi nội dung tiếng Việt và tiếng Anh mà không cần sửa mã nguồn.</p>
+    <div className="mx-auto max-w-6xl p-4 sm:p-8">
+      <header className="mb-7 border-b border-slate-200 pb-6">
+        <p className="mb-2 text-sm font-semibold text-blue-800">Quản trị nội dung</p>
+        <h1 className="text-3xl font-semibold tracking-tight text-slate-950">Homepage Vexim Global</h1>
+        <p className="mt-2 max-w-3xl text-sm leading-6 text-slate-600">Chỉnh sửa nội dung, hình ảnh, liên kết và trạng thái hiển thị theo từng ngôn ngữ. Bố cục và thiết kế được quản lý trong frontend.</p>
       </header>
 
-      <Card className="mb-6 flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-3">
-          <Languages className="mt-1 h-5 w-5 text-primary" />
-          <div><p className="font-semibold">{localeCopy[locale].title}</p><p className="text-sm text-muted-foreground">{localeCopy[locale].description}</p></div>
-        </div>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4 border border-slate-200 bg-white p-4">
+        <div><p className="font-semibold text-slate-900">Ngôn ngữ nội dung</p><p className="text-sm text-slate-600">Bản đang chỉnh sửa: {languageLabel[locale]}</p></div>
         <div className="flex gap-2" role="group" aria-label="Ngôn ngữ homepage">
-          {(["vi", "en"] as const).map((item) => <Button key={item} type="button" variant={locale === item ? "default" : "outline"} onClick={() => { setLocale(item); setSavedMessage("") }}>{item === "vi" ? "Tiếng Việt" : "English"}</Button>)}
+          {(["vi", "en"] as const).map((item) => (
+            <button key={item} type="button" aria-pressed={locale === item} onClick={() => { setLocale(item); setSavedMessage("") }} className={`border px-4 py-2 text-sm ${locale === item ? "border-slate-900 bg-slate-900 text-white" : "border-slate-300 bg-white text-slate-800"}`}>
+              {languageLabel[item]}
+            </button>
+          ))}
         </div>
-      </Card>
-
-      <div className="mb-6 flex gap-3 rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm text-blue-950">
-        <Info className="h-5 w-5 shrink-0" /><p>Hiện có thể sửa tiêu đề và đoạn mô tả của các khối chính. Bố cục, dịch vụ/liên kết, hình ảnh, biểu mẫu liên hệ và SEO vẫn được giữ nguyên. Nội dung lưu sẽ hiển thị công khai ngay trên homepage tương ứng.</p>
       </div>
 
-      {loading ? <div className="flex min-h-40 items-center justify-center"><RefreshCw className="h-6 w-6 animate-spin" /></div> : (
-        <div className="space-y-6">
-          {error && <div role="alert" className="rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</div>}
-          {savedMessage && <div role="status" className="rounded-md border border-green-200 bg-green-50 p-3 text-sm text-green-800">{savedMessage} <a className="ml-1 underline" href={locale === "en" ? "/en" : "/"} target="_blank" rel="noreferrer">Xem trang</a></div>}
-          {sections.map((section) => (
-            <Card key={section} className="space-y-5 p-5 sm:p-6">
-              <h2 className="text-xl font-semibold">{section}</h2>
-              {fieldDefinitions.filter((field) => field.section === section).map((field) => {
-                const value = content[locale][field.key]
-                const maxLength = field.multiline ? 2000 : 300
-                return <div key={field.key} className="space-y-2">
-                  <Label htmlFor={field.key}>{field.label}</Label>
-                  {field.multiline ? <Textarea id={field.key} rows={4} maxLength={maxLength} value={value} onChange={(event) => setContent((current) => ({ ...current, [locale]: { ...current[locale], [field.key]: event.target.value } }))} /> : <Input id={field.key} maxLength={maxLength} value={value} onChange={(event) => setContent((current) => ({ ...current, [locale]: { ...current[locale], [field.key]: event.target.value } }))} />}
-                  <p className="text-right text-xs text-muted-foreground">{value.length}/{maxLength}</p>
+      <div className="mb-6 border-l-4 border-blue-800 bg-blue-50 p-4 text-sm leading-6 text-blue-950">
+        Nội dung được lưu trong bảng hiện tại <code>homepage_content</code> (JSONB) theo locale. Lưu vẫn dùng xác thực Admin và cơ chế revalidate hiện có; không cần migration hoặc nhập JSON/HTML.
+      </div>
+
+      {loading ? <p className="py-12 text-center text-sm text-slate-600">Đang tải nội dung...</p> : (
+        <div className="space-y-5">
+          {error && <div role="alert" className="border border-red-300 bg-red-50 p-4 text-sm text-red-900">{error}</div>}
+          {savedMessage && <div role="status" className="border border-green-300 bg-green-50 p-4 text-sm text-green-900">{savedMessage} <a className="ml-2 underline" href={locale === "en" ? "/en" : "/"} target="_blank" rel="noreferrer">Xem trang</a></div>}
+
+          {sectionKeys.map((key) => {
+            const section = content[locale].sections[key]
+            return (
+              <section key={key} className="border border-slate-200 bg-white">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 px-5 py-4">
+                  <h2 className="text-lg font-semibold text-slate-950">{SECTION_LABELS[key]}</h2>
+                  <label className="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
+                    <input type="checkbox" checked={section.enabled} onChange={(event) => updateSection(key, { enabled: event.target.checked })} />
+                    Hiển thị section
+                  </label>
                 </div>
-              })}
-            </Card>
-          ))}
-          <div className="flex flex-col-reverse justify-between gap-3 pb-8 sm:flex-row">
-            <Button type="button" variant="outline" onClick={reset}>Khôi phục nội dung mặc định</Button>
-            <Button type="button" onClick={save} disabled={saving || Object.values(content[locale]).some((value) => !value.trim())}>
-              {saving ? <RefreshCw className="mr-2 h-4 w-4 animate-spin" /> : <Save className="mr-2 h-4 w-4" />}{saving ? "Đang lưu..." : "Lưu nội dung"}
-            </Button>
+                <div className="space-y-4 p-5">
+                  {SECTION_HELP[key] && <p className="text-sm leading-6 text-slate-600">{SECTION_HELP[key]}</p>}
+                  <div className="grid gap-4 md:grid-cols-2">
+                    {key !== "seo" && <Field label="Nhãn nhỏ / eyebrow" value={section.eyebrow} onChange={(value) => updateSection(key, { eyebrow: value })} />}
+                    {key !== "footer" && <Field label={key === "seo" ? "SEO title" : "Tiêu đề section"} value={section.title} onChange={(value) => updateSection(key, { title: value })} />}
+                    <Field label={key === "seo" ? "SEO description" : "Mô tả section"} value={section.description} multiline onChange={(value) => updateSection(key, { description: value })} />
+                    {key === "seo" && <Field label="SEO keywords (phân tách bằng dấu phẩy)" value={section.keywords} multiline onChange={(value) => updateSection(key, { keywords: value })} />}
+                    {key === "hero" || key === "about" || key === "expertise" ? <>
+                      <Field label="Đường dẫn hình ảnh" value={section.imageUrl} onChange={(value) => updateSection(key, { imageUrl: value })} hint="Đường dẫn nội bộ hoặc URL https của ảnh đã được phép sử dụng." />
+                      <Field label="Alt text hình ảnh" value={section.imageAlt} onChange={(value) => updateSection(key, { imageAlt: value })} />
+                    </> : null}
+                    {key === "hero" || key === "about" || key === "contact" || key === "knowledge" ? <>
+                      <Field label="CTA chính" value={section.primaryLabel} onChange={(value) => updateSection(key, { primaryLabel: value })} />
+                      <Field label="Liên kết CTA chính" value={section.primaryHref} onChange={(value) => updateSection(key, { primaryHref: value })} />
+                    </> : null}
+                    {key === "hero" ? <>
+                      <Field label="CTA phụ" value={section.secondaryLabel} onChange={(value) => updateSection(key, { secondaryLabel: value })} />
+                      <Field label="Liên kết CTA phụ" value={section.secondaryHref} onChange={(value) => updateSection(key, { secondaryHref: value })} />
+                    </> : null}
+                  </div>
+                  {section.items.length > 0 && <div className="mt-5 border-t border-slate-200 pt-2">
+                    <div className="mb-2 flex items-center justify-between gap-3">
+                      <h3 className="font-semibold text-slate-900">Danh sách mục ({section.items.length})</h3>
+                      {key === "pillars" && <span className="text-xs text-slate-500">Ba lĩnh vực được xếp ngang cấp, theo thứ tự đã thống nhất.</span>}
+                    </div>
+                    {section.items.map((item, index) => renderItem(key, item, index))}
+                  </div>}
+                  <button type="button" onClick={() => addItem(key)} className="border border-slate-300 px-4 py-2 text-sm font-medium text-slate-800 hover:bg-slate-50">
+                    {key === "clients" ? "Thêm logo khách hàng" : key === "projects" ? "Thêm dự án thực tế" : key === "testimonials" ? "Thêm phản hồi được phép sử dụng" : key === "footer" ? "Thêm thông tin liên hệ" : key === "seo" ? "Thêm từ khóa" : "Thêm mục nội dung"}
+                  </button>
+                </div>
+              </section>
+            )
+          })}
+
+          <div className="sticky bottom-0 flex flex-wrap justify-between gap-3 border border-slate-200 bg-white p-4">
+            <button type="button" onClick={reset} className="border border-slate-300 px-4 py-2.5 text-sm text-slate-800">Khôi phục mặc định ngôn ngữ này</button>
+            <button type="button" onClick={save} disabled={saving} className="bg-slate-950 px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60">{saving ? "Đang lưu..." : "Lưu nội dung"}</button>
           </div>
         </div>
       )}
