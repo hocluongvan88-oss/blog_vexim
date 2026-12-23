@@ -21,6 +21,8 @@ export const STATIC_ROUTES: StaticRoute[] = [
   { path: "/en", priority: 0.9, changeFrequency: "weekly" },
   { path: "/privacy", priority: 0.2, changeFrequency: "yearly" },
   { path: "/en/privacy", priority: 0.2, changeFrequency: "yearly" },
+  { path: "/vietnam-sourcing", priority: 0.9, changeFrequency: "weekly" },
+  { path: "/en/vietnam-sourcing", priority: 0.9, changeFrequency: "weekly" },
   { path: "/blog", priority: 0.9, changeFrequency: "weekly" },
 
   // Dịch vụ theo thị trường

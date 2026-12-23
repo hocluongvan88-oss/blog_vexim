@@ -455,21 +455,21 @@ try {
       "/services/food/label-compliance",
     );
     const home = load(await (await fetch(base)).text());
-    // The homepage links to the live platform and illustrates it with the supplier intro.
-    assert.ok(home('a[href="https://veximtrade.com"]').length >= 2);
+    // The homepage keeps the live platform reachable. (Redesign 12/2026: khối
+    // marketplace #solutions đã bị thay bằng câu chuyện sourcing theo brief chủ
+    // website, nhưng liên kết sàn không được để mồ côi.)
     assert.ok(
-      home('#trade a[href="https://veximtrade.com"]')
-        .text()
-        .includes("Vexim Trade"),
-    );
-    assert.equal(
-      home('#solutions img[src="/home/export/veximtrade-marketplace.webp"]')
-        .length,
-      1,
+      home('a[href="https://veximtrade.com"]').length >= 1,
+      "Homepage links to the live platform",
     );
     assert.ok(
-      home('#solutions a[href="https://www.veximtrade.com/"]').length,
-      "Homepage marketplace screenshot links to the live platform",
+      home('a[href="https://veximtrade.com"]').text().includes("Vexim Trade"),
+    );
+    assert.equal(home("#trade").length, 1, "legacy #trade anchor resolves");
+    assert.equal(home("#sourcing").length, 1, "sourcing section renders");
+    assert.ok(
+      home('footer.vg-footer a[href*="veximtrade.com"]').length >= 1,
+      "footer keeps Vexim Trade links",
     );
     const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
     assert.ok(sitemap.includes(`${P.SITE_URL}${T.TRADE.path}`));

@@ -14,6 +14,7 @@ import { SITE_URL } from "./business-profile"
 export const LOCALIZED_PATHS = {
   home: { vi: "/", en: "/en" },
   privacy: { vi: "/privacy", en: "/en/privacy" },
+  sourcing: { vi: "/vietnam-sourcing", en: "/en/vietnam-sourcing" },
 } as const
 
 export type HomeLocale = "en" | "vi"
@@ -24,6 +25,7 @@ export const DEFAULT_LOCALE: HomeLocale = "vi"
 
 export function homePath(locale: HomeLocale) { return LOCALIZED_PATHS.home[locale] }
 export function privacyPath(locale: HomeLocale) { return LOCALIZED_PATHS.privacy[locale] }
+export function sourcingPath(locale: HomeLocale) { return LOCALIZED_PATHS.sourcing[locale] }
 export function languageUrls(page: HomePageKind) {
   const toUrl = (path: string) => path === "/" ? SITE_URL : `${SITE_URL}${path}`
   const vi = toUrl(LOCALIZED_PATHS[page].vi)

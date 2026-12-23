@@ -7,7 +7,8 @@
 export type HomeImageOption = { src: string; label: string }
 
 const heroImages: HomeImageOption[] = [
-  { src: "/home/hero-terminal-bluehour.jpg", label: "Cảng container giờ xanh (hero mặc định)" },
+  { src: "/home/hero-food-factory.jpg", label: "Dây chuyền thực phẩm và kiểm tra sản phẩm (hero mặc định)" },
+  { src: "/home/hero-terminal-bluehour.jpg", label: "Cảng container giờ xanh" },
   { src: "/home/vexim-home-hero.jpg", label: "Cảng biển và bản đồ thế giới" },
   { src: "/home/port-logistics.webp", label: "Cảng container lúc hoàng hôn" },
   { src: "/home/hanoi-harbor.webp", label: "Bến cảng Hà Nội" },
@@ -16,6 +17,8 @@ const heroImages: HomeImageOption[] = [
 const areaImages: HomeImageOption[] = [
   { src: "/home/area-compliance-inspection.jpg", label: "Rà soát tại dây chuyền thực phẩm" },
   { src: "/home/area-trade-agriculture.jpg", label: "Kho đóng gói nông sản xuất khẩu" },
+  { src: "/home/sourcing-agriculture.jpg", label: "Nông sản xuất khẩu: điều, cà phê, tiêu" },
+  { src: "/home/sourcing-packaging.jpg", label: "Đóng gói hàng thực phẩm xuất khẩu" },
   { src: "/home/area-digital-workspace.jpg", label: "Không gian làm việc với website" },
   { src: "/home/factory-floor.webp", label: "Dây chuyền đóng gói thực phẩm" },
   { src: "/home/quality-lab.webp", label: "Phòng kiểm nghiệm sản phẩm" },
@@ -25,6 +28,7 @@ const areaImages: HomeImageOption[] = [
 ]
 
 const companyImages: HomeImageOption[] = [
+  { src: "/home/about-documents.jpg", label: "Rà soát hồ sơ tại văn phòng" },
   { src: "/home/factory-floor.webp", label: "Dây chuyền đóng gói thực phẩm" },
   { src: "/home/vietnam-factory-exterior.webp", label: "Nhà máy và khu vực xuất hàng" },
   { src: "/home/quality-lab.webp", label: "Phòng kiểm nghiệm sản phẩm" },

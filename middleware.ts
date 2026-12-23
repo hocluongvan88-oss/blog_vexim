@@ -9,8 +9,16 @@ const LOCALE_COOKIE = "vexim_locale"
  * `/en`. Khách dùng trình duyệt tiếng Anh (và chưa tự chọn ngôn ngữ) được
  * chuyển sang bản tiếng Anh tương ứng.
  */
-const ENGLISH_ROUTES: Record<string, string> = { "/en": "/", "/en/privacy": "/privacy" }
-const VIETNAMESE_ROUTES: Record<string, string> = { "/": "/en", "/privacy": "/en/privacy" }
+const ENGLISH_ROUTES: Record<string, string> = {
+  "/en": "/",
+  "/en/privacy": "/privacy",
+  "/en/vietnam-sourcing": "/vietnam-sourcing",
+}
+const VIETNAMESE_ROUTES: Record<string, string> = {
+  "/": "/en",
+  "/privacy": "/en/privacy",
+  "/vietnam-sourcing": "/en/vietnam-sourcing",
+}
 
 /** Trình duyệt ưu tiên tiếng Anh hơn tiếng Việt? */
 function prefersEnglish(header: string | null) {

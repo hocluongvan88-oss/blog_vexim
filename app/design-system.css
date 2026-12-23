@@ -60,6 +60,7 @@
     system-ui, sans-serif;
 
   /* ---- Nhịp lưới ---- */
+  /* Màn hình lớn: nới chiều rộng nội dung để hai bên bớt lề trống thừa. */
   --ds-max: 1200px;
   --ds-gutter: 24px;
   --ds-section: 72px;
@@ -100,6 +101,22 @@
   :root {
     --ds-gutter: 64px;
     --ds-section: 104px;
+  }
+}
+
+/* Màn hình lớn (máy bàn rộng): nới chiều rộng nội dung để hai bên bớt lề trống
+   thừa, vẫn giữ khoảng trắng kiểm soát theo lưới. */
+@media (min-width: 1440px) {
+  :root {
+    --ds-max: 1360px;
+    --ds-gutter: 72px;
+  }
+}
+
+@media (min-width: 1800px) {
+  :root {
+    --ds-max: 1520px;
+    --ds-gutter: 80px;
   }
 }
 
