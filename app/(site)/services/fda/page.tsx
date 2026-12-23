@@ -1,27 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import {
-  ArrowDown,
-  ArrowRight,
-  BadgeCheck,
-  Building2,
-  Check,
-  CheckCircle2,
-  ChevronRight,
-  Clock3,
-  ExternalLink,
-  FileCheck2,
-  FileText,
-  Globe2,
-  Handshake,
-  Mail,
-  MapPin,
-  MessageSquareText,
-  Phone,
-  ShieldCheck,
-  Wallet,
-} from "lucide-react"
+import { ArrowDown, ArrowRight, ChevronRight, ExternalLink, Plus } from "lucide-react"
 import { SiteHeader } from "@/components/site-header"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
@@ -68,17 +48,67 @@ export const metadata: Metadata = {
   },
 }
 
-function SectionHeading({ eyebrow, title, description }: { eyebrow: string; title: string; description?: string }) {
+/*
+ * Bố cục trang đi theo ngôn ngữ thiết kế của trang chủ (xem
+ * components/home/homepage/homepage.css): nhịp tạo từ đường kẻ mảnh, khoảng
+ * trắng và đổi nền (trắng / giấy mềm / navy) — không lặp card, không badge,
+ * không icon trang trí, không bóng đổ. Icon chỉ giữ lại cho điều hướng
+ * (mũi tên, liên kết ngoài). Nội dung và dữ liệu nằm ở lib/fda-page-content.
+ */
+
+function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  tone = "light",
+}: {
+  eyebrow: string
+  title: string
+  description?: string
+  tone?: "light" | "dark"
+}) {
+  const dark = tone === "dark"
   return (
-    <div className="mx-auto mb-10 max-w-3xl text-center md:mb-14">
-      <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-accent">{eyebrow}</p>
-      <h2 className="text-balance text-3xl font-bold leading-tight text-primary md:text-4xl">{title}</h2>
+    <div
+      className={`mb-10 grid gap-x-12 gap-y-4 border-t pt-6 md:mb-14 md:grid-cols-[1.1fr_1fr] md:items-end ${
+        dark ? "border-white/25" : "border-rule-strong"
+      }`}
+    >
+      <div>
+        <p className={`mb-3 text-xs font-semibold uppercase tracking-[0.16em] ${dark ? "text-white/70" : "text-accent"}`}>
+          {eyebrow}
+        </p>
+        <h2
+          className={`text-balance text-3xl font-bold leading-[1.2] tracking-tight md:text-[2.5rem] ${
+            dark ? "text-white" : "text-primary"
+          }`}
+        >
+          {title}
+        </h2>
+      </div>
       {description && (
-        <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
+        <p
+          className={`max-w-2xl text-[15px] leading-[1.8] md:text-base ${
+            dark ? "text-[var(--ds-on-navy-muted)]" : "text-muted-foreground"
+          }`}
+        >
           {description}
         </p>
       )}
     </div>
+  )
+}
+
+/** CTA chữ: gạch chân mảnh khi hover thay cho nút lớn lặp lại giữa trang. */
+function TextCta({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      className="inline-flex items-center gap-2 border-b border-transparent pb-0.5 text-[15px] font-semibold text-accent transition-colors hover:border-accent"
+    >
+      {children}
+      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+    </a>
   )
 }
 
@@ -96,9 +126,7 @@ function MediaPanel({
 }) {
   const src = FDA_LANDING_MEDIA[mediaKey]
   return (
-    <div
-      className={`relative flex min-h-64 items-center justify-center overflow-hidden rounded-[2px] border border-slate-200 bg-slate-50 ${className}`}
-    >
+    <div className={`relative flex min-h-64 items-center justify-center overflow-hidden border border-rule bg-white ${className}`}>
       {src ? (
         <a
           href={src}
@@ -110,13 +138,10 @@ function MediaPanel({
           <Image src={src} alt={alt} fill sizes="(max-width: 767px) 100vw, 560px" className="object-contain p-4" />
         </a>
       ) : (
-        <div className="max-w-xs px-6 py-10 text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-slate-200 bg-white text-accent shadow-sm">
-            <FileCheck2 className="h-8 w-8" aria-hidden="true" />
-          </div>
-          <p className="font-semibold text-primary">{label}</p>
+        <div className="max-w-xs px-6 py-12 text-center">
+          <p className="text-sm font-semibold text-primary">{label}</p>
           <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Ảnh sẽ được bổ sung từ hồ sơ được phép công bố.
+            Tư liệu sẽ được bổ sung từ hồ sơ được phép công bố.
           </p>
         </div>
       )}
@@ -130,7 +155,7 @@ export default function FDAPage() {
       <JsonLd id="fda-page-schema" data={buildFdaPageSchema()} />
       <SiteHeader />
       <main id="main-content">
-        {/* Rebuilt to match the reference: photographic hero + directly usable lead form. */}
+        {/* Hero: ảnh cảng + nội dung chính + biểu mẫu tư vấn dùng được ngay. */}
         <section id="fda-hero" className="relative isolate overflow-hidden pb-14 pt-8 md:pb-20 md:pt-12">
           <Image
             src={FDA_HERO_IMAGE}
@@ -158,8 +183,7 @@ export default function FDAPage() {
                     <li aria-current="page">Đăng ký FDA</li>
                   </ol>
                 </nav>
-                <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/30 bg-black/15 px-4 py-2 text-sm font-medium backdrop-blur-sm">
-                  <Globe2 className="h-4 w-4 text-[color:var(--ds-blue-300)]" aria-hidden="true" />
+                <p className="mb-6 text-xs font-semibold uppercase tracking-[0.18em] text-white/75">
                   Đồng hành cùng doanh nghiệp xuất khẩu Mỹ
                 </p>
                 <h1 className="text-balance text-4xl font-bold leading-[1.15] tracking-tight sm:text-5xl lg:text-6xl">
@@ -199,9 +223,9 @@ export default function FDAPage() {
                   ))}
                 </div>
               </div>
-              <div className="rounded-2xl border border-white/60 bg-white p-5 shadow-2xl sm:p-7 lg:ml-auto lg:w-full lg:max-w-md">
+              <div className="rounded-[2px] border border-slate-200 bg-white p-5 sm:p-7 lg:ml-auto lg:w-full lg:max-w-md">
                 <div className="mb-6 border-b border-border pb-5">
-                  <p className="mb-2 text-xs font-bold uppercase tracking-widest text-accent">
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent">
                     Bắt đầu từ nhu cầu của bạn
                   </p>
                   <h2 className="text-2xl font-bold text-primary">Nhận tư vấn miễn phí</h2>
@@ -222,104 +246,93 @@ export default function FDAPage() {
               title="Những doanh nghiệp nào cần đăng ký FDA?"
               description="Yêu cầu đăng ký FDA phụ thuộc vào lĩnh vực, hoạt động của cơ sở và sản phẩm cung cấp cho thị trường Mỹ. Dưới đây là các nhóm doanh nghiệp cần rà soát nghĩa vụ đăng ký và các trường hợp được miễn."
             />
-            <div className="grid gap-4 md:grid-cols-2 lg:gap-6">
+            <div className="grid md:grid-cols-2 md:gap-x-14">
               {FDA_BUSINESS_TYPES.map((item, index) => (
-                <article
-                  key={item.title}
-                  className="rounded-[2px] border border-border p-5 transition-shadow hover:shadow-md md:p-6"
-                >
-                  <div className="mb-4 flex items-center justify-between">
-                    <span className="text-xs font-bold tracking-widest text-slate-400">0{index + 1}</span>
-                    <Building2 className="h-5 w-5 text-slate-300" aria-hidden="true" />
-                  </div>
-                  <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                    <Building2 className="h-3.5 w-3.5" aria-hidden="true" />
-                    Doanh nghiệp
-                  </p>
-                  <h3 className="text-lg font-semibold text-primary">{item.title}</h3>
-                  <div className="mt-5 rounded-lg bg-secondary/60 p-4">
-                    <p className="mb-1 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-accent">
-                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                      Yêu cầu cần rà soát
-                    </p>
-                    <p className="text-sm font-medium leading-relaxed text-primary">{item.requirement}</p>
-                  </div>
+                <article key={item.title} className="border-t border-rule py-6 md:py-8">
+                  <p className="text-xs font-semibold tracking-[0.12em] text-accent">0{index + 1}</p>
+                  <h3 className="mt-3 text-lg font-semibold leading-snug text-primary">{item.title}</h3>
+                  <p className="mt-2.5 text-sm leading-[1.8] text-muted-foreground">{item.requirement}</p>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="why-vexim" className="bg-slate-50 py-16 md:py-24">
+        <section id="why-vexim" className="bg-secondary py-16 md:py-24">
           <div className="container mx-auto px-4">
             <SectionHeading
               eyebrow="Giá trị Vexim mang lại"
               title="Tại sao chọn Vexim Global?"
               description="Một đầu mối đồng hành, phạm vi công việc rõ ràng và kế hoạch phù hợp với từng doanh nghiệp."
             />
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 {
-                  icon: Clock3,
                   title: "Nhanh chóng",
                   text: "Rà soát thông tin từ đầu, xác định thứ tự công việc để hạn chế việc phải bổ sung nhiều lần.",
                 },
                 {
-                  icon: Wallet,
                   title: "Tiết kiệm",
                   text: "Làm rõ từng hạng mục trong báo giá, chủ động ngân sách trước khi bắt đầu thực hiện.",
                 },
                 {
-                  icon: ShieldCheck,
                   title: "An tâm",
                   text: "Trao đổi trực tiếp về hồ sơ, đầu mối US Agent và những nghĩa vụ cần theo dõi sau đăng ký.",
                 },
                 {
-                  icon: Handshake,
                   title: "Uy tín",
                   text: "Có hồ sơ năng lực và trường hợp khách hàng công khai để doanh nghiệp tự tham khảo.",
                 },
-              ].map(({ icon: Icon, title, text }) => (
-                <article key={title} className="rounded-[2px] border border-border bg-white p-6 text-center">
-                  <div className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary text-accent">
-                    <Icon className="h-7 w-7" aria-hidden="true" />
-                  </div>
-                  <h3 className="text-xl font-bold text-primary">{title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{text}</p>
-                </article>
+              ].map(({ title, text }) => (
+                <div key={title} className="border-t border-rule-strong pt-5">
+                  <h3 className="text-lg font-semibold text-primary">{title}</h3>
+                  <p className="mt-3 text-sm leading-[1.8] text-muted-foreground">{text}</p>
+                </div>
               ))}
             </div>
-            <div className="mt-8 rounded-[2px] border border-border bg-white px-6 py-7 text-center md:px-10">
-              <h3 className="text-xl font-bold text-primary">Dịch vụ FDA theo từng nhóm sản phẩm</h3>
-              <p className="mx-auto mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                Thực phẩm, mỹ phẩm và các lĩnh vực khác có yêu cầu riêng. Phân loại sản phẩm trước khi xác nhận thủ tục,
-                không áp dụng một quy trình chung cho mọi ngành hàng.
-              </p>
-              <div className="mt-5 flex flex-wrap justify-center gap-2">
+            <div className="mt-16 grid gap-x-14 gap-y-8 border-t border-rule-strong pt-10 md:grid-cols-[1fr_1.15fr]">
+              <div>
+                <h3 className="text-xl font-bold text-primary">Dịch vụ FDA theo từng nhóm sản phẩm</h3>
+                <p className="mt-3 max-w-md text-sm leading-[1.8] text-muted-foreground">
+                  Thực phẩm, mỹ phẩm và các lĩnh vực khác có yêu cầu riêng. Phân loại sản phẩm trước khi xác nhận thủ
+                  tục, không áp dụng một quy trình chung cho mọi ngành hàng.
+                </p>
+              </div>
+              <ul className="border-t border-rule">
                 {[
                   { label: "Thực phẩm", href: "/services/food/fda-registration" },
                   { label: "Mỹ phẩm / MoCRA", href: "/services/cosmetics/mocra-registration" },
                   { label: "US Agent", href: "/services/us-agent" },
                   { label: "FSVP", href: "/services/fsvp" },
                 ].map((item) => (
-                  <Link
-                    key={item.label}
-                    href={item.href}
-                    className="rounded-full bg-secondary px-4 py-2 text-sm font-medium text-primary transition-colors hover:bg-accent hover:text-white"
-                  >
-                    {item.label}
-                  </Link>
+                  <li key={item.label} className="border-b border-rule">
+                    <Link
+                      href={item.href}
+                      className="group flex items-baseline justify-between gap-6 py-3.5 text-[15px] font-medium text-primary transition-colors hover:text-accent"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowRight
+                        className="h-4 w-4 shrink-0 translate-y-0.5 text-accent opacity-70 transition-transform group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </li>
                 ))}
                 {["Thiết bị y tế", "Thực phẩm chức năng", "Dược phẩm"].map((label) => (
-                  <a
-                    key={label}
-                    href="#fda-contact"
-                    className="rounded-full border border-border px-4 py-2 text-sm text-muted-foreground hover:border-accent hover:text-primary"
-                  >
-                    {label}
-                  </a>
+                  <li key={label} className="border-b border-rule">
+                    <a
+                      href="#fda-contact"
+                      className="group flex items-baseline justify-between gap-6 py-3.5 text-[15px] font-medium text-muted-foreground transition-colors hover:text-accent"
+                    >
+                      <span>{label}</span>
+                      <ArrowRight
+                        className="h-4 w-4 shrink-0 translate-y-0.5 text-accent opacity-70 transition-transform group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </section>
@@ -331,87 +344,69 @@ export default function FDAPage() {
               title="Những ưu điểm của Vexim Global"
               description="Đối chiếu các tiêu chí quan trọng trước khi lựa chọn dịch vụ FDA, thay vì chỉ so sánh một mức giá hoặc thời gian quảng cáo."
             />
-            <div className="overflow-hidden rounded-2xl border border-border shadow-sm">
-              <div
-                className="overflow-x-auto"
-                role="region"
-                aria-label="So sánh các tiêu chí lựa chọn dịch vụ FDA"
-                tabIndex={0}
-              >
-                <table className="w-full min-w-[660px] text-left">
-                  <caption className="sr-only">
-                    Phạm vi của Vexim và các điểm doanh nghiệp nên kiểm tra khi so sánh dịch vụ
-                  </caption>
-                  <thead>
-                    <tr className="bg-slate-50 text-primary">
-                      <th scope="col" className="p-5 text-sm font-semibold">
-                        Tiêu chí
+            <div
+              className="overflow-x-auto"
+              role="region"
+              aria-label="So sánh các tiêu chí lựa chọn dịch vụ FDA"
+              tabIndex={0}
+            >
+              <table className="w-full min-w-[660px] border-collapse text-left">
+                <caption className="sr-only">
+                  Phạm vi của Vexim và các điểm doanh nghiệp nên kiểm tra khi so sánh dịch vụ
+                </caption>
+                <thead>
+                  <tr>
+                    <th scope="col" className="border-b border-rule-strong p-5 text-sm font-semibold text-primary">
+                      Tiêu chí
+                    </th>
+                    <th scope="col" className="border-b border-rule-strong bg-accent-soft p-5 text-sm font-bold text-navy-900">
+                      Vexim Global
+                    </th>
+                    <th scope="col" className="border-b border-rule-strong p-5 text-sm font-semibold text-primary">
+                      Khi so sánh dịch vụ
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {FDA_COMPARISON.map((item) => (
+                    <tr key={item.label} className="border-b border-rule align-top">
+                      <th scope="row" className="p-5 text-sm font-semibold text-primary">
+                        {item.label}
                       </th>
-                      <th scope="col" className="bg-primary p-5 text-sm font-bold text-white">
-                        <span className="inline-flex items-center gap-2">
-                          <BadgeCheck className="h-5 w-5 text-white" aria-hidden="true" />
-                          Vexim Global
-                        </span>
-                      </th>
-                      <th scope="col" className="p-5 text-sm font-semibold">
-                        Khi so sánh dịch vụ
-                      </th>
+                      <td className="bg-accent-soft/60 p-5 text-sm leading-relaxed text-primary">{item.vexim}</td>
+                      <td className="p-5 text-sm leading-relaxed text-muted-foreground">{item.check}</td>
                     </tr>
-                  </thead>
-                  <tbody>
-                    {FDA_COMPARISON.map((item) => (
-                      <tr key={item.label} className="border-t border-border">
-                        <th scope="row" className="p-5 text-sm font-semibold text-primary">
-                          {item.label}
-                        </th>
-                        <td className="bg-secondary/40 p-5">
-                          <div className="flex items-start gap-2">
-                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-                            <span className="text-sm leading-relaxed text-primary">{item.vexim}</span>
-                          </div>
-                        </td>
-                        <td className="p-5 text-sm leading-relaxed text-muted-foreground">{item.check}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                  ))}
+                </tbody>
+              </table>
             </div>
-            <p className="mt-4 text-center text-xs text-muted-foreground">
+            <p className="mt-4 text-xs text-muted-foreground">
               Vuốt ngang để xem đủ bảng trên điện thoại. Phạm vi cụ thể được xác nhận trong báo giá.
             </p>
-            <div className="mt-8 text-center">
-              <Button asChild variant="cta" size="lg" className="min-h-12 h-auto whitespace-normal py-3">
-                <a href="#fda-contact">
-                  So sánh nhu cầu và nhận tư vấn <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </Button>
+            <div className="mt-8">
+              <TextCta href="#fda-contact">So sánh nhu cầu và nhận tư vấn</TextCta>
             </div>
           </div>
         </section>
 
-        <section id="process" className="bg-slate-50 py-16 md:py-24">
+        <section id="process" className="bg-white py-16 md:py-24">
           <div className="container mx-auto px-4">
             <SectionHeading
               eyebrow="Rõ từng bước, sát tiến độ"
               title="Quy trình đăng ký FDA tại Vexim Global"
               description="5 bước đồng hành cùng doanh nghiệp từ xác định yêu cầu đến bàn giao và hỗ trợ sau đăng ký."
             />
-            <ol className="relative grid gap-5 md:grid-cols-5">
+            <ol className="grid gap-x-8 md:grid-cols-5">
               {FDA_LANDING_PROCESS.map((step, index) => (
-                <li key={step.title} className="relative rounded-[2px] border border-border bg-white p-5 text-center">
-                  <div className="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-primary text-xl font-bold text-white">
-                    {index + 1}
-                  </div>
-                  <h3 className="min-h-12 text-base font-bold text-primary">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
-                  <p className="mt-5 rounded-full bg-secondary px-2 py-2 text-xs font-semibold text-accent">
-                    {step.note}
-                  </p>
+                <li key={step.title} className="border-t border-rule-strong py-6">
+                  <p className="text-xs font-semibold tracking-[0.12em] text-accent">0{index + 1}</p>
+                  <h3 className="mt-3 text-[17px] font-semibold leading-snug text-primary">{step.title}</h3>
+                  <p className="mt-2.5 text-sm leading-[1.8] text-muted-foreground">{step.description}</p>
+                  <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground/85">{step.note}</p>
                 </li>
               ))}
             </ol>
-            <p className="mx-auto mt-8 max-w-3xl text-center text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-10 max-w-3xl text-sm leading-[1.8] text-muted-foreground">
               Thời gian dự kiến được thống nhất khi đã rà soát đủ hồ sơ. Đăng ký không đồng nghĩa FDA phê duyệt sản
               phẩm; cơ sở thực phẩm thuộc diện áp dụng gia hạn từ 01/10 đến 31/12 năm chẵn.
             </p>
@@ -425,7 +420,7 @@ export default function FDAPage() {
               title="Hồ sơ & Xác nhận đăng ký thực tế"
               description="Phân biệt hồ sơ đăng ký trên hệ thống FDA với giấy xác nhận do đơn vị dịch vụ phát hành. Tham khảo tư liệu được Vexim công bố trong hồ sơ năng lực."
             />
-            <div className="grid gap-7 md:grid-cols-2">
+            <div className="space-y-12 md:space-y-16">
               {[
                 {
                   key: "registration",
@@ -440,192 +435,164 @@ export default function FDAPage() {
                   note: "Giấy xác nhận do Vexim phát hành không phải chứng nhận của FDA. FDA không cấp chứng nhận đăng ký cơ sở thực phẩm.",
                 },
               ].map((doc) => (
-                <article key={doc.key} className="overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
-                  <div className="flex items-start gap-3 border-b border-border p-6">
-                    <div className="rounded-lg bg-secondary p-2.5 text-accent">
-                      <FileText className="h-5 w-5" aria-hidden="true" />
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-bold text-primary">{doc.title}</h3>
-                      <p className="mt-1 text-sm text-muted-foreground">{doc.subtitle}</p>
-                    </div>
-                  </div>
-                  <div className="p-5">
-                    <MediaPanel mediaKey={doc.key} label={doc.title} alt={doc.subtitle} className="min-h-80" />
-                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{doc.note}</p>
+                <article key={doc.key} className="grid items-start gap-8 border-t border-rule-strong pt-10 md:grid-cols-2 md:gap-14">
+                  <div>
+                    <h3 className="text-2xl font-bold leading-snug text-primary">{doc.title}</h3>
+                    <p className="mt-2 text-sm font-medium text-muted-foreground">{doc.subtitle}</p>
+                    <p className="mt-5 max-w-md text-sm leading-[1.8] text-muted-foreground">{doc.note}</p>
                     <a
                       href={VEXIM_CREDENTIALS_URL}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-accent hover:underline"
+                      className="mt-5 inline-flex items-center gap-2 border-b border-transparent pb-0.5 text-sm font-semibold text-accent transition-colors hover:border-accent"
                     >
                       Xem hồ sơ được công bố <ExternalLink className="h-4 w-4" aria-hidden="true" />
                     </a>
                   </div>
+                  <MediaPanel mediaKey={doc.key} label={doc.title} alt={doc.subtitle} className="min-h-80" />
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section id="case-studies" className="bg-slate-50 py-16 md:py-24">
+        <section id="case-studies" className="bg-secondary py-16 md:py-24">
           <div id="case-libra" className="container mx-auto max-w-6xl px-4">
             <SectionHeading
               eyebrow="Case study"
               title="Hành trình thành công của Libra"
               description={`Vexim Global đồng hành cùng ${FDA_LIBRA_CASE.company} chuẩn bị hồ sơ phục vụ xuất khẩu bánh kẹo sang thị trường Mỹ.`}
             />
-            <div className="space-y-6 md:space-y-10">
+            <div>
               {FDA_LIBRA_STEPS.map((step, index) => (
                 <article
                   key={step.media}
-                  className="grid overflow-hidden rounded-2xl border border-border bg-white md:grid-cols-2"
+                  className="grid items-center gap-8 border-t border-rule-strong py-10 md:grid-cols-2 md:gap-14 md:py-14"
                 >
-                  <div className={`p-5 md:p-7 ${index % 2 ? "md:order-2" : ""}`}>
+                  <div className={index % 2 ? "md:order-2" : ""}>
                     <MediaPanel
                       mediaKey={step.media}
                       label={step.mediaLabel}
                       alt={`${step.mediaLabel} của ${FDA_LIBRA_CASE.company}`}
-                      className="h-full min-h-64 md:min-h-72"
+                      className="min-h-64 md:min-h-80"
                     />
                   </div>
-                  <div className={`flex flex-col justify-center px-6 pb-8 md:p-10 ${index % 2 ? "md:order-1" : ""}`}>
-                    <span className="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-secondary px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-accent">
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+                  <div className={index % 2 ? "md:order-1" : ""}>
+                    <p className="flex items-center gap-4 text-xs font-semibold uppercase tracking-[0.16em] text-accent">
                       Bước {index + 1}
-                    </span>
-                    <h3 className="text-2xl font-bold text-primary">{step.title}</h3>
-                    <p className="mt-3 text-sm font-semibold text-primary">{step.subtitle}</p>
-                    <p className="mt-4 text-sm leading-relaxed text-muted-foreground md:text-base">
-                      {step.description}
+                      <span className="h-px flex-1 bg-rule-strong" aria-hidden="true" />
                     </p>
+                    <h3 className="mt-5 text-2xl font-bold leading-snug text-primary">{step.title}</h3>
+                    <p className="mt-2 text-sm font-semibold text-primary">{step.subtitle}</p>
+                    <p className="mt-4 max-w-md text-[15px] leading-[1.8] text-muted-foreground">{step.description}</p>
                   </div>
                 </article>
               ))}
             </div>
-            <p className="mx-auto mt-7 max-w-3xl text-center text-xs leading-relaxed text-muted-foreground">
-              {FDA_LIBRA_CASE.note}
-            </p>
-            <div className="mt-8 text-center">
-              <p className="mb-4 text-lg font-semibold text-primary">
-                Bạn đã sẵn sàng cho hành trình xuất khẩu của mình?
-              </p>
-              <Button asChild variant="cta" size="lg" className="min-h-12">
-                <a href="#fda-contact">
-                  Liên hệ tư vấn miễn phí <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </Button>
+            <p className="mt-8 max-w-3xl text-xs leading-relaxed text-muted-foreground">{FDA_LIBRA_CASE.note}</p>
+            <div className="mt-10 border-t border-rule-strong pt-8">
+              <p className="text-lg font-semibold text-primary">Bạn đã sẵn sàng cho hành trình xuất khẩu của mình?</p>
+              <div className="mt-4">
+                <TextCta href="#fda-contact">Liên hệ tư vấn miễn phí</TextCta>
+              </div>
             </div>
           </div>
         </section>
 
-        <section id="partners" className="border-y border-border bg-white py-10 md:py-14">
+        <section id="partners" className="border-y border-border bg-white py-12 md:py-16">
           <div className="container mx-auto px-4">
-            <h2 className="text-center text-sm font-semibold uppercase tracking-wider text-muted-foreground">
+            <h2 className="text-center text-sm font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               Đối tác đồng hành cùng Vexim Global
             </h2>
-            <div className="mx-auto mt-7 grid max-w-5xl grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+            <ul className="mt-9 flex flex-wrap items-center justify-center gap-x-12 gap-y-8">
               {FDA_PARTNERS.map((partner) => (
-                <div
-                  key={partner.name}
-                  className="relative flex h-24 items-center justify-center rounded-[2px] border border-border px-4"
-                >
+                <li key={partner.name} className="flex h-12 w-40 items-center justify-center">
                   {FDA_LANDING_MEDIA[partner.media] ? (
-                    <Image
-                      src={FDA_LANDING_MEDIA[partner.media]!}
-                      alt={`Logo ${partner.name}`}
-                      fill
-                      sizes="200px"
-                      className="object-contain p-5"
-                    />
+                    <div className="relative h-full w-full">
+                      <Image
+                        src={FDA_LANDING_MEDIA[partner.media]!}
+                        alt={`Logo ${partner.name}`}
+                        fill
+                        sizes="160px"
+                        className="object-contain opacity-70 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0"
+                      />
+                    </div>
                   ) : (
-                    <span className="text-center text-lg font-bold tracking-wide text-primary/70">{partner.name}</span>
+                    <span className="text-center text-base font-semibold text-primary/70">{partner.name}</span>
                   )}
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
-        <section id="fda-contact" className="scroll-mt-24 bg-secondary/40 py-16 md:py-24">
+        <section id="fda-contact" className="scroll-mt-24 bg-navy-900 py-16 md:py-24">
           <div className="container mx-auto max-w-6xl px-4">
             <SectionHeading
+              tone="dark"
               eyebrow="Kết nối với Vexim"
               title="Bắt đầu hành trình của bạn ngay hôm nay"
               description="Để lại thông tin, chúng tôi sẽ liên hệ tư vấn miễn phí trong vòng 24 giờ."
             />
-            <div className="grid items-start gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
+            <div className="grid items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
               <div>
-                <h3 className="text-2xl font-bold text-primary">Thông tin liên hệ</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                <h3 className="text-2xl font-bold text-white">Thông tin liên hệ</h3>
+                <p className="mt-3 text-[15px] leading-relaxed text-[var(--ds-on-navy-muted)]">
                   Liên hệ trực tiếp với chúng tôi qua các kênh sau.
                 </p>
-                <div className="mt-7 space-y-4">
-                  <div className="flex gap-4 rounded-[2px] border border-border bg-white p-5">
-                    <Building2 className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
-                    <div>
-                      <p className="text-sm font-bold text-primary">VEXIM GLOBAL COMPANY LIMITED</p>
-                      <p className="mt-2 text-sm text-muted-foreground">MST: 0111040294</p>
-                    </div>
+                <dl className="mt-8 border-t border-white/25">
+                  <div className="grid gap-1.5 border-b border-white/15 py-4 sm:grid-cols-[150px_1fr] sm:gap-6">
+                    <dt className="text-[13px] text-white/70">Doanh nghiệp</dt>
+                    <dd className="text-[15px] leading-[1.7] text-white">
+                      VEXIM GLOBAL COMPANY LIMITED
+                      <span className="mt-1 block text-[13px] text-white/70">MST: 0111040294</span>
+                    </dd>
                   </div>
-                  <div className="flex gap-4 rounded-[2px] border border-border bg-white p-5">
-                    <MapPin className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
-                    <div>
-                      <p className="text-sm font-semibold text-primary">Văn phòng Việt Nam</p>
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                        {ADDRESS.streetAddress}, {ADDRESS.addressLocality}, Việt Nam
-                      </p>
-                    </div>
+                  <div className="grid gap-1.5 border-b border-white/15 py-4 sm:grid-cols-[150px_1fr] sm:gap-6">
+                    <dt className="text-[13px] text-white/70">Văn phòng Việt Nam</dt>
+                    <dd className="text-[15px] leading-[1.7] text-white">
+                      {ADDRESS.streetAddress}, {ADDRESS.addressLocality}, Việt Nam
+                    </dd>
                   </div>
-                  <div className="flex gap-4 rounded-[2px] border border-border bg-white p-5">
-                    <Globe2 className="mt-1 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
-                    <div>
-                      <p className="text-sm font-semibold text-primary">U.S. Agent (Mỹ)</p>
-                      <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                        Vexim Global LLC
-                        <br />
-                        1207 Delaware Ave
-                        <br />
-                        Wilmington, DE 19806, United States
-                      </p>
-                      <p className="mt-2 text-xs text-muted-foreground">EIN: 35-2957758</p>
-                    </div>
+                  <div className="grid gap-1.5 border-b border-white/15 py-4 sm:grid-cols-[150px_1fr] sm:gap-6">
+                    <dt className="text-[13px] text-white/70">U.S. Agent (Mỹ)</dt>
+                    <dd className="text-[15px] leading-[1.7] text-white">
+                      Vexim Global LLC
+                      <br />
+                      1207 Delaware Ave
+                      <br />
+                      Wilmington, DE 19806, United States
+                      <span className="mt-1 block text-[13px] text-white/70">EIN: 35-2957758</span>
+                    </dd>
                   </div>
-                  <div className="flex gap-4 rounded-[2px] border border-border bg-white p-5">
-                    <Mail className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
-                    <div className="min-w-0">
-                      <p className="text-xs text-muted-foreground">Email</p>
+                  <div className="grid gap-1.5 border-b border-white/15 py-4 sm:grid-cols-[150px_1fr] sm:gap-6">
+                    <dt className="text-[13px] text-white/70">Email</dt>
+                    <dd className="min-w-0 text-[15px] leading-[1.7] text-white">
                       <a
                         href={`mailto:${PUBLIC_EMAIL}`}
-                        className="mt-1 inline-block break-all text-sm font-semibold text-primary hover:text-accent"
+                        className="break-all underline decoration-white/30 underline-offset-4 hover:decoration-white"
                       >
                         {PUBLIC_EMAIL}
                       </a>
-                    </div>
+                    </dd>
                   </div>
-                  <div className="flex gap-4 rounded-[2px] border border-border bg-white p-5">
-                    <Phone className="mt-0.5 h-5 w-5 shrink-0 text-accent" aria-hidden="true" />
-                    <div>
-                      <p className="text-xs text-muted-foreground">Hotline</p>
+                  <div className="grid gap-1.5 border-b border-white/15 py-4 sm:grid-cols-[150px_1fr] sm:gap-6">
+                    <dt className="text-[13px] text-white/70">Hotline</dt>
+                    <dd className="text-[15px] leading-[1.7] text-white">
                       <a
                         href={VEXIM_PHONE_TEL_URL}
-                        className="mt-1 inline-block text-lg font-bold text-primary hover:text-accent"
+                        className="text-xl font-bold decoration-white/30 underline-offset-4 hover:underline"
                       >
                         {VEXIM_PHONE_DISPLAY}
                       </a>
-                    </div>
+                    </dd>
                   </div>
-                </div>
+                </dl>
               </div>
-              <div className="rounded-2xl border border-border bg-white p-5 shadow-lg shadow-primary/5 sm:p-8">
-                <div className="mb-6 flex items-start gap-3 border-b border-border pb-5">
-                  <div className="rounded-[2px] bg-secondary p-3 text-accent">
-                    <MessageSquareText className="h-5 w-5" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-bold text-primary">Trao đổi nhu cầu đăng ký FDA</h3>
-                    <p className="mt-1 text-sm text-muted-foreground">Thông tin rõ ràng để tư vấn đúng nhu cầu.</p>
-                  </div>
+              <div className="rounded-[2px] border border-white/20 bg-white p-5 sm:p-8">
+                <div className="mb-6 border-b border-border pb-5">
+                  <h3 className="text-xl font-bold text-primary">Trao đổi nhu cầu đăng ký FDA</h3>
+                  <p className="mt-1.5 text-sm text-muted-foreground">Thông tin rõ ràng để tư vấn đúng nhu cầu.</p>
                 </div>
                 <FdaLeadForm />
               </div>
@@ -640,26 +607,27 @@ export default function FDAPage() {
               title="Giải đáp mọi thắc mắc về đăng ký FDA"
               description="Những câu hỏi phổ biến về thủ tục, chi phí và phạm vi hỗ trợ trước khi bắt đầu."
             />
-            <div className="space-y-3">
+            <div className="border-t border-rule-strong">
               {FDA_FAQS.map((faq) => (
-                <details
-                  key={faq.question}
-                  className="group rounded-[2px] border border-border bg-white open:bg-secondary/20"
-                >
-                  <summary className="cursor-pointer px-5 py-5 text-base font-semibold leading-relaxed text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+                <details key={faq.question} className="group border-b border-rule">
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-8 py-5 text-[17px] font-semibold leading-snug text-primary [&::-webkit-details-marker]:hidden">
                     {faq.question}
+                    <Plus
+                      className="mt-1 h-4 w-4 shrink-0 text-accent transition-transform duration-200 group-open:rotate-45"
+                      aria-hidden="true"
+                    />
                   </summary>
-                  <p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground md:text-base">{faq.answer}</p>
+                  <p className="max-w-3xl pb-6 text-[15px] leading-[1.8] text-muted-foreground">{faq.answer}</p>
                 </details>
               ))}
             </div>
-            <p className="mt-8 text-center text-sm text-muted-foreground">
+            <p className="mt-8 text-sm text-muted-foreground">
               Không tìm thấy câu trả lời bạn cần?{" "}
               <a href="#fda-contact" className="font-semibold text-accent underline underline-offset-4">
                 Liên hệ với chúng tôi
               </a>
             </p>
-            <aside aria-label="Nguồn quy định chính thức FDA" className="mt-10 border-t border-border pt-6">
+            <aside aria-label="Nguồn quy định chính thức FDA" className="mt-10 border-t border-rule pt-6">
               <h3 className="mb-4 text-sm font-bold text-primary">Tham khảo nguồn chính thức từ FDA</h3>
               <ul className="grid gap-3 text-xs sm:grid-cols-2">
                 {FDA_SOURCES.map((source) => (
