@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react"
 import { CONSULTATION_OPTIONS } from "@/lib/home-page-content"
 import { HOME_CLIENT_MESSAGES } from "@/lib/home-client-i18n"
 import { ADDRESS, OPENING_HOURS_LABELS, PUBLIC_EMAIL } from "@/lib/business-profile"
@@ -22,8 +23,9 @@ const LABELS = {
 } as const
 
 /**
- * Liên hệ: dải navy đóng trang — cột trái thông tin liên hệ thật, cột phải
- * biểu mẫu tư vấn hiện có (giữ nguyên hợp đồng POST /api/digital-audit).
+ * Liên hệ (brief §5G): dải navy đóng trang với hai luồng khách hàng rõ ràng
+ * (doanh nghiệp Việt Nam cần tuân thủ / nhà mua quốc tế cần nguồn cung ứng),
+ * thông tin liên hệ thật và biểu mẫu tư vấn hiện có (POST /api/digital-audit).
  */
 export function ContactSection({
   locale,
@@ -34,6 +36,7 @@ export function ContactSection({
 }) {
   const t = HOME_CLIENT_MESSAGES[locale]
   const labels = LABELS[locale]
+  const base = locale === "en" ? "/en" : ""
 
   return (
     <section id="contact" className="vg-contact">
@@ -41,6 +44,26 @@ export function ContactSection({
         <div className="vg-contact-info" data-reveal>
           <h2>{content.contactTitle}</h2>
           <p className="vg-contact-lead">{content.contactLead}</p>
+
+          <div className="vg-paths">
+            <div className="vg-path">
+              <h3>{content.contactPathBusinessTitle}</h3>
+              <p>{content.contactPathBusinessText}</p>
+              <a className="vg-path-cta" href="#contact-form">
+                {content.contactPathBusinessCta}
+                <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+              </a>
+            </div>
+            <div className="vg-path">
+              <h3>{content.contactPathBuyerTitle}</h3>
+              <p>{content.contactPathBuyerText}</p>
+              <a className="vg-path-cta" href={`${base}/vietnam-sourcing#sourcing-request`}>
+                {content.contactPathBuyerCta}
+                <ArrowRight size={16} strokeWidth={1.75} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
           <dl>
             <div>
               <dt>{labels.phone}</dt>
@@ -71,7 +94,7 @@ export function ContactSection({
           </dl>
         </div>
 
-        <div className="vg-contact-form" data-reveal>
+        <div id="contact-form" className="vg-contact-form" data-reveal>
           <ConsultationForm
             locale={locale}
             options={CONSULTATION_OPTIONS[locale]}

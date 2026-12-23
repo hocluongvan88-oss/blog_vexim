@@ -46,8 +46,7 @@ export function SiteHeader({
   const text = HOME_CLIENT_MESSAGES[locale ?? "vi"];
   const base = homePath(locale ?? "vi");
   const groups = SERVICE_GROUPS[locale ?? "vi"];
-  const featureHref = page === "home" ? `${base}#approach` : `${base}#projects`;
-  const featureLabel = page === "home" ? (locale === "en" ? "How we work" : "Cách làm việc") : text.nav.projects;
+  const sourcingHref = locale === "en" ? "/en/vietnam-sourcing" : "/vietnam-sourcing";
 
   useEffect(() => {
     if (!expanded) return;
@@ -231,9 +230,9 @@ export function SiteHeader({
             </details>
             <a
               className="text-[15px] text-ink hover:text-brand"
-              href={featureHref}
+              href={sourcingHref}
             >
-              {featureLabel}
+              {text.nav.sourcing}
             </a>
             <a className="text-[15px] text-ink hover:text-brand" href="/blog">
               {text.nav.news}
@@ -372,10 +371,10 @@ export function SiteHeader({
               <li>
                 <a
                   className="block py-3 text-base text-ink"
-                  href={featureHref}
+                  href={sourcingHref}
                   onClick={() => setExpanded(false)}
                 >
-                  {featureLabel}
+                  {text.nav.sourcing}
                 </a>
               </li>
               <li>

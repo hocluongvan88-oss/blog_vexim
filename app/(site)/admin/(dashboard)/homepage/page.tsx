@@ -47,7 +47,7 @@ const localeCopy: Record<HomeLocale, { title: string; description: string }> = {
 const areaFields = [
   {
     key: "compliance" as const,
-    label: "Lĩnh vực 01",
+    label: "Dịch vụ 01 — FDA & Hoa Kỳ",
     titleKey: "areaComplianceTitle",
     textKey: "areaComplianceText",
     imageKey: "areaComplianceImage",
@@ -55,22 +55,22 @@ const areaFields = [
     ctaHrefKey: "areaComplianceCtaHref",
   },
   {
-    key: "trade" as const,
-    label: "Lĩnh vực 02",
-    titleKey: "areaTradeTitle",
-    textKey: "areaTradeText",
-    imageKey: "areaTradeImage",
-    ctaLabelKey: "areaTradeCtaLabel",
-    ctaHrefKey: "areaTradeCtaHref",
-  },
-  {
     key: "digital" as const,
-    label: "Lĩnh vực 03",
+    label: "Dịch vụ 02 — GACC (Trung Quốc)",
     titleKey: "areaDigitalTitle",
     textKey: "areaDigitalText",
     imageKey: "areaDigitalImage",
     ctaLabelKey: "areaDigitalCtaLabel",
     ctaHrefKey: "areaDigitalCtaHref",
+  },
+  {
+    key: "trade" as const,
+    label: "Dịch vụ 03 — Tìm nguồn cung ứng",
+    titleKey: "areaTradeTitle",
+    textKey: "areaTradeText",
+    imageKey: "areaTradeImage",
+    ctaLabelKey: "areaTradeCtaLabel",
+    ctaHrefKey: "areaTradeCtaHref",
   },
 ] as const
 
@@ -264,10 +264,10 @@ export default function HomepageEditorPage() {
   const sectionAnchors: { id: string; label: string }[] = [
     { id: "seo", label: "SEO" },
     { id: "hero", label: "Hero" },
-    { id: "clients", label: "Khách hàng" },
-    { id: "areas", label: "Ba lĩnh vực" },
-    { id: "company", label: "Giới thiệu & cách làm việc" },
-    { id: "insights", label: "Kiến thức" },
+    { id: "clients", label: "Logo khách hàng" },
+    { id: "areas", label: "Dịch vụ" },
+    { id: "company", label: "Cách làm việc & giới thiệu" },
+    { id: "insights", label: "Tìm nguồn cung ứng" },
     { id: "contact", label: "Liên hệ" },
     { id: "footer", label: "Footer" },
     { id: "structure", label: "Cấu trúc trang" },
@@ -497,18 +497,18 @@ export default function HomepageEditorPage() {
         {/* Ba lĩnh vực */}
         <Card id="areas" className="space-y-5 p-5 sm:p-6">
           <div>
-            <h2 className="text-xl font-semibold">Ba lĩnh vực hoạt động</h2>
+            <h2 className="text-xl font-semibold">Dịch vụ</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Khối trọng tâm của trang chủ: tiêu đề chung và ba dải lĩnh vực (mỗi dải có ảnh, mô tả, CTA).
-              Danh sách dịch vụ bên trong mỗi dải lấy tự động từ menu dịch vụ.
+              Khối trọng tâm của trang chủ: tiêu đề chung và ba dải dịch vụ (mỗi dải có ảnh, mô tả, CTA).
+              Danh mục công việc bên trong mỗi dải nằm trong dữ liệu cấu hình trang.
             </p>
           </div>
-          <Field id="areasTitle" label="Tiêu đề khối" value={value.areasTitle} onChange={(v) => update({ areasTitle: v })} />
+          <Field id="servicesTitle" label="Tiêu đề khối" value={value.servicesTitle} onChange={(v) => update({ servicesTitle: v })} />
           <Field
-            id="areasIntro"
+            id="servicesIntro"
             label="Mô tả mở đầu"
-            value={value.areasIntro}
-            onChange={(v) => update({ areasIntro: v })}
+            value={value.servicesIntro}
+            onChange={(v) => update({ servicesIntro: v })}
             multiline
             rows={3}
           />
@@ -574,11 +574,11 @@ export default function HomepageEditorPage() {
             rows={3}
           />
           <ImagePicker
-            id="companyImage"
+            id="aboutImage"
             label="Ảnh toàn chiều rộng"
-            value={value.companyImage}
+            value={value.aboutImage}
             options={HOME_IMAGE_LIBRARY.company}
-            onChange={(v) => update({ companyImage: v })}
+            onChange={(v) => update({ aboutImage: v })}
           />
           <div className="grid gap-5 sm:grid-cols-2">
             <Field id="proofValue" label="Số liệu (ví dụ: 500+)" value={value.proofValue} onChange={(v) => update({ proofValue: v })} />
@@ -662,33 +662,34 @@ export default function HomepageEditorPage() {
           </div>
         </Card>
 
-        {/* Kiến thức */}
+        {/* Tìm nguồn cung ứng */}
         <Card id="insights" className="space-y-5 p-5 sm:p-6">
           <div>
-            <h2 className="text-xl font-semibold">Kiến thức xuất khẩu</h2>
+            <h2 className="text-xl font-semibold">Tìm nguồn cung ứng</h2>
             <p className="mt-1 text-sm text-muted-foreground">
-              Danh sách bài lấy tự động từ blog (bài đã xuất bản gần nhất). Ở đây chỉ sửa tiêu đề và mô tả khối.
+              Khối Vietnam Sourcing cho nhà mua quốc tế: tiêu đề, mô tả và nhãn CTA dẫn sang trang
+              /vietnam-sourcing.
             </p>
           </div>
           <Field
-            id="knowledgeTitle"
+            id="sourcingTitle"
             label="Tiêu đề khối"
-            value={value.knowledgeTitle}
-            onChange={(v) => update({ knowledgeTitle: v })}
+            value={value.sourcingTitle}
+            onChange={(v) => update({ sourcingTitle: v })}
           />
           <Field
-            id="knowledgeLead"
+            id="sourcingLead"
             label="Mô tả"
-            value={value.knowledgeLead}
-            onChange={(v) => update({ knowledgeLead: v })}
+            value={value.sourcingLead}
+            onChange={(v) => update({ sourcingLead: v })}
             multiline
             rows={3}
           />
           <Field
-            id="knowledgeCta"
-            label="Nhãn liên kết sang blog"
-            value={value.knowledgeCta}
-            onChange={(v) => update({ knowledgeCta: v })}
+            id="sourcingCta"
+            label="Nhãn CTA sang trang tìm nguồn cung ứng"
+            value={value.sourcingCta}
+            onChange={(v) => update({ sourcingCta: v })}
           />
         </Card>
 

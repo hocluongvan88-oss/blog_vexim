@@ -1,0 +1,444 @@
+/*
+ * TRANG VIETNAM SOURCING — phong cách editorial theo design system Vexim:
+ * đường kẻ mảnh thay card, khoảng trắng kiểm soát, khối navy duy nhất cho
+ * biểu mẫu. Không bóng đổ trang trí, không bo góc lớn, không kính mờ.
+ */
+
+.vs-root {
+  color: var(--ds-ink-muted);
+  background: #fff;
+  font-family:
+    var(--font-vexim-home-vi, var(--font-be-vietnam-pro)),
+    "Be Vietnam Pro",
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+.vs-root :where(h1, h2, h3, p, figure, ul, ol, dl, dd) {
+  margin: 0;
+}
+
+.vs-root :where(ul, ol) {
+  padding: 0;
+  list-style: none;
+}
+
+.vs-root :where(a, button, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--ds-blue-600);
+  outline-offset: 3px;
+}
+
+.vs-root [id] {
+  scroll-margin-top: 96px;
+}
+
+/* ---- Hero ---- */
+
+.vs-hero {
+  padding-block: clamp(56px, 8vw, 104px);
+  border-bottom: 1px solid var(--ds-line);
+  background: #fff;
+}
+
+.vs-hero-inner {
+  max-width: 860px;
+}
+
+.vs-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  color: var(--ds-ink-faint);
+  font-size: 13px;
+}
+
+.vs-breadcrumb a {
+  color: var(--ds-ink-faint);
+  text-decoration: none;
+}
+
+.vs-breadcrumb a:hover {
+  color: var(--ds-blue-600);
+}
+
+.vs-hero h1 {
+  margin-top: 22px;
+  color: var(--ds-navy-900);
+  font-size: clamp(30px, 4vw, 48px);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.vs-hero-lead {
+  max-width: 62ch;
+  margin-top: 20px;
+  color: var(--ds-ink-muted);
+  font-size: clamp(16px, 1.4vw, 18.5px);
+  line-height: 1.75;
+}
+
+.vs-hero .ds-btn {
+  margin-top: 30px;
+}
+
+/* ---- Khối nội dung ---- */
+
+.vs-section {
+  padding-block: clamp(56px, 7vw, 96px);
+  border-bottom: 1px solid var(--ds-line);
+  background: #fff;
+}
+
+.vs-section--soft {
+  background: var(--ds-paper-soft);
+}
+
+.vs-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: clamp(20px, 5vw, 72px);
+  align-items: end;
+  padding-bottom: clamp(32px, 4vw, 52px);
+}
+
+.vs-head h2,
+.vs-split h2,
+.vs-request h2 {
+  color: var(--ds-navy-900);
+  font-size: clamp(24px, 2.5vw, 34px);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+
+.vs-head p,
+.vs-lead {
+  color: var(--ds-ink-muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.vs-lead {
+  max-width: 56ch;
+  margin-top: 16px;
+}
+
+.vs-note {
+  max-width: 62ch;
+  margin-top: 22px;
+  color: var(--ds-ink-faint);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+/* Bốn lý do (Why source from Vietnam) */
+.vs-quad {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 4vw, 56px) clamp(32px, 5vw, 80px);
+}
+
+.vs-quad-item {
+  padding-top: 22px;
+  border-top: 1px solid var(--ds-line-strong);
+}
+
+.vs-quad-item h3 {
+  color: var(--ds-ink);
+  font-size: 17.5px;
+  line-height: 1.4;
+}
+
+.vs-quad-item p {
+  margin-top: 10px;
+  color: var(--ds-ink-muted);
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+/* Hai cột: tiêu đề + danh sách */
+.vs-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+}
+
+.vs-checklist {
+  border-top: 1px solid var(--ds-line);
+}
+
+.vs-checklist li {
+  position: relative;
+  padding: 13px 0 13px 28px;
+  border-bottom: 1px solid var(--ds-line);
+  color: var(--ds-ink);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.vs-checklist li::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: 2px;
+  width: 12px;
+  height: 6px;
+  border-left: 1.5px solid var(--ds-blue-600);
+  border-bottom: 1.5px solid var(--ds-blue-600);
+  transform: rotate(-45deg);
+}
+
+/* Quy trình 4 bước */
+.vs-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 clamp(24px, 3vw, 44px);
+}
+
+.vs-steps li {
+  padding: 22px 0 8px;
+  border-top: 1px solid var(--ds-line-strong);
+}
+
+.vs-step-index {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--ds-blue-600);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.vs-steps h3 {
+  color: var(--ds-ink);
+  font-size: 16.5px;
+  line-height: 1.4;
+}
+
+.vs-steps p {
+  margin-top: 8px;
+  color: var(--ds-ink-muted);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+
+/* Nhóm sản phẩm */
+.vs-categories {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ds-line);
+}
+
+.vs-categories li {
+  padding: 18px 24px 18px 0;
+  border-bottom: 1px solid var(--ds-line);
+  color: var(--ds-ink);
+  font-size: 15.5px;
+  font-weight: 500;
+}
+
+/* FAQ */
+.vs-narrow {
+  max-width: 880px;
+}
+
+.vs-faq {
+  border-top: 1px solid var(--ds-line-strong);
+}
+
+.vs-faq details {
+  border-bottom: 1px solid var(--ds-line);
+}
+
+.vs-faq summary {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 18px 0;
+  color: var(--ds-ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  list-style: none;
+}
+
+.vs-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.vs-faq summary::after {
+  content: "+";
+  flex: 0 0 auto;
+  color: var(--ds-blue-600);
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.vs-faq details[open] summary::after {
+  content: "−";
+}
+
+.vs-faq details p {
+  max-width: 68ch;
+  padding: 0 40px 20px 0;
+  color: var(--ds-ink-muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* Khối yêu cầu (navy) + biểu mẫu */
+.vs-request {
+  padding-block: clamp(56px, 7vw, 96px);
+  background: var(--ds-navy-900);
+  color: var(--ds-on-navy-muted);
+}
+
+.vs-request h2 {
+  color: #fff;
+}
+
+.vs-lead--on-navy {
+  color: var(--ds-on-navy-muted);
+}
+
+.vs-request-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(36px, 6vw, 88px);
+  align-items: start;
+}
+
+.vs-request-contact {
+  margin-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
+}
+
+.vs-request-contact > div {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 16px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.vs-request-contact dt {
+  color: var(--ds-on-navy-muted);
+  font-size: 13px;
+}
+
+.vs-request-contact dd {
+  color: #fff;
+  font-size: 15px;
+}
+
+.vs-request-contact dd a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.vs-request-form {
+  padding: clamp(24px, 3vw, 40px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  background: #fff;
+}
+
+/* ---- Biểu mẫu ---- */
+
+.vs-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.vs-form-wide {
+  grid-column: 1 / -1;
+}
+
+.vs-form-status {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid var(--ds-line);
+  border-radius: 2px;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.vs-form-status--ok {
+  border-color: var(--ds-blue-400);
+  background: var(--ds-paper-soft);
+  color: var(--ds-ink);
+}
+
+.vs-form-status--error {
+  border-color: var(--ds-danger-line);
+  background: var(--ds-danger-soft);
+  color: var(--ds-danger-ink);
+}
+
+.vs-form-retry {
+  display: block;
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.vs-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.vs-form-note {
+  margin-top: 16px;
+  color: var(--ds-ink-faint);
+  font-size: 12.5px;
+  line-height: 1.7;
+}
+
+@media (max-width: 899px) {
+  .vs-head,
+  .vs-split,
+  .vs-request-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .vs-steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .vs-categories {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .vs-quad,
+  .vs-steps,
+  .vs-categories,
+  .vs-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .vs-request-contact > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}
